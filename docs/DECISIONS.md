@@ -87,3 +87,23 @@ Dependencies:
 - 2026-11-29 · **Default settings from the device locale**: currency by region (eurozone → EUR, UA → UAH, PL → PLN, US → USD, GB → GBP, …; language fallback uk → UAH), unit system US/UK/metric, cup 240 ml for US else 250 ml. Hourly rate starts at 0 and is asked in onboarding ("Your time"). Prices include tax by default (typical for small sellers), tax itself is off.
 - 2026-11-29 · Repository errors are named `RecordNotFoundError` / `CycleError` — Dexie rewraps errors named like DOM exceptions (`NotFoundError`).
 - 2026-11-29 · Initial JS is now ~144 KB gzip (Dexie + data layer + library); budget 300 KB.
+
+## M3 — First 3 minutes
+
+Dependencies:
+
+| Package                  | Why                                                                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `wouter`                 | Tiny router (~2 KB) with hash location — works in the browser, any static host and the Capacitor WebView; history drives the Android back button (M8). |
+| `@playwright/test` (dev) | E2E of the first-3-minutes path on a phone viewport, against the production build (so CSP and lazy chunks are tested too).                             |
+
+- 2026-11-29 · **Hash routing** (`#/p/:id/result`). · No server rewrites needed anywhere; deep links survive reloads.
+- 2026-11-29 · **The product is created when a template is chosen**, then autosaved at every step (TZ: autosave). It is marked as the onboarding draft; restarting onboarding replaces the draft instead of piling up copies. "Save product" finishes onboarding.
+- 2026-11-29 · **Quick price entry asks one ingredient per screen**, only those without a price, with the library pack size prefilled (e.g. "1000 g"). The list is frozen at the first answer so it doesn't reshuffle; buttons are blocked while a price is saved, so a fast double tap can't put a price on the next item. Empty price = skip.
+- 2026-11-29 · **"Your time"** saves minutes to the product and the hourly rate to Settings (it is the person's rate, used by all products). Hidden time (+15% by default) is explained in the hint.
+- 2026-11-29 · **Result screen**: until a current price is entered, the third number is "pay per hour at the recommended price" (clearly labelled), so the screen never shows an empty slot. With a current price it shows the real pay per hour at that price, the status chip (word + icon + colour), margin, a one-sentence verdict, and "Your hour costs more than you earn" when H < R.
+- 2026-11-29 · **Not-final results** list the missing prices by name and offer "Enter missing prices"; the recommended price is labelled "(not final)" (TZ §5).
+- 2026-11-29 · **Time to first result** is measured from `settings.firstLaunchAt` and sent once as `first_result_seen {seconds}` to the `Analytics` abstraction (no-op until M8).
+- 2026-11-29 · **Ingredients and Settings tabs are basic in M3** (price edit sheet; profile numbers, region, theme, backup) so the "change an ingredient price" hint works end-to-end; full screens come in M4/M5.
+- 2026-11-29 · Forms take their initial values via props/`key` instead of effects (React 19 lint rule `set-state-in-effect`).
+- 2026-11-29 · Initial JS ~160 KB gzip.

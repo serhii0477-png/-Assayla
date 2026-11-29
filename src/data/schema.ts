@@ -124,6 +124,12 @@ export const settingsRecordSchema = z.object({
     contact: z.string().max(200).optional(),
   }),
   onboardingDone: z.boolean(),
+  /** First app start; used for the "time to first result" metric (TZ §6). */
+  firstLaunchAt: isoDate.optional(),
+  /** Product created during onboarding but not saved yet (replaced if onboarding restarts). */
+  draftRecipeId: id.optional(),
+  homeHintDismissed: z.boolean().optional(),
+  firstResultSeen: z.boolean().optional(),
   analyticsConsent: z.enum(['unknown', 'granted', 'denied']),
   proEntitlement: z.object({
     active: z.boolean(),

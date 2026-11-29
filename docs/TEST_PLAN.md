@@ -56,3 +56,36 @@ Manual (3 minutes) — `npm run dev`, http://localhost:5173:
 3. **Save backup file** → a file `assayla-backup-YYYY-MM-DD.json` is downloaded.
 4. **Restore from file** with any other file (e.g. a photo or a text file) → "This is not an Assayla backup file. Nothing was changed." The app keeps working.
 5. Add another sample product, then **Restore from file** with the backup from step 3 → confirmation "Replace all data with this file?" → **Cancel** changes nothing; **Replace my data** brings back 1 product.
+
+## M3 — First 3 minutes
+
+Automated:
+
+- `tests/e2e/first-minutes.spec.ts` (`npm run e2e`, also in CI on a Pixel-7-sized Chromium, production build):
+  - uk: Welcome (Українська · UAH · Метрична) → «Торти й десерти» → 8 prices (comma decimals) → «Ваш час» → result **627,53 / 896,46 / 266,93**, not final (no box price) → current price 600 → «У мінусі», «Ваша година коштує більше…», **138,03 / год** → «Зберегти виріб» → home with the hint → reload keeps data → flour price 48 → 148 changes the cost to **657,53**.
+  - en: skip every price → honest "not final" result, no dialog/paywall.
+  - restarting onboarding does not create duplicate drafts.
+- `src/App.test.tsx`: Welcome without sign-up, region sheet, language switch saved, home cards with status words, empty state.
+
+Manual (5 minutes) — `npm run dev`, phone-sized window (DevTools device mode):
+
+1. Open http://localhost:5173 in a fresh profile (or clear site data) → Welcome shows your language, currency and units → **Change** lets you switch them.
+2. **Start** → pick a product type → enter a few pack prices (comma or dot), skip one → **Your time** → result.
+3. Type a current price → status, verdict and real pay per hour change instantly.
+4. **Save product** → Products with the hint → **Ingredients** → change a price → back to **Products**: the cost changed.
+
+### Usability test with 3 people (TZ M3 acceptance: median ≤ 3 min)
+
+Who: three home bakers/makers who have not seen the app (owner recruits). Device: their own Android phone (web build or the M8 test build) or a phone-sized browser window.
+
+Before: clear site data / fresh install. Have the participant's real prices at hand (receipts, memory — whatever they normally use). Start a stopwatch when the participant first sees the Welcome screen; stop when the result screen shows the three numbers. Do not help; note where they hesitate.
+
+Task given (read aloud, once): «Уявіть, що ви щойно встановили застосунок. Дізнайтесь, скільки вам коштує ваш найпопулярніший виріб і яку ціну варто ставити.»
+
+| #   | Participant (initials, what they make) | Date | Time to result (mm:ss) | Skipped prices | Where they hesitated | Quote |
+| --- | -------------------------------------- | ---- | ---------------------- | -------------- | -------------------- | ----- |
+| 1   |                                        |      |                        |                |                      |       |
+| 2   |                                        |      |                        |                |                      |       |
+| 3   |                                        |      |                        |                |                      |       |
+
+Median: ____ (target ≤ 3:00). After the task, ask: «Чи повірили б ви цим числам? Чого не вистачило?»

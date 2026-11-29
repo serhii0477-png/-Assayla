@@ -93,6 +93,7 @@ export function defaultSettings(locale: string, now = new Date().toISOString()):
     theme: 'system',
     brand: {},
     onboardingDone: false,
+    firstLaunchAt: now,
     analyticsConsent: 'unknown',
     proEntitlement: { active: false },
     updatedAt: now,

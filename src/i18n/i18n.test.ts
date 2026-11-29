@@ -24,15 +24,15 @@ describe('plurals', () => {
 
   it('uses CLDR plural categories for Ukrainian', async () => {
     await i18n.changeLanguage('uk');
-    expect(i18n.t('shell.home.productCount', { count: 1 })).toBe('1 виріб');
-    expect(i18n.t('shell.home.productCount', { count: 3 })).toBe('3 вироби');
-    expect(i18n.t('shell.home.productCount', { count: 5 })).toBe('5 виробів');
-    expect(i18n.t('shell.home.productCount', { count: 21 })).toBe('21 виріб');
+    expect(i18n.t('home.count', { count: 1 })).toBe('1 виріб');
+    expect(i18n.t('home.count', { count: 3 })).toBe('3 вироби');
+    expect(i18n.t('home.count', { count: 5 })).toBe('5 виробів');
+    expect(i18n.t('home.count', { count: 21 })).toBe('21 виріб');
   });
 
   it('uses one/other for English', async () => {
     await i18n.changeLanguage('en');
-    expect(i18n.t('shell.home.productCount', { count: 1 })).toBe('1 product');
-    expect(i18n.t('shell.home.productCount', { count: 2 })).toBe('2 products');
+    expect(i18n.t('home.count', { count: 1 })).toBe('1 product');
+    expect(i18n.t('home.count', { count: 2 })).toBe('2 products');
   });
 });
