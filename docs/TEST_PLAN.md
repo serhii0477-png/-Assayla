@@ -25,3 +25,16 @@ Manual (2 minutes):
 4. Switch **Theme**: System / Light / Dark.
 5. **Design preview** shows the approved Plum accent with the three result numbers.
 6. Status chips show a word and an icon, not just colour.
+
+## M1 — Calculation engine
+
+Automated (`npm test`, CI):
+
+- `src/domain/reference.test.ts` — **every row of the TZ §5 reference table** (chocolate cake): 7.175 · 31.875 · 45.54 · 46.00 / 30.71% · 55.47 · −1.875 / −6.25% / 13.75 · 24.11 · 35.25 / 50.36 · 3.3333 · 254.4 g / 265 g · 453.592 / 28.3495.
+- `src/domain/cost.test.ts` — edge cases (yield ≤ 0, missing prices, zero-quantity lines, 90% waste cap, conversions that need density/piece weight), sub-recipes (cost, labour, cycles), `computeImpact` (flour price change moves the margin of three products), 100-line performance.
+- `src/domain/pricing.test.ts` — rounding modes, tax, statuses, fees, JPY.
+- `src/domain/parser.test.ts` — 43 ingredient lines in en and uk + unreadable lines.
+- Coverage threshold: `src/domain/**` ≥ 90% (build fails below).
+- Lint: `domain` cannot import React/Dexie/i18n or use `window`, `document`, `localStorage`, `fetch`.
+
+Manual (1 minute): `npm run test:coverage` → see `src/domain` ≈ 98% lines; open `coverage/index.html` for details. There is no UI for the engine yet — it appears in M3.
