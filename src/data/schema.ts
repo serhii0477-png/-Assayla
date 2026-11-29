@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SUPPORTED_LANGUAGES } from '../config';
 import { UNITS } from '../domain';
 
 /**
@@ -125,7 +126,7 @@ export const settingsRecordSchema = z.object({
   id: z.literal('app'),
   currency: z.string().regex(/^[A-Z]{3}$/),
   locale: z.string().min(2).max(35),
-  language: z.enum(['en', 'uk']),
+  language: z.enum(SUPPORTED_LANGUAGES),
   unitSystem: z.enum(['metric', 'us', 'uk']),
   cupMl: decimalString,
   hourlyRate: decimalString,
@@ -142,6 +143,8 @@ export const settingsRecordSchema = z.object({
     logo: z.string().optional(), // data URL
     contact: z.string().max(200).optional(),
   }),
+  /** Optional name for the greeting on Home ("Hi, Anna!"). */
+  userName: z.string().max(40).optional(),
   onboardingDone: z.boolean(),
   /** First app start; used for the "time to first result" metric (TZ §6). */
   firstLaunchAt: isoDate.optional(),

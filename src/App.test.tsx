@@ -41,7 +41,7 @@ describe('App routing', () => {
     render(<App />);
     await user.click(await screen.findByRole('button', { name: 'Change' }));
     expect(screen.getByRole('dialog', { name: 'Language, currency, units' })).toBeInTheDocument();
-    await user.click(await screen.findByRole('radio', { name: 'Українська' }));
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Language' }), 'uk');
     expect(
       await screen.findByRole('heading', {
         name: 'Дізнайтесь, скільки реально коштує ваша робота',
@@ -49,6 +49,18 @@ describe('App routing', () => {
     ).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('uk');
     await waitFor(async () => expect((await getDb().settings.get('app'))?.language).toBe('uk'));
+    // Every language is offered under its own name.
+    const options = screen.getAllByRole('option').map((o) => o.textContent);
+    expect(options).toEqual(
+      expect.arrayContaining(['English', 'Українська', 'Русский', 'Polski', 'Deutsch', 'Español']),
+    );
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Мова' }), 'de');
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Finde heraus, was deine Arbeit wirklich wert ist',
+      }),
+    ).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe('de');
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).toBeNull();
   });
@@ -64,7 +76,7 @@ describe('App routing', () => {
     await repo.recipes.update(cake.id, { currentPrice: '10' });
 
     render(<App />);
-    expect(await screen.findByRole('heading', { name: 'Products' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Hi!' })).toBeInTheDocument();
     const card = await screen.findByRole('link', { name: /Chocolate cake/ });
     expect(card).toHaveTextContent('Losing money');
     expect(card).toHaveTextContent('Cost $');
@@ -72,6 +84,27 @@ describe('App routing', () => {
     expect(
       screen.getByText('Change an ingredient’s price — and see how your profit changes.'),
     ).toBeInTheDocument();
+  });
+
+  it('home greets by name and shows the margin on the card', async () => {
+    const db = getDb();
+    const repo = repositories(db);
+    const settings = await repo.settings.update({
+      onboardingDone: true,
+      hourlyRate: '15',
+      userName: 'Anna',
+    });
+    const cake = await repo.recipes.createFromTemplate('cake', 'en', settings);
+    for (const ing of await repo.ingredients.list()) {
+      await repo.ingredients.update(ing.id, { purchasePrice: '1' });
+    }
+    await repo.recipes.update(cake.id, { currentPrice: '100' });
+
+    render(<App />);
+    expect(await screen.findByRole('heading', { name: 'Hi, Anna!' })).toBeInTheDocument();
+    const card = await screen.findByRole('link', { name: /Chocolate cake/ });
+    expect(card).toHaveTextContent(/Margin \d/);
+    expect(card).toHaveTextContent('$100.00');
   });
 
   it('home shows an empty state with one action when there are no products', async () => {

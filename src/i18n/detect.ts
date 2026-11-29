@@ -1,8 +1,6 @@
-import { FALLBACK_LANGUAGE, SUPPORTED_LANGUAGES, type Language } from '../config';
+import { FALLBACK_LANGUAGE, isLanguage, type Language } from '../config';
 
-export function isLanguage(value: unknown): value is Language {
-  return typeof value === 'string' && (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
-}
+export { isLanguage };
 
 /** Picks the first supported language from device preferences (e.g. `navigator.languages`). */
 export function detectLanguage(preferred: readonly string[]): Language {

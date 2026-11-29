@@ -23,6 +23,7 @@ test('new user gets the first result and saves the product (uk)', async ({ page 
   // 1. Welcome: detected language, currency and units; no sign-up.
   await expect(page.getByRole('heading', { name: /скільки реально коштує/ })).toBeVisible();
   await expect(page.getByText('Українська · UAH · Метрична')).toBeVisible();
+  await page.getByLabel('Як до вас звертатися? (необов’язково)').fill('Оксано');
   await page.getByRole('button', { name: 'Почати' }).click();
 
   // 2. What do you make?
@@ -63,7 +64,7 @@ test('new user gets the first result and saves the product (uk)', async ({ page 
 
   // 6. Save → home with the hint and the product card.
   await page.getByRole('button', { name: 'Зберегти виріб' }).click();
-  await expect(page.getByRole('heading', { name: 'Вироби' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Привіт, Оксано!' })).toBeVisible();
   await expect(
     page.getByText('Змініть ціну інгредієнта — і побачите, як зміниться прибуток.'),
   ).toBeVisible();

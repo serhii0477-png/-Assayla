@@ -1,12 +1,21 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'wouter';
 import { useAnalysis, useDb, useLanguage, useLocale, useRepos, useSettings } from '../../app/hooks';
 import { ingredientDisplayName, type RecipeRecord } from '../../data';
-import { parseUserNumber, type Dec, type Issue, type RecipeAnalysis } from '../../domain';
+import {
+  costShares,
+  parseUserNumber,
+  type CostBreakdown,
+  type Dec,
+  type Issue,
+  type RecipeAnalysis,
+} from '../../domain';
 import { AnimatedNumber } from '../../ui/AnimatedNumber';
 import { currencySymbol, formatMoney, formatMoneyNumber, formatPercent } from '../../ui/format';
+import { Illustration } from '../../ui/illustrations';
+import { productLook, TONE_BG, type Tone } from '../../ui/look';
 import { NumberField } from '../../ui/NumberField';
 import { StatusChip } from '../../ui/StatusChip';
 
@@ -18,6 +27,8 @@ function ResultNumber({
   hint,
   suffix,
   testId,
+  tone,
+  center = false,
 }: {
   label: string;
   value: Dec | null | undefined;
@@ -26,16 +37,24 @@ function ResultNumber({
   hint: string;
   suffix?: string;
   testId: string;
+  tone: Tone;
+  center?: boolean;
 }) {
   const format = useCallback(
     (n: number) => formatMoneyNumber(n, currency, locale),
     [currency, locale],
   );
   return (
-    <div className="min-w-0">
-      <div className="text-sm font-medium text-muted">{label}</div>
+    <div
+      className={[
+        'min-w-0 rounded-card p-4 shadow-card',
+        TONE_BG[tone],
+        center ? 'pt-7 text-center' : '',
+      ].join(' ')}
+    >
+      <div className={center ? 'text-lg font-extrabold' : 'text-sm font-bold'}>{label}</div>
       <div
-        className="text-result font-bold tracking-tight break-words tabular-nums"
+        className="text-result font-black tracking-tight break-words tabular-nums"
         data-testid={testId}
       >
         {value ? (
@@ -47,12 +66,70 @@ function ResultNumber({
         ) : (
           '—'
         )}
-        {value && suffix ? (
-          <span className="text-xl font-semibold text-muted"> {suffix}</span>
-        ) : null}
+        {value && suffix ? <span className="text-xl font-bold"> {suffix}</span> : null}
       </div>
-      <p className="mt-1 text-sm text-muted">{hint}</p>
+      <p className="mt-1 text-sm opacity-80">{hint}</p>
     </div>
+  );
+}
+
+const PARTS = [
+  ['ingredients', 'peach'],
+  ['packaging', 'mint'],
+  ['time', 'lavender'],
+  ['extras', 'butter'],
+] as const;
+
+/** "Where the money goes" in one unit: a pastel bar plus a legend in words (not colour alone). */
+function BreakdownBar({
+  cost,
+  currency,
+  locale,
+}: {
+  cost: CostBreakdown;
+  currency: string;
+  locale: string;
+}) {
+  const { t } = useTranslation();
+  const titleId = useId();
+  const total = cost.unitCost;
+  if (total.lte(0)) return null;
+  const shares = costShares(cost);
+  const parts = PARTS.map(([key, tone]) => ({ key, tone, value: shares[key] })).filter((p) =>
+    p.value.gt(0),
+  );
+  return (
+    <section aria-labelledby={titleId} className="flex flex-col gap-2 px-1">
+      <h2 id={titleId} className="text-sm font-bold text-muted">
+        {t('result.breakdown.title')}
+      </h2>
+      <div
+        className="flex h-4 w-full overflow-hidden rounded-full bg-surface-2 shadow-card"
+        aria-hidden="true"
+      >
+        {parts.map((p) => (
+          <span
+            key={p.key}
+            className={[TONE_BG[p.tone], 'h-full border-r-2 border-bg last:border-r-0'].join(' ')}
+            style={{ width: `${p.value.div(total).times(100).toFixed(2)}%` }}
+          />
+        ))}
+      </div>
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
+        {parts.map((p) => (
+          <li key={p.key} className="flex items-center gap-2" data-testid={`share-${p.key}`}>
+            <span
+              aria-hidden="true"
+              className={['h-3 w-3 shrink-0 rounded-full', TONE_BG[p.tone]].join(' ')}
+            />
+            <span className="min-w-0 flex-1 truncate">{t(`result.breakdown.${p.key}`)}</span>
+            <span className="font-bold tabular-nums" title={formatMoney(p.value, currency, locale)}>
+              {formatPercent(p.value.div(total), locale)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -148,6 +225,7 @@ function ResultBody({
   const { currency } = settings;
   const rec = analysis.recommended;
   const current = analysis.current;
+  const look = productLook(recipe);
   const hourly = current?.hourlyPay ?? (rec.ok ? rec.value.evaluation.hourlyPay : null);
   const perUnit = t('result.perUnit', {
     count: Number(recipe.yieldQty),
@@ -159,33 +237,51 @@ function ResultBody({
       <p className="text-muted">{perUnit}</p>
       {!analysis.complete ? <IssuesNotice issues={analysis.issues} /> : null}
 
-      <div className="flex flex-col gap-5 rounded-card bg-surface-2 p-4" aria-live="polite">
+      <div className="flex flex-col gap-3" aria-live="polite">
+        <div className="flex flex-col items-center">
+          <Illustration
+            name={look.illustration}
+            size={96}
+            className="relative z-10 -mb-6 text-text"
+          />
+          {rec.ok ? (
+            <div className="w-full">
+              <ResultNumber
+                testId="recommended-price"
+                tone="peach"
+                center
+                label={
+                  analysis.complete
+                    ? t('result.recommendedPrice')
+                    : t('result.recommendedPriceDraft')
+                }
+                hint={t('result.recommendedPriceHint', { margin: settings.targetMarginPct })}
+                value={rec.value.customerPrice}
+                currency={currency}
+                locale={locale}
+              />
+            </div>
+          ) : (
+            <p role="alert" className="w-full rounded-card bg-danger-soft p-4 pt-7 text-danger">
+              {t('errors.calc.margin_fee_too_high')}
+            </p>
+          )}
+        </div>
+
+        <BreakdownBar cost={analysis.cost} locale={locale} currency={currency} />
+
         <ResultNumber
           testId="unit-cost"
+          tone="mint"
           label={t('result.unitCost')}
           hint={t('result.unitCostHint')}
           value={analysis.cost.unitCost}
           currency={currency}
           locale={locale}
         />
-        {rec.ok ? (
-          <ResultNumber
-            testId="recommended-price"
-            label={
-              analysis.complete ? t('result.recommendedPrice') : t('result.recommendedPriceDraft')
-            }
-            hint={t('result.recommendedPriceHint', { margin: settings.targetMarginPct })}
-            value={rec.value.customerPrice}
-            currency={currency}
-            locale={locale}
-          />
-        ) : (
-          <p role="alert" className="text-danger">
-            {t('errors.calc.margin_fee_too_high')}
-          </p>
-        )}
         <ResultNumber
           testId="hourly-pay"
+          tone="lavender"
           label={current ? t('result.hourlyPay') : t('result.hourlyPayAtRecommended')}
           hint={t('result.hourlyPayHint')}
           value={hourly}

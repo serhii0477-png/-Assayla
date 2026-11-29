@@ -4,11 +4,19 @@
     "category": "food",
     "names": {
       "en": "All-purpose flour",
-      "uk": "Борошно пшеничне"
+      "uk": "Борошно пшеничне",
+      "ru": "Мука пшеничная",
+      "pl": "Mąka pszenna",
+      "de": "Weizenmehl",
+      "es": "Harina de trigo"
     },
     "synonyms": {
       "en": ["flour", "plain flour", "wheat flour", "all purpose flour"],
-      "uk": ["борошно", "борошна", "пшеничне борошно"]
+      "uk": ["борошно", "борошна", "пшеничне борошно"],
+      "ru": ["мука", "муки", "пшеничная мука"],
+      "pl": ["mąka", "mąki", "mąka pszenna typ 450"],
+      "de": ["mehl", "weizenmehl type 405"],
+      "es": ["harina", "harina común"]
     },
     "pack": {
       "qty": "1000",
@@ -22,11 +30,19 @@
     "category": "food",
     "names": {
       "en": "Whole wheat flour",
-      "uk": "Борошно цільнозернове"
+      "uk": "Борошно цільнозернове",
+      "ru": "Мука цельнозерновая",
+      "pl": "Mąka pełnoziarnista",
+      "de": "Vollkornmehl",
+      "es": "Harina integral"
     },
     "synonyms": {
       "en": ["wholemeal flour", "whole-wheat flour"],
-      "uk": ["цільнозернове борошно"]
+      "uk": ["цільнозернове борошно"],
+      "ru": ["цельнозерновая мука"],
+      "pl": ["mąki pełnoziarnistej"],
+      "de": ["weizenvollkornmehl"],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -40,11 +56,19 @@
     "category": "food",
     "names": {
       "en": "Rye flour",
-      "uk": "Борошно житнє"
+      "uk": "Борошно житнє",
+      "ru": "Мука ржаная",
+      "pl": "Mąka żytnia",
+      "de": "Roggenmehl",
+      "es": "Harina de centeno"
     },
     "synonyms": {
       "en": [],
-      "uk": ["житнє борошно"]
+      "uk": ["житнє борошно"],
+      "ru": ["ржаная мука"],
+      "pl": ["mąki żytniej"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -58,11 +82,19 @@
     "category": "food",
     "names": {
       "en": "Rice flour",
-      "uk": "Борошно рисове"
+      "uk": "Борошно рисове",
+      "ru": "Мука рисовая",
+      "pl": "Mąka ryżowa",
+      "de": "Reismehl",
+      "es": "Harina de arroz"
     },
     "synonyms": {
       "en": [],
-      "uk": ["рисове борошно"]
+      "uk": ["рисове борошно"],
+      "ru": ["рисовая мука"],
+      "pl": ["mąki ryżowej"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "500",
@@ -76,11 +108,19 @@
     "category": "food",
     "names": {
       "en": "Almond flour",
-      "uk": "Борошно мигдальне"
+      "uk": "Борошно мигдальне",
+      "ru": "Мука миндальная",
+      "pl": "Mąka migdałowa",
+      "de": "Mandelmehl",
+      "es": "Harina de almendra"
     },
     "synonyms": {
       "en": ["ground almonds", "almond meal"],
-      "uk": ["мигдальне борошно", "мелений мигдаль"]
+      "uk": ["мигдальне борошно", "мелений мигдаль"],
+      "ru": ["миндальная мука", "молотый миндаль"],
+      "pl": ["mąki migdałowej", "mielone migdały"],
+      "de": ["gemahlene mandeln"],
+      "es": ["almendra molida"]
     },
     "pack": {
       "qty": "500",
@@ -94,11 +134,19 @@
     "category": "food",
     "names": {
       "en": "Semolina",
-      "uk": "Манна крупа"
+      "uk": "Манна крупа",
+      "ru": "Манная крупа",
+      "pl": "Kasza manna",
+      "de": "Grieß",
+      "es": "Sémola"
     },
     "synonyms": {
       "en": [],
-      "uk": ["манка", "манки", "манної крупи"]
+      "uk": ["манка", "манки", "манної крупи"],
+      "ru": ["манка", "манки"],
+      "pl": ["kaszy manny"],
+      "de": ["weichweizengrieß"],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -112,11 +160,19 @@
     "category": "food",
     "names": {
       "en": "Corn starch",
-      "uk": "Крохмаль кукурудзяний"
+      "uk": "Крохмаль кукурудзяний",
+      "ru": "Крахмал кукурузный",
+      "pl": "Skrobia kukurydziana",
+      "de": "Maisstärke",
+      "es": "Almidón de maíz"
     },
     "synonyms": {
       "en": ["cornstarch", "cornflour"],
-      "uk": ["кукурудзяний крохмаль", "крохмаль"]
+      "uk": ["кукурудзяний крохмаль", "крохмаль"],
+      "ru": ["кукурузный крахмал"],
+      "pl": ["mąka kukurydziana"],
+      "de": ["speisestärke"],
+      "es": ["maicena"]
     },
     "pack": {
       "qty": "200",
@@ -130,11 +186,19 @@
     "category": "food",
     "names": {
       "en": "Potato starch",
-      "uk": "Крохмаль картопляний"
+      "uk": "Крохмаль картопляний",
+      "ru": "Крахмал картофельный",
+      "pl": "Skrobia ziemniaczana",
+      "de": "Kartoffelstärke",
+      "es": "Fécula de patata"
     },
     "synonyms": {
       "en": [],
-      "uk": ["картопляний крохмаль"]
+      "uk": ["картопляний крохмаль"],
+      "ru": ["крахмал", "картофельный крахмал"],
+      "pl": ["mąka ziemniaczana", "mąki ziemniaczanej"],
+      "de": [],
+      "es": ["almidón de patata"]
     },
     "pack": {
       "qty": "500",
@@ -146,11 +210,19 @@
     "category": "food",
     "names": {
       "en": "Rolled oats",
-      "uk": "Вівсяні пластівці"
+      "uk": "Вівсяні пластівці",
+      "ru": "Овсяные хлопья",
+      "pl": "Płatki owsiane",
+      "de": "Haferflocken",
+      "es": "Copos de avena"
     },
     "synonyms": {
       "en": ["oats", "oatmeal"],
-      "uk": ["вівсянка", "вівсяних пластівців"]
+      "uk": ["вівсянка", "вівсяних пластівців"],
+      "ru": ["овсянка", "геркулес"],
+      "pl": ["płatków owsianych"],
+      "de": [],
+      "es": ["avena"]
     },
     "pack": {
       "qty": "500",
@@ -164,11 +236,19 @@
     "category": "food",
     "names": {
       "en": "Sugar",
-      "uk": "Цукор"
+      "uk": "Цукор",
+      "ru": "Сахар",
+      "pl": "Cukier",
+      "de": "Zucker",
+      "es": "Azúcar"
     },
     "synonyms": {
       "en": ["granulated sugar", "white sugar", "caster sugar"],
-      "uk": ["цукру", "цукор білий"]
+      "uk": ["цукру", "цукор білий"],
+      "ru": ["сахара", "сахар-песок"],
+      "pl": ["cukru"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -182,11 +262,19 @@
     "category": "food",
     "names": {
       "en": "Powdered sugar",
-      "uk": "Цукрова пудра"
+      "uk": "Цукрова пудра",
+      "ru": "Сахарная пудра",
+      "pl": "Cukier puder",
+      "de": "Puderzucker",
+      "es": "Azúcar glas"
     },
     "synonyms": {
       "en": ["icing sugar", "confectioners' sugar"],
-      "uk": ["пудра", "цукрової пудри"]
+      "uk": ["пудра", "цукрової пудри"],
+      "ru": ["сахарной пудры"],
+      "pl": ["cukru pudru"],
+      "de": [],
+      "es": ["azúcar glass"]
     },
     "pack": {
       "qty": "500",
@@ -200,11 +288,19 @@
     "category": "food",
     "names": {
       "en": "Brown sugar",
-      "uk": "Цукор коричневий"
+      "uk": "Цукор коричневий",
+      "ru": "Сахар коричневый",
+      "pl": "Cukier trzcinowy",
+      "de": "Brauner Zucker",
+      "es": "Azúcar moreno"
     },
     "synonyms": {
       "en": [],
-      "uk": ["коричневий цукор", "коричневого цукру"]
+      "uk": ["коричневий цукор", "коричневого цукру"],
+      "ru": ["коричневый сахар"],
+      "pl": ["brązowy cukier", "cukru trzcinowego"],
+      "de": ["rohrzucker"],
+      "es": []
     },
     "pack": {
       "qty": "500",
@@ -218,11 +314,19 @@
     "category": "food",
     "names": {
       "en": "Vanilla sugar",
-      "uk": "Ванільний цукор"
+      "uk": "Ванільний цукор",
+      "ru": "Ванильный сахар",
+      "pl": "Cukier wanilinowy",
+      "de": "Vanillezucker",
+      "es": "Azúcar avainillado"
     },
     "synonyms": {
       "en": [],
-      "uk": ["ванільного цукру", "ванілін"]
+      "uk": ["ванільного цукру", "ванілін"],
+      "ru": ["ванильного сахара"],
+      "pl": ["cukru wanilinowego", "cukier waniliowy"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "10",
@@ -234,11 +338,19 @@
     "category": "food",
     "names": {
       "en": "Honey",
-      "uk": "Мед"
+      "uk": "Мед",
+      "ru": "Мёд",
+      "pl": "Miód",
+      "de": "Honig",
+      "es": "Miel"
     },
     "synonyms": {
       "en": [],
-      "uk": ["меду"]
+      "uk": ["меду"],
+      "ru": ["мед", "меда", "мёда"],
+      "pl": ["miodu"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "500",
@@ -252,11 +364,19 @@
     "category": "food",
     "names": {
       "en": "Maple syrup",
-      "uk": "Кленовий сироп"
+      "uk": "Кленовий сироп",
+      "ru": "Кленовый сироп",
+      "pl": "Syrop klonowy",
+      "de": "Ahornsirup",
+      "es": "Sirope de arce"
     },
     "synonyms": {
       "en": [],
-      "uk": ["кленового сиропу"]
+      "uk": ["кленового сиропу"],
+      "ru": [],
+      "pl": ["syropu klonowego"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "250",
@@ -270,11 +390,19 @@
     "category": "food",
     "names": {
       "en": "Sweetened condensed milk",
-      "uk": "Згущене молоко"
+      "uk": "Згущене молоко",
+      "ru": "Сгущённое молоко",
+      "pl": "Mleko skondensowane słodzone",
+      "de": "Gezuckerte Kondensmilch",
+      "es": "Leche condensada"
     },
     "synonyms": {
       "en": ["condensed milk"],
-      "uk": ["згущенка", "згущеного молока", "згущівка"]
+      "uk": ["згущенка", "згущеного молока", "згущівка"],
+      "ru": ["сгущенка", "сгущенное молоко"],
+      "pl": ["mleko skondensowane"],
+      "de": ["kondensmilch"],
+      "es": []
     },
     "pack": {
       "qty": "370",
@@ -288,11 +416,19 @@
     "category": "food",
     "names": {
       "en": "Jam",
-      "uk": "Варення / джем"
+      "uk": "Варення / джем",
+      "ru": "Варенье / джем",
+      "pl": "Dżem",
+      "de": "Marmelade",
+      "es": "Mermelada"
     },
     "synonyms": {
       "en": ["preserves", "jelly"],
-      "uk": ["джем", "варення", "конфітюр"]
+      "uk": ["джем", "варення", "конфітюр"],
+      "ru": ["варенье", "джем", "конфитюр"],
+      "pl": ["dżemu", "konfitura"],
+      "de": ["konfitüre"],
+      "es": ["confitura"]
     },
     "pack": {
       "qty": "350",
@@ -306,11 +442,19 @@
     "category": "food",
     "names": {
       "en": "Butter",
-      "uk": "Вершкове масло"
+      "uk": "Вершкове масло",
+      "ru": "Сливочное масло",
+      "pl": "Masło",
+      "de": "Butter",
+      "es": "Mantequilla"
     },
     "synonyms": {
       "en": ["unsalted butter"],
-      "uk": ["масло", "масла", "вершкового масла"]
+      "uk": ["масло", "масла", "вершкового масла"],
+      "ru": ["масло сливочное", "масла сливочного"],
+      "pl": ["masła"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "200",
@@ -324,11 +468,19 @@
     "category": "food",
     "names": {
       "en": "Milk",
-      "uk": "Молоко"
+      "uk": "Молоко",
+      "ru": "Молоко",
+      "pl": "Mleko",
+      "de": "Milch",
+      "es": "Leche"
     },
     "synonyms": {
       "en": ["whole milk"],
-      "uk": ["молока"]
+      "uk": ["молока"],
+      "ru": ["молока"],
+      "pl": ["mleka"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -342,11 +494,19 @@
     "category": "food",
     "names": {
       "en": "Heavy cream",
-      "uk": "Вершки 33%"
+      "uk": "Вершки 33%",
+      "ru": "Сливки 33%",
+      "pl": "Śmietanka 30%",
+      "de": "Schlagsahne",
+      "es": "Nata para montar"
     },
     "synonyms": {
       "en": ["whipping cream", "double cream", "cream"],
-      "uk": ["вершки", "вершків"]
+      "uk": ["вершки", "вершків"],
+      "ru": ["сливки", "сливок"],
+      "pl": ["śmietanka", "śmietanki", "śmietana 30%"],
+      "de": ["sahne"],
+      "es": ["nata"]
     },
     "pack": {
       "qty": "500",
@@ -360,11 +520,19 @@
     "category": "food",
     "names": {
       "en": "Sour cream",
-      "uk": "Сметана"
+      "uk": "Сметана",
+      "ru": "Сметана",
+      "pl": "Śmietana 18%",
+      "de": "Saure Sahne",
+      "es": "Crema agria"
     },
     "synonyms": {
       "en": [],
-      "uk": ["сметани"]
+      "uk": ["сметани"],
+      "ru": ["сметаны"],
+      "pl": ["śmietana kwaśna", "kwaśna śmietana"],
+      "de": ["schmand"],
+      "es": []
     },
     "pack": {
       "qty": "400",
@@ -378,11 +546,19 @@
     "category": "food",
     "names": {
       "en": "Plain yogurt",
-      "uk": "Йогурт натуральний"
+      "uk": "Йогурт натуральний",
+      "ru": "Йогурт натуральный",
+      "pl": "Jogurt naturalny",
+      "de": "Naturjoghurt",
+      "es": "Yogur natural"
     },
     "synonyms": {
       "en": ["yogurt", "yoghurt"],
-      "uk": ["йогурт", "йогурту"]
+      "uk": ["йогурт", "йогурту"],
+      "ru": ["йогурт"],
+      "pl": ["jogurt", "jogurtu"],
+      "de": ["joghurt"],
+      "es": ["yogur"]
     },
     "pack": {
       "qty": "400",
@@ -396,11 +572,19 @@
     "category": "food",
     "names": {
       "en": "Cream cheese",
-      "uk": "Вершковий сир"
+      "uk": "Вершковий сир",
+      "ru": "Сливочный сыр",
+      "pl": "Serek śmietankowy",
+      "de": "Frischkäse",
+      "es": "Queso crema"
     },
     "synonyms": {
       "en": [],
-      "uk": ["крем-сир", "вершкового сиру", "сир вершковий"]
+      "uk": ["крем-сир", "вершкового сиру", "сир вершковий"],
+      "ru": ["творожный сыр", "сыр сливочный"],
+      "pl": ["serka śmietankowego", "ser kremowy"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "300",
@@ -414,11 +598,19 @@
     "category": "food",
     "names": {
       "en": "Cottage cheese",
-      "uk": "Кисломолочний сир"
+      "uk": "Кисломолочний сир",
+      "ru": "Творог",
+      "pl": "Twaróg",
+      "de": "Quark",
+      "es": "Requesón"
     },
     "synonyms": {
       "en": ["curd cheese", "quark"],
-      "uk": ["сир", "сиру", "творог"]
+      "uk": ["сир", "сиру", "творог"],
+      "ru": ["творога"],
+      "pl": ["twarogu", "ser biały"],
+      "de": ["speisequark"],
+      "es": ["queso fresco batido"]
     },
     "pack": {
       "qty": "500",
@@ -432,11 +624,19 @@
     "category": "food",
     "names": {
       "en": "Ricotta",
-      "uk": "Рікота"
+      "uk": "Рікота",
+      "ru": "Рикотта",
+      "pl": "Ricotta",
+      "de": "Ricotta",
+      "es": "Ricotta"
     },
     "synonyms": {
       "en": [],
-      "uk": ["рікоти"]
+      "uk": ["рікоти"],
+      "ru": ["рикотты"],
+      "pl": ["ricotty"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "250",
@@ -450,11 +650,19 @@
     "category": "food",
     "names": {
       "en": "Egg",
-      "uk": "Яйце"
+      "uk": "Яйце",
+      "ru": "Яйцо",
+      "pl": "Jajko",
+      "de": "Ei",
+      "es": "Huevo"
     },
     "synonyms": {
       "en": ["eggs"],
-      "uk": ["яйця", "яєць", "яйце куряче"]
+      "uk": ["яйця", "яєць", "яйце куряче"],
+      "ru": ["яйца", "яиц"],
+      "pl": ["jajka", "jajek", "jaja"],
+      "de": ["eier"],
+      "es": ["huevos"]
     },
     "pack": {
       "qty": "10",
@@ -469,11 +677,19 @@
     "category": "food",
     "names": {
       "en": "Egg yolk",
-      "uk": "Жовток"
+      "uk": "Жовток",
+      "ru": "Желток",
+      "pl": "Żółtko",
+      "de": "Eigelb",
+      "es": "Yema"
     },
     "synonyms": {
       "en": ["yolk", "yolks"],
-      "uk": ["жовтки", "жовтків"]
+      "uk": ["жовтки", "жовтків"],
+      "ru": ["желтка", "желтков"],
+      "pl": ["żółtka", "żółtek"],
+      "de": [],
+      "es": ["yemas"]
     },
     "pack": {
       "qty": "10",
@@ -488,11 +704,19 @@
     "category": "food",
     "names": {
       "en": "Egg white",
-      "uk": "Білок"
+      "uk": "Білок",
+      "ru": "Белок",
+      "pl": "Białko",
+      "de": "Eiweiß",
+      "es": "Clara"
     },
     "synonyms": {
       "en": ["egg whites"],
-      "uk": ["білки", "білків", "яєчний білок"]
+      "uk": ["білки", "білків", "яєчний білок"],
+      "ru": ["белка", "белков"],
+      "pl": ["białka", "białek"],
+      "de": ["eiklar"],
+      "es": ["claras"]
     },
     "pack": {
       "qty": "10",
@@ -507,11 +731,19 @@
     "category": "food",
     "names": {
       "en": "Sunflower oil",
-      "uk": "Олія соняшникова"
+      "uk": "Олія соняшникова",
+      "ru": "Подсолнечное масло",
+      "pl": "Olej słonecznikowy",
+      "de": "Sonnenblumenöl",
+      "es": "Aceite de girasol"
     },
     "synonyms": {
       "en": ["vegetable oil"],
-      "uk": ["олія", "олії", "соняшникова олія"]
+      "uk": ["олія", "олії", "соняшникова олія"],
+      "ru": ["масло подсолнечное", "растительное масло"],
+      "pl": ["oleju słonecznikowego", "olej"],
+      "de": ["öl"],
+      "es": ["aceite"]
     },
     "pack": {
       "qty": "1000",
@@ -525,11 +757,19 @@
     "category": "food",
     "names": {
       "en": "Rapeseed (canola) oil",
-      "uk": "Олія ріпакова"
+      "uk": "Олія ріпакова",
+      "ru": "Рапсовое масло",
+      "pl": "Olej rzepakowy",
+      "de": "Rapsöl",
+      "es": "Aceite de colza"
     },
     "synonyms": {
       "en": ["canola oil", "rapeseed oil"],
-      "uk": ["ріпакова олія"]
+      "uk": ["ріпакова олія"],
+      "ru": [],
+      "pl": ["oleju rzepakowego"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -543,11 +783,19 @@
     "category": "food",
     "names": {
       "en": "Olive oil",
-      "uk": "Олія оливкова"
+      "uk": "Олія оливкова",
+      "ru": "Оливковое масло",
+      "pl": "Oliwa z oliwek",
+      "de": "Olivenöl",
+      "es": "Aceite de oliva"
     },
     "synonyms": {
       "en": [],
-      "uk": ["оливкова олія", "оливкової олії"]
+      "uk": ["оливкова олія", "оливкової олії"],
+      "ru": [],
+      "pl": ["oliwy z oliwek", "oliwa"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "500",
@@ -561,11 +809,19 @@
     "category": "food",
     "names": {
       "en": "Coconut oil",
-      "uk": "Олія кокосова"
+      "uk": "Олія кокосова",
+      "ru": "Кокосовое масло",
+      "pl": "Olej kokosowy",
+      "de": "Kokosöl",
+      "es": "Aceite de coco"
     },
     "synonyms": {
       "en": [],
-      "uk": ["кокосова олія", "кокосової олії"]
+      "uk": ["кокосова олія", "кокосової олії"],
+      "ru": [],
+      "pl": ["oleju kokosowego"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "500",
@@ -579,11 +835,19 @@
     "category": "food",
     "names": {
       "en": "Cocoa butter",
-      "uk": "Какао-масло"
+      "uk": "Какао-масло",
+      "ru": "Какао-масло",
+      "pl": "Masło kakaowe",
+      "de": "Kakaobutter",
+      "es": "Manteca de cacao"
     },
     "synonyms": {
       "en": [],
-      "uk": ["какао масло"]
+      "uk": ["какао масло"],
+      "ru": ["масло какао"],
+      "pl": ["masła kakaowego"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "250",
@@ -597,11 +861,19 @@
     "category": "food",
     "names": {
       "en": "Salt",
-      "uk": "Сіль"
+      "uk": "Сіль",
+      "ru": "Соль",
+      "pl": "Sól",
+      "de": "Salz",
+      "es": "Sal"
     },
     "synonyms": {
       "en": ["table salt"],
-      "uk": ["солі"]
+      "uk": ["солі"],
+      "ru": ["соли"],
+      "pl": ["soli"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -615,11 +887,19 @@
     "category": "food",
     "names": {
       "en": "Baking powder",
-      "uk": "Розпушувач"
+      "uk": "Розпушувач",
+      "ru": "Разрыхлитель",
+      "pl": "Proszek do pieczenia",
+      "de": "Backpulver",
+      "es": "Levadura química"
     },
     "synonyms": {
       "en": [],
-      "uk": ["розпушувача", "розпушувач тіста"]
+      "uk": ["розпушувача", "розпушувач тіста"],
+      "ru": ["разрыхлителя"],
+      "pl": ["proszku do pieczenia"],
+      "de": [],
+      "es": ["polvo de hornear", "polvo para hornear"]
     },
     "pack": {
       "qty": "10",
@@ -633,11 +913,19 @@
     "category": "food",
     "names": {
       "en": "Baking soda",
-      "uk": "Сода харчова"
+      "uk": "Сода харчова",
+      "ru": "Сода пищевая",
+      "pl": "Soda oczyszczona",
+      "de": "Natron",
+      "es": "Bicarbonato sódico"
     },
     "synonyms": {
       "en": ["bicarbonate of soda", "bicarb"],
-      "uk": ["сода", "соди"]
+      "uk": ["сода", "соди"],
+      "ru": ["сода", "соды"],
+      "pl": ["sody oczyszczonej", "soda"],
+      "de": ["backsoda"],
+      "es": ["bicarbonato"]
     },
     "pack": {
       "qty": "500",
@@ -651,11 +939,19 @@
     "category": "food",
     "names": {
       "en": "Dry yeast",
-      "uk": "Дріжджі сухі"
+      "uk": "Дріжджі сухі",
+      "ru": "Дрожжи сухие",
+      "pl": "Drożdże suche",
+      "de": "Trockenhefe",
+      "es": "Levadura seca"
     },
     "synonyms": {
       "en": ["yeast", "active dry yeast"],
-      "uk": ["дріжджі", "дріжджів", "сухі дріжджі"]
+      "uk": ["дріжджі", "дріжджів", "сухі дріжджі"],
+      "ru": ["дрожжи", "дрожжей"],
+      "pl": ["drożdży", "drożdże"],
+      "de": ["hefe"],
+      "es": ["levadura de panadería"]
     },
     "pack": {
       "qty": "11",
@@ -669,11 +965,19 @@
     "category": "food",
     "names": {
       "en": "Vanilla extract",
-      "uk": "Ванільний екстракт"
+      "uk": "Ванільний екстракт",
+      "ru": "Ванильный экстракт",
+      "pl": "Ekstrakt waniliowy",
+      "de": "Vanilleextrakt",
+      "es": "Extracto de vainilla"
     },
     "synonyms": {
       "en": ["vanilla"],
-      "uk": ["ваніль", "ванілі", "екстракт ванілі"]
+      "uk": ["ваніль", "ванілі", "екстракт ванілі"],
+      "ru": ["ваниль"],
+      "pl": ["ekstraktu waniliowego"],
+      "de": [],
+      "es": ["vainilla"]
     },
     "pack": {
       "qty": "50",
@@ -687,11 +991,19 @@
     "category": "food",
     "names": {
       "en": "Ground cinnamon",
-      "uk": "Кориця мелена"
+      "uk": "Кориця мелена",
+      "ru": "Корица молотая",
+      "pl": "Cynamon mielony",
+      "de": "Zimt",
+      "es": "Canela molida"
     },
     "synonyms": {
       "en": ["cinnamon"],
-      "uk": ["кориця", "кориці"]
+      "uk": ["кориця", "кориці"],
+      "ru": ["корица", "корицы"],
+      "pl": ["cynamon", "cynamonu"],
+      "de": [],
+      "es": ["canela"]
     },
     "pack": {
       "qty": "20",
@@ -705,11 +1017,19 @@
     "category": "food",
     "names": {
       "en": "Cocoa powder",
-      "uk": "Какао-порошок"
+      "uk": "Какао-порошок",
+      "ru": "Какао-порошок",
+      "pl": "Kakao",
+      "de": "Kakaopulver",
+      "es": "Cacao en polvo"
     },
     "synonyms": {
       "en": ["cocoa"],
-      "uk": ["какао"]
+      "uk": ["какао"],
+      "ru": ["какао"],
+      "pl": ["kakao w proszku"],
+      "de": ["kakao"],
+      "es": ["cacao"]
     },
     "pack": {
       "qty": "100",
@@ -723,11 +1043,19 @@
     "category": "food",
     "names": {
       "en": "Instant coffee",
-      "uk": "Кава розчинна"
+      "uk": "Кава розчинна",
+      "ru": "Кофе растворимый",
+      "pl": "Kawa rozpuszczalna",
+      "de": "Instantkaffee",
+      "es": "Café soluble"
     },
     "synonyms": {
       "en": ["coffee"],
-      "uk": ["кава", "кави", "розчинна кава"]
+      "uk": ["кава", "кави", "розчинна кава"],
+      "ru": ["растворимый кофе", "кофе"],
+      "pl": ["kawy rozpuszczalnej"],
+      "de": ["löslicher kaffee"],
+      "es": ["café instantáneo"]
     },
     "pack": {
       "qty": "100",
@@ -741,11 +1069,19 @@
     "category": "food",
     "names": {
       "en": "Gelatin",
-      "uk": "Желатин"
+      "uk": "Желатин",
+      "ru": "Желатин",
+      "pl": "Żelatyna",
+      "de": "Gelatine",
+      "es": "Gelatina"
     },
     "synonyms": {
       "en": ["gelatine"],
-      "uk": ["желатину"]
+      "uk": ["желатину"],
+      "ru": ["желатина"],
+      "pl": ["żelatyny"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "10",
@@ -759,11 +1095,19 @@
     "category": "food",
     "names": {
       "en": "Agar-agar",
-      "uk": "Агар-агар"
+      "uk": "Агар-агар",
+      "ru": "Агар-агар",
+      "pl": "Agar-agar",
+      "de": "Agar-Agar",
+      "es": "Agar-agar"
     },
     "synonyms": {
       "en": ["agar"],
-      "uk": ["агар"]
+      "uk": ["агар"],
+      "ru": ["агар"],
+      "pl": ["agar"],
+      "de": ["agar"],
+      "es": ["agar"]
     },
     "pack": {
       "qty": "10",
@@ -775,11 +1119,19 @@
     "category": "food",
     "names": {
       "en": "Food colouring",
-      "uk": "Харчовий барвник"
+      "uk": "Харчовий барвник",
+      "ru": "Пищевой краситель",
+      "pl": "Barwnik spożywczy",
+      "de": "Lebensmittelfarbe",
+      "es": "Colorante alimentario"
     },
     "synonyms": {
       "en": ["food coloring", "gel colour"],
-      "uk": ["барвник", "барвника"]
+      "uk": ["барвник", "барвника"],
+      "ru": ["краситель"],
+      "pl": ["barwnika spożywczego"],
+      "de": [],
+      "es": ["colorante"]
     },
     "pack": {
       "qty": "10",
@@ -791,11 +1143,19 @@
     "category": "food",
     "names": {
       "en": "Sprinkles",
-      "uk": "Посипка кондитерська"
+      "uk": "Посипка кондитерська",
+      "ru": "Посыпка кондитерская",
+      "pl": "Posypka cukiernicza",
+      "de": "Streusel",
+      "es": "Sprinkles"
     },
     "synonyms": {
       "en": [],
-      "uk": ["посипка", "посипки"]
+      "uk": ["посипка", "посипки"],
+      "ru": ["посыпка", "посыпки"],
+      "pl": ["posypka", "posypki"],
+      "de": ["zuckerstreusel"],
+      "es": ["fideos de colores"]
     },
     "pack": {
       "qty": "50",
@@ -807,11 +1167,19 @@
     "category": "food",
     "names": {
       "en": "Fondant",
-      "uk": "Мастика цукрова"
+      "uk": "Мастика цукрова",
+      "ru": "Мастика сахарная",
+      "pl": "Masa cukrowa",
+      "de": "Fondant",
+      "es": "Fondant"
     },
     "synonyms": {
       "en": ["sugar paste"],
-      "uk": ["мастика", "мастики"]
+      "uk": ["мастика", "мастики"],
+      "ru": ["мастика", "мастики"],
+      "pl": ["masy cukrowej", "fondant"],
+      "de": ["rollfondant"],
+      "es": []
     },
     "pack": {
       "qty": "500",
@@ -823,11 +1191,19 @@
     "category": "food",
     "names": {
       "en": "Marzipan / almond paste",
-      "uk": "Марципан"
+      "uk": "Марципан",
+      "ru": "Марципан",
+      "pl": "Marcepan",
+      "de": "Marzipan",
+      "es": "Mazapán"
     },
     "synonyms": {
       "en": ["almond paste", "marzipan"],
-      "uk": ["марципану", "мигдальна паста"]
+      "uk": ["марципану", "мигдальна паста"],
+      "ru": [],
+      "pl": ["marcepanu"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "200",
@@ -841,11 +1217,19 @@
     "category": "food",
     "names": {
       "en": "Dark chocolate",
-      "uk": "Шоколад чорний"
+      "uk": "Шоколад чорний",
+      "ru": "Шоколад тёмный",
+      "pl": "Czekolada gorzka",
+      "de": "Zartbitterschokolade",
+      "es": "Chocolate negro"
     },
     "synonyms": {
       "en": ["chocolate", "bittersweet chocolate"],
-      "uk": ["шоколад", "шоколаду", "чорний шоколад", "чорного шоколаду"]
+      "uk": ["шоколад", "шоколаду", "чорний шоколад", "чорного шоколаду"],
+      "ru": ["тёмный шоколад", "темный шоколад", "шоколад", "горький шоколад"],
+      "pl": ["czekolady gorzkiej", "czekolada", "deserowa czekolada"],
+      "de": ["schokolade"],
+      "es": ["chocolate"]
     },
     "pack": {
       "qty": "100",
@@ -857,11 +1241,19 @@
     "category": "food",
     "names": {
       "en": "Milk chocolate",
-      "uk": "Шоколад молочний"
+      "uk": "Шоколад молочний",
+      "ru": "Шоколад молочный",
+      "pl": "Czekolada mleczna",
+      "de": "Vollmilchschokolade",
+      "es": "Chocolate con leche"
     },
     "synonyms": {
       "en": [],
-      "uk": ["молочний шоколад", "молочного шоколаду"]
+      "uk": ["молочний шоколад", "молочного шоколаду"],
+      "ru": ["молочный шоколад"],
+      "pl": ["czekolady mlecznej"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "100",
@@ -873,11 +1265,19 @@
     "category": "food",
     "names": {
       "en": "White chocolate",
-      "uk": "Шоколад білий"
+      "uk": "Шоколад білий",
+      "ru": "Шоколад белый",
+      "pl": "Czekolada biała",
+      "de": "Weiße Schokolade",
+      "es": "Chocolate blanco"
     },
     "synonyms": {
       "en": [],
-      "uk": ["білий шоколад", "білого шоколаду"]
+      "uk": ["білий шоколад", "білого шоколаду"],
+      "ru": ["белый шоколад"],
+      "pl": ["biała czekolada", "białej czekolady"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "100",
@@ -891,11 +1291,19 @@
     "category": "food",
     "names": {
       "en": "Chocolate chips",
-      "uk": "Шоколадні краплі"
+      "uk": "Шоколадні краплі",
+      "ru": "Шоколадные капли",
+      "pl": "Kropelki czekoladowe",
+      "de": "Schokotropfen",
+      "es": "Pepitas de chocolate"
     },
     "synonyms": {
       "en": ["choc chips"],
-      "uk": ["шоколадних крапель", "дропси"]
+      "uk": ["шоколадних крапель", "дропси"],
+      "ru": ["капли шоколадные"],
+      "pl": ["groszki czekoladowe"],
+      "de": ["schokostückchen"],
+      "es": ["chips de chocolate"]
     },
     "pack": {
       "qty": "200",
@@ -909,11 +1317,19 @@
     "category": "food",
     "names": {
       "en": "Almonds",
-      "uk": "Мигдаль"
+      "uk": "Мигдаль",
+      "ru": "Миндаль",
+      "pl": "Migdały",
+      "de": "Mandeln",
+      "es": "Almendras"
     },
     "synonyms": {
       "en": ["almond"],
-      "uk": ["мигдалю"]
+      "uk": ["мигдалю"],
+      "ru": ["миндаля"],
+      "pl": ["migdałów"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "200",
@@ -928,11 +1344,19 @@
     "category": "food",
     "names": {
       "en": "Walnuts",
-      "uk": "Волоські горіхи"
+      "uk": "Волоські горіхи",
+      "ru": "Грецкие орехи",
+      "pl": "Orzechy włoskie",
+      "de": "Walnüsse",
+      "es": "Nueces"
     },
     "synonyms": {
       "en": ["walnut"],
-      "uk": ["горіхи", "горіхів", "волоських горіхів"]
+      "uk": ["горіхи", "горіхів", "волоських горіхів"],
+      "ru": ["грецкий орех", "грецких орехов"],
+      "pl": ["orzechów włoskich"],
+      "de": ["walnusskerne"],
+      "es": []
     },
     "pack": {
       "qty": "200",
@@ -946,11 +1370,19 @@
     "category": "food",
     "names": {
       "en": "Hazelnuts",
-      "uk": "Фундук"
+      "uk": "Фундук",
+      "ru": "Фундук",
+      "pl": "Orzechy laskowe",
+      "de": "Haselnüsse",
+      "es": "Avellanas"
     },
     "synonyms": {
       "en": ["hazelnut", "filberts"],
-      "uk": ["фундука", "лісові горіхи"]
+      "uk": ["фундука", "лісові горіхи"],
+      "ru": ["лесной орех"],
+      "pl": ["orzechów laskowych"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "200",
@@ -964,11 +1396,19 @@
     "category": "food",
     "names": {
       "en": "Coconut flakes",
-      "uk": "Кокосова стружка"
+      "uk": "Кокосова стружка",
+      "ru": "Кокосовая стружка",
+      "pl": "Wiórki kokosowe",
+      "de": "Kokosraspeln",
+      "es": "Coco rallado"
     },
     "synonyms": {
       "en": ["desiccated coconut", "shredded coconut"],
-      "uk": ["кокосової стружки", "кокос"]
+      "uk": ["кокосової стружки", "кокос"],
+      "ru": [],
+      "pl": ["wiórków kokosowych"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "100",
@@ -982,11 +1422,19 @@
     "category": "food",
     "names": {
       "en": "Raisins",
-      "uk": "Родзинки"
+      "uk": "Родзинки",
+      "ru": "Изюм",
+      "pl": "Rodzynki",
+      "de": "Rosinen",
+      "es": "Pasas"
     },
     "synonyms": {
       "en": ["raisin"],
-      "uk": ["родзинок", "ізюм"]
+      "uk": ["родзинок", "ізюм"],
+      "ru": ["изюма"],
+      "pl": ["rodzynek"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "200",
@@ -1000,11 +1448,19 @@
     "category": "food",
     "names": {
       "en": "Poppy seeds",
-      "uk": "Мак"
+      "uk": "Мак",
+      "ru": "Мак",
+      "pl": "Mak",
+      "de": "Mohn",
+      "es": "Semillas de amapola"
     },
     "synonyms": {
       "en": ["poppy seed"],
-      "uk": ["маку"]
+      "uk": ["маку"],
+      "ru": ["мака"],
+      "pl": ["maku"],
+      "de": ["mohnsamen"],
+      "es": ["amapola"]
     },
     "pack": {
       "qty": "200",
@@ -1018,11 +1474,19 @@
     "category": "food",
     "names": {
       "en": "Sesame seeds",
-      "uk": "Кунжут"
+      "uk": "Кунжут",
+      "ru": "Кунжут",
+      "pl": "Sezam",
+      "de": "Sesam",
+      "es": "Sésamo"
     },
     "synonyms": {
       "en": ["sesame"],
-      "uk": ["кунжуту"]
+      "uk": ["кунжуту"],
+      "ru": ["кунжута"],
+      "pl": ["sezamu"],
+      "de": [],
+      "es": ["ajonjolí"]
     },
     "pack": {
       "qty": "100",
@@ -1036,11 +1500,19 @@
     "category": "food",
     "names": {
       "en": "Lemon",
-      "uk": "Лимон"
+      "uk": "Лимон",
+      "ru": "Лимон",
+      "pl": "Cytryna",
+      "de": "Zitrone",
+      "es": "Limón"
     },
     "synonyms": {
       "en": ["lemons"],
-      "uk": ["лимона", "лимони", "лимонів"]
+      "uk": ["лимона", "лимони", "лимонів"],
+      "ru": ["лимона", "лимонов"],
+      "pl": ["cytryny", "cytryn"],
+      "de": ["zitronen"],
+      "es": ["limones"]
     },
     "pack": {
       "qty": "1",
@@ -1054,11 +1526,19 @@
     "category": "food",
     "names": {
       "en": "Lemon juice",
-      "uk": "Лимонний сік"
+      "uk": "Лимонний сік",
+      "ru": "Лимонный сок",
+      "pl": "Sok z cytryny",
+      "de": "Zitronensaft",
+      "es": "Zumo de limón"
     },
     "synonyms": {
       "en": [],
-      "uk": ["лимонного соку", "сік лимона"]
+      "uk": ["лимонного соку", "сік лимона"],
+      "ru": ["сок лимона"],
+      "pl": ["soku z cytryny"],
+      "de": [],
+      "es": ["jugo de limón"]
     },
     "pack": {
       "qty": "250",
@@ -1072,11 +1552,19 @@
     "category": "food",
     "names": {
       "en": "Orange",
-      "uk": "Апельсин"
+      "uk": "Апельсин",
+      "ru": "Апельсин",
+      "pl": "Pomarańcza",
+      "de": "Orange",
+      "es": "Naranja"
     },
     "synonyms": {
       "en": ["oranges"],
-      "uk": ["апельсина", "апельсини", "апельсинів"]
+      "uk": ["апельсина", "апельсини", "апельсинів"],
+      "ru": ["апельсина", "апельсинов"],
+      "pl": ["pomarańczy"],
+      "de": ["orangen"],
+      "es": ["naranjas"]
     },
     "pack": {
       "qty": "1",
@@ -1090,11 +1578,19 @@
     "category": "food",
     "names": {
       "en": "Apple",
-      "uk": "Яблуко"
+      "uk": "Яблуко",
+      "ru": "Яблоко",
+      "pl": "Jabłko",
+      "de": "Apfel",
+      "es": "Manzana"
     },
     "synonyms": {
       "en": ["apples"],
-      "uk": ["яблука", "яблук"]
+      "uk": ["яблука", "яблук"],
+      "ru": ["яблока", "яблок"],
+      "pl": ["jabłka", "jabłek"],
+      "de": ["äpfel"],
+      "es": ["manzanas"]
     },
     "pack": {
       "qty": "1000",
@@ -1108,11 +1604,19 @@
     "category": "food",
     "names": {
       "en": "Banana",
-      "uk": "Банан"
+      "uk": "Банан",
+      "ru": "Банан",
+      "pl": "Banan",
+      "de": "Banane",
+      "es": "Plátano"
     },
     "synonyms": {
       "en": ["bananas"],
-      "uk": ["банана", "банани", "бананів"]
+      "uk": ["банана", "банани", "бананів"],
+      "ru": ["банана", "бананов"],
+      "pl": ["banany", "bananów"],
+      "de": ["bananen"],
+      "es": ["plátanos", "banana"]
     },
     "pack": {
       "qty": "1000",
@@ -1127,11 +1631,19 @@
     "category": "food",
     "names": {
       "en": "Strawberries",
-      "uk": "Полуниця"
+      "uk": "Полуниця",
+      "ru": "Клубника",
+      "pl": "Truskawki",
+      "de": "Erdbeeren",
+      "es": "Fresas"
     },
     "synonyms": {
       "en": ["strawberry"],
-      "uk": ["полуниці", "полуниць"]
+      "uk": ["полуниці", "полуниць"],
+      "ru": ["клубники"],
+      "pl": ["truskawek"],
+      "de": [],
+      "es": ["fresa"]
     },
     "pack": {
       "qty": "500",
@@ -1146,11 +1658,19 @@
     "category": "food",
     "names": {
       "en": "Raspberries",
-      "uk": "Малина"
+      "uk": "Малина",
+      "ru": "Малина",
+      "pl": "Maliny",
+      "de": "Himbeeren",
+      "es": "Frambuesas"
     },
     "synonyms": {
       "en": ["raspberry"],
-      "uk": ["малини"]
+      "uk": ["малини"],
+      "ru": ["малины"],
+      "pl": ["malin"],
+      "de": [],
+      "es": ["frambuesa"]
     },
     "pack": {
       "qty": "250",
@@ -1164,11 +1684,19 @@
     "category": "food",
     "names": {
       "en": "Blueberries",
-      "uk": "Лохина"
+      "uk": "Лохина",
+      "ru": "Голубика",
+      "pl": "Borówki",
+      "de": "Heidelbeeren",
+      "es": "Arándanos"
     },
     "synonyms": {
       "en": ["blueberry"],
-      "uk": ["лохини", "чорниця", "чорниці"]
+      "uk": ["лохини", "чорниця", "чорниці"],
+      "ru": ["черника", "голубики"],
+      "pl": ["borówek", "borówka amerykańska"],
+      "de": ["blaubeeren"],
+      "es": []
     },
     "pack": {
       "qty": "250",
@@ -1182,11 +1710,19 @@
     "category": "food",
     "names": {
       "en": "Carrot",
-      "uk": "Морква"
+      "uk": "Морква",
+      "ru": "Морковь",
+      "pl": "Marchew",
+      "de": "Karotte",
+      "es": "Zanahoria"
     },
     "synonyms": {
       "en": ["carrots"],
-      "uk": ["моркви", "морквина"]
+      "uk": ["моркви", "морквина"],
+      "ru": ["моркови"],
+      "pl": ["marchewka", "marchewki"],
+      "de": ["karotten", "möhren"],
+      "es": ["zanahorias"]
     },
     "pack": {
       "qty": "1000",
@@ -1201,11 +1737,19 @@
     "category": "food",
     "names": {
       "en": "Pumpkin purée",
-      "uk": "Гарбузове пюре"
+      "uk": "Гарбузове пюре",
+      "ru": "Тыквенное пюре",
+      "pl": "Puree z dyni",
+      "de": "Kürbispüree",
+      "es": "Puré de calabaza"
     },
     "synonyms": {
       "en": ["pumpkin puree", "pumpkin"],
-      "uk": ["гарбуз", "гарбуза", "пюре з гарбуза"]
+      "uk": ["гарбуз", "гарбуза", "пюре з гарбуза"],
+      "ru": ["пюре из тыквы"],
+      "pl": ["puree dyniowe"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "425",
@@ -1219,11 +1763,19 @@
     "category": "food",
     "names": {
       "en": "Water",
-      "uk": "Вода"
+      "uk": "Вода",
+      "ru": "Вода",
+      "pl": "Woda",
+      "de": "Wasser",
+      "es": "Agua"
     },
     "synonyms": {
       "en": [],
-      "uk": ["води"]
+      "uk": ["води"],
+      "ru": ["воды"],
+      "pl": ["wody"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -1237,11 +1789,19 @@
     "category": "candle",
     "names": {
       "en": "Soy wax",
-      "uk": "Соєвий віск"
+      "uk": "Соєвий віск",
+      "ru": "Соевый воск",
+      "pl": "Wosk sojowy",
+      "de": "Sojawachs",
+      "es": "Cera de soja"
     },
     "synonyms": {
       "en": ["soy candle wax"],
-      "uk": ["віск соєвий", "соєвого воску"]
+      "uk": ["віск соєвий", "соєвого воску"],
+      "ru": ["соевого воска"],
+      "pl": ["wosku sojowego"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -1253,11 +1813,19 @@
     "category": "candle",
     "names": {
       "en": "Paraffin wax",
-      "uk": "Парафін"
+      "uk": "Парафін",
+      "ru": "Парафин",
+      "pl": "Parafina",
+      "de": "Paraffin",
+      "es": "Parafina"
     },
     "synonyms": {
       "en": ["paraffin"],
-      "uk": ["парафіну", "парафіновий віск"]
+      "uk": ["парафіну", "парафіновий віск"],
+      "ru": ["парафина"],
+      "pl": ["parafiny"],
+      "de": ["paraffinwachs"],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -1269,11 +1837,19 @@
     "category": "candle",
     "names": {
       "en": "Beeswax",
-      "uk": "Бджолиний віск"
+      "uk": "Бджолиний віск",
+      "ru": "Пчелиный воск",
+      "pl": "Wosk pszczeli",
+      "de": "Bienenwachs",
+      "es": "Cera de abeja"
     },
     "synonyms": {
       "en": [],
-      "uk": ["бджолиного воску", "віск бджолиний"]
+      "uk": ["бджолиного воску", "віск бджолиний"],
+      "ru": ["пчелиного воска"],
+      "pl": ["wosku pszczelego"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -1285,11 +1861,19 @@
     "category": "candle",
     "names": {
       "en": "Coconut wax",
-      "uk": "Кокосовий віск"
+      "uk": "Кокосовий віск",
+      "ru": "Кокосовый воск",
+      "pl": "Wosk kokosowy",
+      "de": "Kokoswachs",
+      "es": "Cera de coco"
     },
     "synonyms": {
       "en": [],
-      "uk": ["кокосового воску"]
+      "uk": ["кокосового воску"],
+      "ru": [],
+      "pl": ["wosku kokosowego"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -1301,11 +1885,19 @@
     "category": "candle",
     "names": {
       "en": "Rapeseed wax",
-      "uk": "Ріпаковий віск"
+      "uk": "Ріпаковий віск",
+      "ru": "Рапсовый воск",
+      "pl": "Wosk rzepakowy",
+      "de": "Rapswachs",
+      "es": "Cera de colza"
     },
     "synonyms": {
       "en": [],
-      "uk": ["ріпакового воску"]
+      "uk": ["ріпакового воску"],
+      "ru": [],
+      "pl": ["wosku rzepakowego"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -1317,11 +1909,19 @@
     "category": "candle",
     "names": {
       "en": "Cotton wick",
-      "uk": "Гніт бавовняний"
+      "uk": "Гніт бавовняний",
+      "ru": "Фитиль хлопковый",
+      "pl": "Knot bawełniany",
+      "de": "Baumwolldocht",
+      "es": "Mecha de algodón"
     },
     "synonyms": {
       "en": ["wick", "wicks"],
-      "uk": ["гніт", "ґніт", "гноти", "гнотів"]
+      "uk": ["гніт", "ґніт", "гноти", "гнотів"],
+      "ru": ["фитиль", "фитиля"],
+      "pl": ["knot", "knota"],
+      "de": ["docht"],
+      "es": ["mecha"]
     },
     "pack": {
       "qty": "100",
@@ -1333,11 +1933,19 @@
     "category": "candle",
     "names": {
       "en": "Wooden wick",
-      "uk": "Гніт дерев'яний"
+      "uk": "Гніт дерев'яний",
+      "ru": "Фитиль деревянный",
+      "pl": "Knot drewniany",
+      "de": "Holzdocht",
+      "es": "Mecha de madera"
     },
     "synonyms": {
       "en": ["wood wick"],
-      "uk": ["дерев'яний гніт", "дерев'яні гноти"]
+      "uk": ["дерев'яний гніт", "дерев'яні гноти"],
+      "ru": ["деревянный фитиль"],
+      "pl": ["drewniany knot"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "20",
@@ -1349,11 +1957,19 @@
     "category": "candle",
     "names": {
       "en": "Wick sticker",
-      "uk": "Наклейка для гніту"
+      "uk": "Наклейка для гніту",
+      "ru": "Наклейка для фитиля",
+      "pl": "Naklejka do knota",
+      "de": "Dochtaufkleber",
+      "es": "Adhesivo para mecha"
     },
     "synonyms": {
       "en": ["wick stickers"],
-      "uk": ["наклейки для гнотів", "стікер для гніту"]
+      "uk": ["наклейки для гнотів", "стікер для гніту"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "100",
@@ -1365,11 +1981,19 @@
     "category": "candle",
     "names": {
       "en": "Fragrance oil",
-      "uk": "Аромаолія"
+      "uk": "Аромаолія",
+      "ru": "Отдушка",
+      "pl": "Olejek zapachowy",
+      "de": "Duftöl",
+      "es": "Aceite aromático"
     },
     "synonyms": {
       "en": ["fragrance", "scent"],
-      "uk": ["аромаолії", "віддушка", "віддушки", "аромат"]
+      "uk": ["аромаолії", "віддушка", "віддушки", "аромат"],
+      "ru": ["аромамасло", "отдушки"],
+      "pl": ["olejku zapachowego"],
+      "de": [],
+      "es": ["fragancia"]
     },
     "pack": {
       "qty": "100",
@@ -1381,11 +2005,19 @@
     "category": "candle",
     "names": {
       "en": "Essential oil",
-      "uk": "Ефірна олія"
+      "uk": "Ефірна олія",
+      "ru": "Эфирное масло",
+      "pl": "Olejek eteryczny",
+      "de": "Ätherisches Öl",
+      "es": "Aceite esencial"
     },
     "synonyms": {
       "en": [],
-      "uk": ["ефірної олії", "ефірна олія"]
+      "uk": ["ефірної олії", "ефірна олія"],
+      "ru": [],
+      "pl": ["olejku eterycznego"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "10",
@@ -1397,11 +2029,19 @@
     "category": "candle",
     "names": {
       "en": "Candle dye",
-      "uk": "Барвник для свічок"
+      "uk": "Барвник для свічок",
+      "ru": "Краситель для свечей",
+      "pl": "Barwnik do świec",
+      "de": "Kerzenfarbe",
+      "es": "Colorante para velas"
     },
     "synonyms": {
       "en": ["wax dye"],
-      "uk": ["барвника для свічок", "барвник для воску"]
+      "uk": ["барвника для свічок", "барвник для воску"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "10",
@@ -1413,11 +2053,19 @@
     "category": "packaging",
     "names": {
       "en": "Candle jar",
-      "uk": "Банка для свічки"
+      "uk": "Банка для свічки",
+      "ru": "Банка для свечи",
+      "pl": "Słoik do świecy",
+      "de": "Kerzenglas",
+      "es": "Vaso para vela"
     },
     "synonyms": {
       "en": ["candle tin", "candle vessel"],
-      "uk": ["банка", "банки для свічок", "тара для свічки"]
+      "uk": ["банка", "банки для свічок", "тара для свічки"],
+      "ru": ["стакан для свечи"],
+      "pl": ["szkło do świecy"],
+      "de": [],
+      "es": ["tarro para vela"]
     },
     "pack": {
       "qty": "12",
@@ -1429,11 +2077,19 @@
     "category": "soap",
     "names": {
       "en": "Clear melt & pour soap base",
-      "uk": "Мильна основа прозора"
+      "uk": "Мильна основа прозора",
+      "ru": "Мыльная основа прозрачная",
+      "pl": "Baza mydlana przezroczysta",
+      "de": "Transparente Seifenbasis",
+      "es": "Base de jabón transparente"
     },
     "synonyms": {
       "en": ["clear soap base", "glycerin soap base"],
-      "uk": ["прозора мильна основа", "прозорої основи"]
+      "uk": ["прозора мильна основа", "прозорої основи"],
+      "ru": ["мыльная основа"],
+      "pl": ["baza mydlana"],
+      "de": ["seifenbasis"],
+      "es": ["base de jabón", "glicerina para jabón"]
     },
     "pack": {
       "qty": "1000",
@@ -1445,11 +2101,19 @@
     "category": "soap",
     "names": {
       "en": "White melt & pour soap base",
-      "uk": "Мильна основа біла"
+      "uk": "Мильна основа біла",
+      "ru": "Мыльная основа белая",
+      "pl": "Baza mydlana biała",
+      "de": "Weiße Seifenbasis",
+      "es": "Base de jabón blanca"
     },
     "synonyms": {
       "en": ["white soap base", "soap base"],
-      "uk": ["мильна основа", "мильної основи", "біла основа"]
+      "uk": ["мильна основа", "мильної основи", "біла основа"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "1000",
@@ -1461,11 +2125,19 @@
     "category": "soap",
     "names": {
       "en": "Shea butter",
-      "uk": "Масло ші"
+      "uk": "Масло ші",
+      "ru": "Масло ши",
+      "pl": "Masło shea",
+      "de": "Sheabutter",
+      "es": "Manteca de karité"
     },
     "synonyms": {
       "en": [],
-      "uk": ["олія ші", "масла ші"]
+      "uk": ["олія ші", "масла ші"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "250",
@@ -1477,11 +2149,19 @@
     "category": "soap",
     "names": {
       "en": "Castor oil",
-      "uk": "Рицинова олія"
+      "uk": "Рицинова олія",
+      "ru": "Касторовое масло",
+      "pl": "Olej rycynowy",
+      "de": "Rizinusöl",
+      "es": "Aceite de ricino"
     },
     "synonyms": {
       "en": [],
-      "uk": ["рицинової олії"]
+      "uk": ["рицинової олії"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "100",
@@ -1493,11 +2173,19 @@
     "category": "soap",
     "names": {
       "en": "Sodium hydroxide (lye)",
-      "uk": "Гідроксид натрію (луг)"
+      "uk": "Гідроксид натрію (луг)",
+      "ru": "Гидроксид натрия (щёлочь)",
+      "pl": "Wodorotlenek sodu (ług)",
+      "de": "Natriumhydroxid (Lauge)",
+      "es": "Hidróxido de sodio (sosa)"
     },
     "synonyms": {
       "en": ["lye", "naoh", "caustic soda"],
-      "uk": ["луг", "лугу", "гідроксид натрію", "каустична сода"]
+      "uk": ["луг", "лугу", "гідроксид натрію", "каустична сода"],
+      "ru": ["щёлочь", "щелочь", "каустик"],
+      "pl": ["ług", "soda kaustyczna"],
+      "de": ["natronlauge", "ätznatron"],
+      "es": ["sosa cáustica"]
     },
     "pack": {
       "qty": "1000",
@@ -1509,11 +2197,19 @@
     "category": "soap",
     "names": {
       "en": "Distilled water",
-      "uk": "Дистильована вода"
+      "uk": "Дистильована вода",
+      "ru": "Дистиллированная вода",
+      "pl": "Woda destylowana",
+      "de": "Destilliertes Wasser",
+      "es": "Agua destilada"
     },
     "synonyms": {
       "en": [],
-      "uk": ["дистильованої води", "дистилят"]
+      "uk": ["дистильованої води", "дистилят"],
+      "ru": [],
+      "pl": ["wody destylowanej"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "5000",
@@ -1527,11 +2223,19 @@
     "category": "soap",
     "names": {
       "en": "Glycerin",
-      "uk": "Гліцерин"
+      "uk": "Гліцерин",
+      "ru": "Глицерин",
+      "pl": "Gliceryna",
+      "de": "Glycerin",
+      "es": "Glicerina"
     },
     "synonyms": {
       "en": ["glycerine"],
-      "uk": ["гліцерину"]
+      "uk": ["гліцерину"],
+      "ru": ["глицерина"],
+      "pl": ["gliceryny"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "100",
@@ -1543,11 +2247,19 @@
     "category": "soap",
     "names": {
       "en": "Mica pigment",
-      "uk": "Слюда (пігмент)"
+      "uk": "Слюда (пігмент)",
+      "ru": "Слюда (пигмент)",
+      "pl": "Mika (pigment)",
+      "de": "Mica-Pigment",
+      "es": "Mica (pigmento)"
     },
     "synonyms": {
       "en": ["mica", "pigment"],
-      "uk": ["слюда", "слюди", "пігмент", "пігменту"]
+      "uk": ["слюда", "слюди", "пігмент", "пігменту"],
+      "ru": ["слюда", "мика"],
+      "pl": ["mika"],
+      "de": ["mica"],
+      "es": ["mica"]
     },
     "pack": {
       "qty": "10",
@@ -1559,11 +2271,19 @@
     "category": "soap",
     "names": {
       "en": "Kaolin clay",
-      "uk": "Глина біла (каолін)"
+      "uk": "Глина біла (каолін)",
+      "ru": "Глина белая (каолин)",
+      "pl": "Glinka biała (kaolin)",
+      "de": "Kaolin (weiße Tonerde)",
+      "es": "Arcilla blanca (caolín)"
     },
     "synonyms": {
       "en": ["clay", "kaolin"],
-      "uk": ["глина", "глини", "каолін"]
+      "uk": ["глина", "глини", "каолін"],
+      "ru": ["каолин", "белая глина"],
+      "pl": ["kaolin", "glinka"],
+      "de": ["kaolin", "tonerde"],
+      "es": ["caolín"]
     },
     "pack": {
       "qty": "100",
@@ -1575,11 +2295,19 @@
     "category": "soap",
     "names": {
       "en": "Dried flowers",
-      "uk": "Сухоцвіти"
+      "uk": "Сухоцвіти",
+      "ru": "Сухоцветы",
+      "pl": "Suszone kwiaty",
+      "de": "Trockenblumen",
+      "es": "Flores secas"
     },
     "synonyms": {
       "en": ["dried petals"],
-      "uk": ["сухоцвітів", "сушені квіти"]
+      "uk": ["сухоцвітів", "сушені квіти"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "20",
@@ -1591,11 +2319,19 @@
     "category": "other",
     "names": {
       "en": "Reed diffuser base",
-      "uk": "Основа для дифузора"
+      "uk": "Основа для дифузора",
+      "ru": "Основа для диффузора",
+      "pl": "Baza do dyfuzora",
+      "de": "Diffusor-Basis",
+      "es": "Base para difusor"
     },
     "synonyms": {
       "en": ["diffuser base"],
-      "uk": ["основи для дифузора"]
+      "uk": ["основи для дифузора"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "500",
@@ -1607,11 +2343,19 @@
     "category": "other",
     "names": {
       "en": "Reed sticks",
-      "uk": "Палички для дифузора"
+      "uk": "Палички для дифузора",
+      "ru": "Палочки для диффузора",
+      "pl": "Patyczki do dyfuzora",
+      "de": "Diffusorstäbchen",
+      "es": "Varillas para difusor"
     },
     "synonyms": {
       "en": ["reeds", "diffuser sticks"],
-      "uk": ["палички", "паличок", "ротангові палички"]
+      "uk": ["палички", "паличок", "ротангові палички"],
+      "ru": ["палочки"],
+      "pl": ["patyczki"],
+      "de": ["stäbchen"],
+      "es": ["varillas"]
     },
     "pack": {
       "qty": "100",
@@ -1623,11 +2367,19 @@
     "category": "packaging",
     "names": {
       "en": "Diffuser bottle",
-      "uk": "Флакон для дифузора"
+      "uk": "Флакон для дифузора",
+      "ru": "Флакон для диффузора",
+      "pl": "Butelka do dyfuzora",
+      "de": "Diffusorflasche",
+      "es": "Frasco para difusor"
     },
     "synonyms": {
       "en": [],
-      "uk": ["флакон", "флакона", "флаконів"]
+      "uk": ["флакон", "флакона", "флаконів"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "10",
@@ -1639,11 +2391,19 @@
     "category": "packaging",
     "names": {
       "en": "Cake box",
-      "uk": "Коробка для торта"
+      "uk": "Коробка для торта",
+      "ru": "Коробка для торта",
+      "pl": "Pudełko na tort",
+      "de": "Tortenkarton",
+      "es": "Caja para tarta"
     },
     "synonyms": {
       "en": ["box"],
-      "uk": ["коробка", "коробки", "коробок"]
+      "uk": ["коробка", "коробки", "коробок"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "10",
@@ -1655,11 +2415,19 @@
     "category": "packaging",
     "names": {
       "en": "Cake board",
-      "uk": "Підложка для торта"
+      "uk": "Підложка для торта",
+      "ru": "Подложка для торта",
+      "pl": "Podkład pod tort",
+      "de": "Tortenunterlage",
+      "es": "Base para tarta"
     },
     "synonyms": {
       "en": ["cake drum"],
-      "uk": ["підложка", "підложки"]
+      "uk": ["підложка", "підложки"],
+      "ru": ["подложка"],
+      "pl": ["podkład"],
+      "de": [],
+      "es": ["bandeja para tarta"]
     },
     "pack": {
       "qty": "10",
@@ -1671,11 +2439,19 @@
     "category": "packaging",
     "names": {
       "en": "Cupcake box",
-      "uk": "Коробка для капкейків"
+      "uk": "Коробка для капкейків",
+      "ru": "Коробка для капкейков",
+      "pl": "Pudełko na babeczki",
+      "de": "Cupcake-Box",
+      "es": "Caja para cupcakes"
     },
     "synonyms": {
       "en": [],
-      "uk": ["коробки для капкейків"]
+      "uk": ["коробки для капкейків"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "10",
@@ -1687,11 +2463,19 @@
     "category": "packaging",
     "names": {
       "en": "Cupcake liners",
-      "uk": "Паперові формочки"
+      "uk": "Паперові формочки",
+      "ru": "Бумажные формочки",
+      "pl": "Papilotki",
+      "de": "Papierbackförmchen",
+      "es": "Cápsulas para cupcakes"
     },
     "synonyms": {
       "en": ["muffin cases", "baking cups"],
-      "uk": ["формочки", "капсули для кексів"]
+      "uk": ["формочки", "капсули для кексів"],
+      "ru": ["капсулы для капкейков"],
+      "pl": ["papilotek"],
+      "de": ["muffinförmchen"],
+      "es": ["cápsulas de papel"]
     },
     "pack": {
       "qty": "100",
@@ -1703,11 +2487,19 @@
     "category": "packaging",
     "names": {
       "en": "Cookie bag",
-      "uk": "Пакет для печива"
+      "uk": "Пакет для печива",
+      "ru": "Пакет для печенья",
+      "pl": "Torebka na ciastka",
+      "de": "Keksbeutel",
+      "es": "Bolsa para galletas"
     },
     "synonyms": {
       "en": ["treat bag", "cellophane bag"],
-      "uk": ["пакет", "пакети", "пакетів", "пакетик"]
+      "uk": ["пакет", "пакети", "пакетів", "пакетик"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "100",
@@ -1719,11 +2511,19 @@
     "category": "packaging",
     "names": {
       "en": "Gift box",
-      "uk": "Подарункова коробка"
+      "uk": "Подарункова коробка",
+      "ru": "Подарочная коробка",
+      "pl": "Pudełko prezentowe",
+      "de": "Geschenkbox",
+      "es": "Caja de regalo"
     },
     "synonyms": {
       "en": [],
-      "uk": ["подарункової коробки"]
+      "uk": ["подарункової коробки"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "10",
@@ -1735,11 +2535,19 @@
     "category": "packaging",
     "names": {
       "en": "Ribbon",
-      "uk": "Стрічка"
+      "uk": "Стрічка",
+      "ru": "Лента",
+      "pl": "Wstążka",
+      "de": "Schleifenband",
+      "es": "Cinta"
     },
     "synonyms": {
       "en": [],
-      "uk": ["стрічки", "стрічок"]
+      "uk": ["стрічки", "стрічок"],
+      "ru": ["ленты"],
+      "pl": ["wstążki"],
+      "de": ["band"],
+      "es": []
     },
     "pack": {
       "qty": "50",
@@ -1751,11 +2559,19 @@
     "category": "packaging",
     "names": {
       "en": "Twine",
-      "uk": "Шпагат"
+      "uk": "Шпагат",
+      "ru": "Шпагат",
+      "pl": "Sznurek",
+      "de": "Kordel",
+      "es": "Cordel"
     },
     "synonyms": {
       "en": ["string"],
-      "uk": ["шпагату", "мотузка"]
+      "uk": ["шпагату", "мотузка"],
+      "ru": ["бечёвка"],
+      "pl": ["sznurka"],
+      "de": ["bindfaden"],
+      "es": ["bramante"]
     },
     "pack": {
       "qty": "50",
@@ -1767,11 +2583,19 @@
     "category": "packaging",
     "names": {
       "en": "Label sticker",
-      "uk": "Наліпка"
+      "uk": "Наліпка",
+      "ru": "Наклейка",
+      "pl": "Naklejka",
+      "de": "Aufkleber",
+      "es": "Pegatina"
     },
     "synonyms": {
       "en": ["label", "sticker"],
-      "uk": ["наліпки", "етикетка", "етикетки", "наклейка"]
+      "uk": ["наліпки", "етикетка", "етикетки", "наклейка"],
+      "ru": ["наклейки", "этикетка"],
+      "pl": ["naklejki", "etykieta"],
+      "de": ["etikett"],
+      "es": ["etiqueta"]
     },
     "pack": {
       "qty": "100",
@@ -1783,11 +2607,19 @@
     "category": "packaging",
     "names": {
       "en": "Tissue paper",
-      "uk": "Пакувальний папір"
+      "uk": "Пакувальний папір",
+      "ru": "Упаковочная бумага",
+      "pl": "Bibuła",
+      "de": "Seidenpapier",
+      "es": "Papel de seda"
     },
     "synonyms": {
       "en": ["wrapping paper"],
-      "uk": ["тішью", "папір"]
+      "uk": ["тішью", "папір"],
+      "ru": ["тишью"],
+      "pl": ["papier pakowy"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "20",
@@ -1799,11 +2631,19 @@
     "category": "packaging",
     "names": {
       "en": "Jar with lid",
-      "uk": "Баночка з кришкою"
+      "uk": "Баночка з кришкою",
+      "ru": "Баночка с крышкой",
+      "pl": "Słoiczek z pokrywką",
+      "de": "Glas mit Deckel",
+      "es": "Tarro con tapa"
     },
     "synonyms": {
       "en": ["jar"],
-      "uk": ["баночка", "баночки"]
+      "uk": ["баночка", "баночки"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "12",
@@ -1815,11 +2655,19 @@
     "category": "packaging",
     "names": {
       "en": "Soap wrap",
-      "uk": "Упаковка для мила"
+      "uk": "Упаковка для мила",
+      "ru": "Упаковка для мыла",
+      "pl": "Opakowanie na mydło",
+      "de": "Seifenverpackung",
+      "es": "Envoltorio para jabón"
     },
     "synonyms": {
       "en": ["soap box", "soap sleeve"],
-      "uk": ["пакування для мила"]
+      "uk": ["пакування для мила"],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "50",
@@ -1831,11 +2679,19 @@
     "category": "packaging",
     "names": {
       "en": "Business card",
-      "uk": "Візитка"
+      "uk": "Візитка",
+      "ru": "Визитка",
+      "pl": "Wizytówka",
+      "de": "Visitenkarte",
+      "es": "Tarjeta de visita"
     },
     "synonyms": {
       "en": ["card"],
-      "uk": ["візитки", "візиток"]
+      "uk": ["візитки", "візиток"],
+      "ru": ["визитки"],
+      "pl": ["wizytówki"],
+      "de": [],
+      "es": []
     },
     "pack": {
       "qty": "100",

@@ -3,8 +3,9 @@ import { CARD_H, CARD_W, nameFontSize, type CardContent, type CardTemplate } fro
 
 /**
  * Fixed palettes (not theme tokens): the exported image must look the same in light and dark
- * mode. Long names wrap and shrink — never cut (TZ M6).
+ * mode. Long names wrap and shrink — never cut (TZ M6). Pastel palette = variant 3.
  */
+const ROUNDED = '"Nunito Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 const THEMES: Record<
   CardTemplate,
   {
@@ -18,13 +19,13 @@ const THEMES: Record<
   }
 > = {
   classic: {
-    bg: '#FFFDF9',
-    fg: '#2B2520',
-    muted: '#6B625A',
-    accent: '#7B3F8F',
-    priceBg: '#F3E9F6',
-    priceFg: '#5A2C6A',
-    font: 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif',
+    bg: '#FCEFE7',
+    fg: '#3F1F37',
+    muted: '#765A6C',
+    accent: '#4A2342',
+    priceBg: '#FFD8C4',
+    priceFg: '#3F1F37',
+    font: ROUNDED,
   },
   minimal: {
     bg: '#F6F1EA',
@@ -36,13 +37,13 @@ const THEMES: Record<
     font: 'Georgia, "Times New Roman", "Noto Serif", serif',
   },
   bold: {
-    bg: '#7B3F8F',
+    bg: '#4A2342',
     fg: '#FFFFFF',
-    muted: '#EBDDF0',
-    accent: '#FFFFFF',
-    priceBg: '#FFFFFF',
-    priceFg: '#5A2C6A',
-    font: 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif',
+    muted: '#F4E2EC',
+    accent: '#FFD8C4',
+    priceBg: '#FFD8C4',
+    priceFg: '#3F1F37',
+    font: ROUNDED,
   },
 };
 

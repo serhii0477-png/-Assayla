@@ -1,171 +1,500 @@
 [
   {
     "key": "cake",
-    "names": { "en": "Chocolate cake", "uk": "Шоколадний торт" },
+    "names": {
+      "en": "Chocolate cake",
+      "uk": "Шоколадний торт",
+      "ru": "Шоколадный торт",
+      "pl": "Tort czekoladowy",
+      "de": "Schokoladentorte",
+      "es": "Tarta de chocolate"
+    },
     "kind": "food",
     "yieldQty": "1",
     "yieldUnit": "pcs",
     "activeMinutes": "120",
     "lines": [
-      { "seedKey": "flour_all_purpose", "qty": "300", "unit": "g" },
-      { "seedKey": "sugar", "qty": "250", "unit": "g" },
-      { "seedKey": "butter", "qty": "200", "unit": "g" },
-      { "seedKey": "egg", "qty": "4", "unit": "pcs" },
-      { "seedKey": "cocoa", "qty": "50", "unit": "g" },
-      { "seedKey": "heavy_cream", "qty": "400", "unit": "ml" },
-      { "seedKey": "baking_powder", "qty": "10", "unit": "g" }
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "250",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "4",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "cocoa",
+        "qty": "50",
+        "unit": "g"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "400",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "baking_powder",
+        "qty": "10",
+        "unit": "g"
+      }
     ],
-    "packaging": [{ "seedKey": "cake_box", "qty": "1", "unit": "pcs" }]
+    "packaging": [
+      {
+        "seedKey": "cake_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
   },
   {
     "key": "cupcakes",
-    "names": { "en": "Cupcakes", "uk": "Капкейки" },
+    "names": {
+      "en": "Cupcakes",
+      "uk": "Капкейки",
+      "ru": "Капкейки",
+      "pl": "Babeczki",
+      "de": "Cupcakes",
+      "es": "Cupcakes"
+    },
     "kind": "food",
     "yieldQty": "12",
     "yieldUnit": "pcs",
     "activeMinutes": "90",
     "lines": [
-      { "seedKey": "flour_all_purpose", "qty": "250", "unit": "g" },
-      { "seedKey": "sugar", "qty": "200", "unit": "g" },
-      { "seedKey": "butter", "qty": "150", "unit": "g" },
-      { "seedKey": "egg", "qty": "3", "unit": "pcs" },
-      { "seedKey": "milk", "qty": "120", "unit": "ml" },
-      { "seedKey": "cream_cheese", "qty": "300", "unit": "g" },
-      { "seedKey": "cupcake_liners", "qty": "12", "unit": "pcs" }
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "250",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "120",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "cream_cheese",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cupcake_liners",
+        "qty": "12",
+        "unit": "pcs"
+      }
     ],
-    "packaging": [{ "seedKey": "cupcake_box", "qty": "1", "unit": "pcs" }]
+    "packaging": [
+      {
+        "seedKey": "cupcake_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
   },
   {
     "key": "cookies",
-    "names": { "en": "Cookies", "uk": "Печиво" },
+    "names": {
+      "en": "Cookies",
+      "uk": "Печиво",
+      "ru": "Печенье",
+      "pl": "Ciasteczka",
+      "de": "Kekse",
+      "es": "Galletas"
+    },
     "kind": "food",
     "yieldQty": "30",
     "yieldUnit": "pcs",
     "activeMinutes": "60",
     "lines": [
-      { "seedKey": "flour_all_purpose", "qty": "300", "unit": "g" },
-      { "seedKey": "butter", "qty": "200", "unit": "g" },
-      { "seedKey": "sugar", "qty": "150", "unit": "g" },
-      { "seedKey": "egg", "qty": "1", "unit": "pcs" },
-      { "seedKey": "chocolate_chips", "qty": "150", "unit": "g" },
-      { "seedKey": "baking_soda", "qty": "5", "unit": "g" }
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "chocolate_chips",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "baking_soda",
+        "qty": "5",
+        "unit": "g"
+      }
     ],
-    "packaging": [{ "seedKey": "cookie_bag", "qty": "1", "unit": "pcs" }]
+    "packaging": [
+      {
+        "seedKey": "cookie_bag",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
   },
   {
     "key": "cheesecake",
-    "names": { "en": "Cheesecake", "uk": "Чізкейк" },
-    "kind": "food",
-    "yieldQty": "1",
-    "yieldUnit": "pcs",
-    "activeMinutes": "90",
-    "lines": [
-      { "seedKey": "cream_cheese", "qty": "600", "unit": "g" },
-      { "seedKey": "sugar", "qty": "150", "unit": "g" },
-      { "seedKey": "egg", "qty": "3", "unit": "pcs" },
-      { "seedKey": "heavy_cream", "qty": "100", "unit": "ml" },
-      { "seedKey": "butter", "qty": "100", "unit": "g" },
-      { "seedKey": "flour_all_purpose", "qty": "150", "unit": "g" }
-    ],
-    "packaging": [{ "seedKey": "cake_box", "qty": "1", "unit": "pcs" }]
-  },
-  {
-    "key": "gingerbread",
-    "names": { "en": "Gingerbread cookies", "uk": "Пряники" },
-    "kind": "food",
-    "yieldQty": "20",
-    "yieldUnit": "pcs",
-    "activeMinutes": "150",
-    "lines": [
-      { "seedKey": "flour_all_purpose", "qty": "400", "unit": "g" },
-      { "seedKey": "honey", "qty": "150", "unit": "g" },
-      { "seedKey": "butter", "qty": "100", "unit": "g" },
-      { "seedKey": "sugar", "qty": "100", "unit": "g" },
-      { "seedKey": "egg", "qty": "1", "unit": "pcs" },
-      { "seedKey": "cinnamon", "qty": "10", "unit": "g" },
-      { "seedKey": "powdered_sugar", "qty": "200", "unit": "g" }
-    ],
-    "packaging": [{ "seedKey": "cookie_bag", "qty": "1", "unit": "pcs" }]
-  },
-  {
-    "key": "candies",
     "names": {
-      "en": "Handmade chocolates (box of 16)",
-      "uk": "Цукерки ручної роботи (коробка 16 шт)"
+      "en": "Cheesecake",
+      "uk": "Чізкейк",
+      "ru": "Чизкейк",
+      "pl": "Sernik",
+      "de": "Käsekuchen",
+      "es": "Tarta de queso"
     },
     "kind": "food",
     "yieldQty": "1",
     "yieldUnit": "pcs",
     "activeMinutes": "90",
     "lines": [
-      { "seedKey": "dark_chocolate", "qty": "200", "unit": "g" },
-      { "seedKey": "heavy_cream", "qty": "100", "unit": "ml" },
-      { "seedKey": "butter", "qty": "30", "unit": "g" },
-      { "seedKey": "cocoa", "qty": "20", "unit": "g" },
-      { "seedKey": "hazelnuts", "qty": "60", "unit": "g" }
+      {
+        "seedKey": "cream_cheese",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "100",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "150",
+        "unit": "g"
+      }
     ],
     "packaging": [
-      { "seedKey": "gift_box", "qty": "1", "unit": "pcs" },
-      { "seedKey": "ribbon", "qty": "1", "unit": "pcs" }
+      {
+        "seedKey": "cake_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "gingerbread",
+    "names": {
+      "en": "Gingerbread cookies",
+      "uk": "Пряники",
+      "ru": "Пряники",
+      "pl": "Pierniczki",
+      "de": "Lebkuchen",
+      "es": "Galletas de jengibre"
+    },
+    "kind": "food",
+    "yieldQty": "20",
+    "yieldUnit": "pcs",
+    "activeMinutes": "150",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "honey",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "cinnamon",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "powdered_sugar",
+        "qty": "200",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cookie_bag",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "candies",
+    "names": {
+      "en": "Handmade chocolates (box of 16)",
+      "uk": "Цукерки ручної роботи (коробка 16 шт)",
+      "ru": "Конфеты ручной работы (коробка 16 шт)",
+      "pl": "Ręcznie robione pralinki (pudełko 16 szt.)",
+      "de": "Handgemachte Pralinen (Schachtel mit 16)",
+      "es": "Bombones artesanales (caja de 16)"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "dark_chocolate",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "100",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "30",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cocoa",
+        "qty": "20",
+        "unit": "g"
+      },
+      {
+        "seedKey": "hazelnuts",
+        "qty": "60",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "gift_box",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "ribbon",
+        "qty": "1",
+        "unit": "pcs"
+      }
     ]
   },
   {
     "key": "soy_candle",
-    "names": { "en": "Soy candle", "uk": "Соєва свічка" },
+    "names": {
+      "en": "Soy candle",
+      "uk": "Соєва свічка",
+      "ru": "Соевая свеча",
+      "pl": "Świeca sojowa",
+      "de": "Sojakerze",
+      "es": "Vela de soja"
+    },
     "kind": "candle",
     "yieldQty": "4",
     "yieldUnit": "pcs",
     "activeMinutes": "60",
     "lines": [
-      { "seedKey": "soy_wax", "qty": "800", "unit": "g" },
-      { "seedKey": "fragrance_oil", "qty": "64", "unit": "ml" },
-      { "seedKey": "wick_cotton", "qty": "4", "unit": "pcs" },
-      { "seedKey": "wick_sticker", "qty": "4", "unit": "pcs" },
-      { "seedKey": "candle_dye", "qty": "2", "unit": "g" }
+      {
+        "seedKey": "soy_wax",
+        "qty": "800",
+        "unit": "g"
+      },
+      {
+        "seedKey": "fragrance_oil",
+        "qty": "64",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "wick_cotton",
+        "qty": "4",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "wick_sticker",
+        "qty": "4",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "candle_dye",
+        "qty": "2",
+        "unit": "g"
+      }
     ],
     "packaging": [
-      { "seedKey": "candle_jar", "qty": "1", "unit": "pcs" },
-      { "seedKey": "sticker_label", "qty": "1", "unit": "pcs" }
+      {
+        "seedKey": "candle_jar",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sticker_label",
+        "qty": "1",
+        "unit": "pcs"
+      }
     ]
   },
   {
     "key": "soap",
-    "names": { "en": "Melt & pour soap", "uk": "Мило з основи" },
+    "names": {
+      "en": "Melt & pour soap",
+      "uk": "Мило з основи",
+      "ru": "Мыло из основы",
+      "pl": "Mydło z bazy",
+      "de": "Seife aus Seifenbasis",
+      "es": "Jabón de glicerina"
+    },
     "kind": "soap",
     "yieldQty": "6",
     "yieldUnit": "pcs",
     "activeMinutes": "45",
     "lines": [
-      { "seedKey": "soap_base_white", "qty": "600", "unit": "g" },
-      { "seedKey": "fragrance_oil", "qty": "12", "unit": "ml" },
-      { "seedKey": "mica", "qty": "3", "unit": "g" },
-      { "seedKey": "dried_flowers", "qty": "5", "unit": "g" }
+      {
+        "seedKey": "soap_base_white",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "fragrance_oil",
+        "qty": "12",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "mica",
+        "qty": "3",
+        "unit": "g"
+      },
+      {
+        "seedKey": "dried_flowers",
+        "qty": "5",
+        "unit": "g"
+      }
     ],
     "packaging": [
-      { "seedKey": "soap_wrap", "qty": "1", "unit": "pcs" },
-      { "seedKey": "sticker_label", "qty": "1", "unit": "pcs" }
+      {
+        "seedKey": "soap_wrap",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sticker_label",
+        "qty": "1",
+        "unit": "pcs"
+      }
     ]
   },
   {
     "key": "reed_diffuser",
-    "names": { "en": "Reed diffuser", "uk": "Ароматичний дифузор" },
+    "names": {
+      "en": "Reed diffuser",
+      "uk": "Ароматичний дифузор",
+      "ru": "Аромадиффузор",
+      "pl": "Dyfuzor zapachowy",
+      "de": "Raumduft-Diffusor",
+      "es": "Difusor de varillas"
+    },
     "kind": "other",
     "yieldQty": "4",
     "yieldUnit": "pcs",
     "activeMinutes": "30",
     "lines": [
-      { "seedKey": "diffuser_base", "qty": "400", "unit": "ml" },
-      { "seedKey": "fragrance_oil", "qty": "100", "unit": "ml" },
-      { "seedKey": "reed_sticks", "qty": "32", "unit": "pcs" }
+      {
+        "seedKey": "diffuser_base",
+        "qty": "400",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "fragrance_oil",
+        "qty": "100",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "reed_sticks",
+        "qty": "32",
+        "unit": "pcs"
+      }
     ],
     "packaging": [
-      { "seedKey": "diffuser_bottle", "qty": "1", "unit": "pcs" },
-      { "seedKey": "sticker_label", "qty": "1", "unit": "pcs" }
+      {
+        "seedKey": "diffuser_bottle",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sticker_label",
+        "qty": "1",
+        "unit": "pcs"
+      }
     ]
   },
   {
     "key": "blank",
-    "names": { "en": "New product", "uk": "Новий виріб" },
+    "names": {
+      "en": "New product",
+      "uk": "Новий виріб",
+      "ru": "Новое изделие",
+      "pl": "Nowy produkt",
+      "de": "Neues Produkt",
+      "es": "Producto nuevo"
+    },
     "kind": "other",
     "yieldQty": "1",
     "yieldUnit": "pcs",

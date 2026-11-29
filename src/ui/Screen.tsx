@@ -53,7 +53,7 @@ export function Screen({
             </div>
           ) : null}
           {eyebrow ? <p className="text-sm font-semibold text-accent">{eyebrow}</p> : null}
-          {title ? <h1 className="text-2xl leading-tight font-bold">{title}</h1> : null}
+          {title ? <h1 className="text-[1.75rem] leading-tight font-extrabold">{title}</h1> : null}
         </header>
       ) : null}
       <main className="flex flex-1 flex-col gap-4 pb-4">{children}</main>

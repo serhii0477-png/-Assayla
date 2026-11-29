@@ -31,6 +31,33 @@ export function hiddenCosts(cost: CostBreakdown): HiddenCosts {
   };
 }
 
+export interface CostShares {
+  /** Per-unit amounts; they add up to `unitCost`. */
+  ingredients: Dec;
+  packaging: Dec;
+  /** Own work, including work inside sub-recipes and hidden time. */
+  time: Dec;
+  /** Utilities and overhead (losses, small supplies). */
+  extras: Dec;
+}
+
+/** "Where the money goes" in one unit: ingredients, packaging, your time, everything else. */
+export function costShares(cost: CostBreakdown): CostShares {
+  const extras = cost.batchCost.isZero()
+    ? ZERO
+    : cost.utilities.plus(cost.overhead).times(cost.unitCost).div(cost.batchCost);
+  const ingredients = cost.unitCost
+    .minus(cost.packagingPerUnit)
+    .minus(cost.laborPerUnit)
+    .minus(extras);
+  return {
+    ingredients: Decimal.max(ingredients, ZERO),
+    packaging: cost.packagingPerUnit,
+    time: cost.laborPerUnit,
+    extras,
+  };
+}
+
 // ─── Scaling ────────────────────────────────────────────────────────────────
 
 function scaleLine(line: RecipeLine, factor: Dec): RecipeLine {

@@ -1,6 +1,7 @@
+import { Monitor, Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocale, useRepos, useSettings } from '../../app/hooks';
-import { AutosaveNumber } from '../../ui/AutosaveFields';
+import { AutosaveNumber, AutosaveText } from '../../ui/AutosaveFields';
 import { Card } from '../../ui/Card';
 import { currencySymbol } from '../../ui/format';
 import { Screen } from '../../ui/Screen';
@@ -10,7 +11,13 @@ import { BackupCard } from './BackupCard';
 import { ProCard } from './ProCard';
 import { RegionFields } from './RegionFields';
 
-/** Settings (basic, M3): profile numbers, region, theme, backup. Full screen in M4/M7. */
+const THEME_ICONS = {
+  system: <Monitor aria-hidden="true" size={18} />,
+  light: <Sun aria-hidden="true" size={18} />,
+  dark: <Moon aria-hidden="true" size={18} />,
+} as const;
+
+/** Settings: appearance (name, light/dark theme), profile numbers, region, Pro, backup. */
 export function SettingsScreen() {
   const { t } = useTranslation();
   const repos = useRepos();
@@ -25,8 +32,32 @@ export function SettingsScreen() {
 
   return (
     <Screen title={t('nav.settings')} withTabBar>
+      <Card tone="peach" className="flex flex-col gap-4">
+        <h2 className="text-lg font-extrabold">{t('settings.appearance.title')}</h2>
+        <SegmentedControl<ThemeMode>
+          label={t('settings.theme.label')}
+          value={settings.theme}
+          options={THEME_MODES.map((value) => ({
+            value,
+            label: t(`settings.theme.${value}`),
+            icon: THEME_ICONS[value],
+          }))}
+          onChange={setTheme}
+        />
+        <AutosaveText
+          key={`name-${settings.userName ?? ''}`}
+          label={t('settings.profile.name')}
+          hint={t('onboarding.welcome.nameHint')}
+          initial={settings.userName ?? ''}
+          maxLength={40}
+          allowEmpty
+          autoComplete="given-name"
+          onSave={(v) => void repos.settings.update({ userName: v })}
+        />
+      </Card>
+
       <Card className="flex flex-col gap-4">
-        <h2 className="text-lg font-bold">{t('settings.profile.title')}</h2>
+        <h2 className="text-lg font-extrabold">{t('settings.profile.title')}</h2>
         <AutosaveNumber
           key={`rate-${settings.hourlyRate}`}
           label={t('onboarding.time.rate')}
@@ -57,12 +88,6 @@ export function SettingsScreen() {
 
       <Card className="flex flex-col gap-4">
         <RegionFields />
-        <SegmentedControl<ThemeMode>
-          label={t('settings.theme.label')}
-          value={settings.theme}
-          options={THEME_MODES.map((value) => ({ value, label: t(`settings.theme.${value}`) }))}
-          onChange={setTheme}
-        />
       </Card>
 
       <ProCard />

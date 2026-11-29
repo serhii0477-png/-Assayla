@@ -185,3 +185,20 @@ Dependencies: `@capacitor/android`, `@capacitor/cli` (dev), `@capacitor/app` (ba
 - 2026-11-29 · **Android Auto Backup stays on** (default). It backs up the app data to the person's own Google account, so a new phone restores products — not our cloud and not "cloud sync" (TZ v1 exclusion). Mention it in the privacy policy (M9).
 - 2026-11-29 · Global base styles moved into `@layer base` so utilities override them (fixed a double focus ring on fields, visible on Android).
 - 2026-11-29 · **Firebase Analytics/Crashlytics not added yet**: they need the owner's Firebase project (`google-services.json`) and the EU consent screen; `Analytics` stays a no-op until then (planned with M9 privacy work).
+
+## Design v3 "Pastel" + 6 languages (branch `design-v3`)
+
+Owner request 2026-11-29: take mockup variant 3 (pastel product cards with illustrations, greeting by name), add languages for an international audience incl. English, Ukrainian, Russian, and a light/dark theme switch in Settings. Owner chose **en, uk, ru, pl, de, es** and the **price tag with heart** icon.
+
+- 2026-11-29 · **Palette** split into `--primary` (deep plum pill button, one per screen) and `--accent` (plum links/selection), plus six pastel tones that never carry status meaning. Status red/amber/green unchanged; all text pairs ≥ 4.5 : 1 in both themes (table in `docs/DESIGN.md`).
+- 2026-11-29 · **Font Nunito** self-hosted (`@fontsource-variable/nunito`, OFL): rounded like the mockups, has Cyrillic + Latin Extended, works offline; Vite emits per-subset woff2 files, loaded by `unicode-range` only when needed.
+- 2026-11-29 · **Illustrations** are hand-drawn inline SVG (stroke = `currentColor`), so they follow the theme and add no image files. Product picture/tone come from its template, else its kind (`src/ui/look.ts`).
+- 2026-11-29 · **Result tiles stay full width** (not side by side as in the mockup) so result numbers keep ≥ 40 sp (TZ) even with long currency strings like «1 234,56 грн».
+- 2026-11-29 · **"Where the money goes" bar** uses a new pure domain helper `costShares` (ingredients, packaging, own time incl. sub-recipes, utilities + overhead; parts add up to the unit cost exactly). Legend shows words and percentages, never colour alone.
+- 2026-11-29 · **Greeting by name**: optional `settings.userName` (≤ 40 chars) asked on Welcome and editable in Settings. Stored as typed, so the person can write the form they like (e.g. Ukrainian vocative «Оксано»); empty → «Привіт!».
+- 2026-11-29 · **Languages**: UI strings translated by me (Claude) for ru, pl, de, es with CLDR plural forms (`check-i18n` verifies keys and categories). Ingredient library (107 items) and templates got names + parser synonyms incl. common inflected forms (`scripts/seed/ingredients.i18n.mjs`, built into the seed). **Owner: a native speaker should proofread ru/pl/de/es before the store listing (M9).**
+- 2026-11-29 · Parser: units for ru (грамм, стакан…), pl (łyżka, łyżeczka, szklanka, szt.), de (EL, TL, Tasse, Stück), es (cucharada, cucharadita, taza, unidad); Spanish "de" connector ("300 g de harina"); Russian adjective/noun endings in the stemmer. Language picker became a native select (6 options don't fit a segmented control).
+- 2026-11-29 · Default currency by region extended (MXN, ARS, COP, CLP, PEN, KZT, GEL, RUB, BYN); by language: de/es → EUR when the region is unknown. Number formatting locales: ru-RU, pl-PL, de-DE, es-ES.
+- 2026-11-29 · An i18next post-processor collapses a double dot after an abbreviation at the end of a sentence ("4 Stk.." → "4 Stk.").
+- 2026-11-29 · **Bug fix (pre-existing)**: `settings.update({ draftRecipeId: undefined })` didn't clear the field (undefined was filtered out), so the first saved product still counted as a draft — its result screen offered "Save product" again and a repeated save counted towards the soft Pro offer. `undefined` now clears optional settings fields (test added).
+- 2026-11-29 · **App icon** replaced: price tag + heart + sparkles on peach cream; adaptive vector + separate outline monochrome layer; launcher background and splash colours updated.

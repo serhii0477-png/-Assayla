@@ -1,4 +1,4 @@
-import type { Language } from '../config';
+import { SUPPORTED_LANGUAGES, type Language } from '../config';
 import type { IngredientKind, LexiconEntry, Unit } from '../domain';
 import { stem } from '../domain';
 import seed from './seed/ingredients.json';
@@ -33,7 +33,7 @@ export function ingredientDisplayName(
   lang: Language,
 ): string {
   const item = libraryItem(ing.seedKey);
-  if (item && (ing.name === '' || ing.name === item.names.en || ing.name === item.names.uk)) {
+  if (item && (ing.name === '' || SUPPORTED_LANGUAGES.some((l) => ing.name === item.names[l]))) {
     return item.names[lang];
   }
   return ing.name;
@@ -60,9 +60,11 @@ export function buildLexicon(
   return entries;
 }
 
+/** Names in the interface language first, then English, then the other languages. */
 function libraryNames(item: LibraryItem, lang: Language): string[] {
-  const other: Language = lang === 'uk' ? 'en' : 'uk';
-  return [item.names[lang], ...item.synonyms[lang], item.names[other], ...item.synonyms[other]];
+  const rest = SUPPORTED_LANGUAGES.filter((l) => l !== lang && l !== 'en');
+  const order: Language[] = lang === 'en' ? [lang, ...rest] : [lang, 'en', ...rest];
+  return order.flatMap((l) => [item.names[l], ...item.synonyms[l]]);
 }
 
 /** Simple search for the "add ingredient" suggestions. */

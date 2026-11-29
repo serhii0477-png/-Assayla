@@ -6,10 +6,19 @@ import { roundMoney, toPercent, type Dec } from '../domain';
  * exact decimal string, so no float ever touches money.
  */
 
+const FORMAT_LOCALES: Record<string, string> = {
+  en: 'en-US',
+  uk: 'uk-UA',
+  ru: 'ru-RU',
+  pl: 'pl-PL',
+  de: 'de-DE',
+  es: 'es-ES',
+};
+
 /** Locale for number formatting: the device locale if it matches the UI language. */
 export function formatLocale(language: string, deviceLocale: string | undefined): string {
   if (deviceLocale?.toLowerCase().startsWith(language)) return deviceLocale;
-  return language === 'uk' ? 'uk-UA' : 'en-US';
+  return FORMAT_LOCALES[language] ?? 'en-US';
 }
 
 type DecString = `${number}`;

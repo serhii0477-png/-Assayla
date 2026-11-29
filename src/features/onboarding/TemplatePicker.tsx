@@ -1,13 +1,4 @@
-import {
-  Cake,
-  Cookie,
-  Droplets,
-  Flame,
-  Gift,
-  type LucideIcon,
-  MoreHorizontal,
-  Sparkles,
-} from 'lucide-react';
+import { MoreHorizontal } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
@@ -17,43 +8,49 @@ import { FREE_LIMITS } from '../../config';
 import { getTemplate } from '../../data';
 import { analytics } from '../../services/analytics';
 import { Button } from '../../ui/Button';
+import { Illustration } from '../../ui/illustrations';
+import { productLook, TONE_BG } from '../../ui/look';
 import { Screen } from '../../ui/Screen';
 
 interface Choice {
   key: string; // template key
   /** Category label; without it the template's own name is shown. */
   labelKey?: string;
-  Icon: LucideIcon;
 }
 
 /** "What do you make?" cards (TZ §6 step 2). */
 const MAIN: Choice[] = [
-  { key: 'cake', labelKey: 'onboarding.pick.cakes', Icon: Cake },
-  { key: 'cookies', labelKey: 'onboarding.pick.cookies', Icon: Cookie },
-  { key: 'soy_candle', labelKey: 'onboarding.pick.candles', Icon: Flame },
-  { key: 'soap', labelKey: 'onboarding.pick.soap', Icon: Droplets },
+  { key: 'cake', labelKey: 'onboarding.pick.cakes' },
+  { key: 'cookies', labelKey: 'onboarding.pick.cookies' },
+  { key: 'soy_candle', labelKey: 'onboarding.pick.candles' },
+  { key: 'soap', labelKey: 'onboarding.pick.soap' },
 ];
 
 const MORE: Choice[] = [
-  { key: 'cupcakes', Icon: Cake },
-  { key: 'cheesecake', Icon: Cake },
-  { key: 'gingerbread', Icon: Cookie },
-  { key: 'candies', Icon: Gift },
-  { key: 'reed_diffuser', Icon: Sparkles },
+  { key: 'cupcakes' },
+  { key: 'cheesecake' },
+  { key: 'gingerbread' },
+  { key: 'candies' },
+  { key: 'reed_diffuser' },
 ];
 
 function ChoiceCard({ choice, onPick }: { choice: Choice; onPick: (key: string) => void }) {
   const { t } = useTranslation();
   const lang = useLanguage();
   const label = choice.labelKey ? t(choice.labelKey) : getTemplate(choice.key)?.names[lang];
-  const { Icon } = choice;
+  const template = getTemplate(choice.key);
+  const look = productLook({ templateKey: choice.key, kind: template?.kind ?? 'other' });
   return (
     <button
       type="button"
       onClick={() => onPick(choice.key)}
-      className="flex min-h-24 flex-col items-start justify-between gap-2 rounded-card border border-border bg-surface p-4 text-left text-base font-semibold hover:border-accent"
+      className={[
+        'flex min-h-32 flex-col items-center justify-center gap-2 rounded-card p-4 text-center text-base font-extrabold shadow-card',
+        'transition-transform hover:-translate-y-0.5',
+        TONE_BG[look.tone],
+      ].join(' ')}
     >
-      <Icon aria-hidden="true" className="text-accent" size={28} />
+      <Illustration name={look.illustration} size={56} className="text-text" />
       {label}
     </button>
   );
@@ -109,9 +106,9 @@ export function TemplatePicker() {
           <button
             type="button"
             onClick={() => setMore(true)}
-            className="flex min-h-24 flex-col items-start justify-between gap-2 rounded-card border border-dashed border-border p-4 text-left text-base font-semibold"
+            className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed border-border p-4 text-center text-base font-extrabold"
           >
-            <MoreHorizontal aria-hidden="true" className="text-accent" size={28} />
+            <MoreHorizontal aria-hidden="true" className="text-accent" size={36} />
             {t('onboarding.pick.other')}
           </button>
         )}

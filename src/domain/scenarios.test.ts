@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { analyzeRecipe } from './analyze';
 import { computeCost } from './cost';
 import { dec } from './decimal';
-import { hiddenCosts, scaleRecipe, shoppingList, whatIf } from './scenarios';
+import { costShares, hiddenCosts, scaleRecipe, shoppingList, whatIf } from './scenarios';
 import {
   context,
   ingredient,
@@ -14,6 +14,26 @@ import {
   referenceIngredients,
   settings,
 } from './testing/fixtures';
+
+describe('costShares', () => {
+  it('reference cake: parts add up to the unit cost 31.875', () => {
+    const r = computeCost('cake', referenceContext());
+    if (!r.ok) throw new Error('expected cost');
+    const s = costShares(r.cost);
+    expect(s.packaging.toString()).toBe('1.2');
+    expect(s.time.toString()).toBe('22.5'); // 90 min × 15/h
+    expect(s.extras.toString()).toBe('1');
+    expect(s.ingredients.toString()).toBe('7.175');
+    expect(s.ingredients.plus(s.packaging).plus(s.time).plus(s.extras).toString()).toBe('31.875');
+  });
+
+  it('zero cost → all parts zero', () => {
+    const r = computeCost('r', context([], [recipe('r')]));
+    if (!r.ok) throw new Error('expected cost');
+    const s = costShares(r.cost);
+    expect([s.ingredients, s.packaging, s.time, s.extras].every((d) => d.isZero())).toBe(true);
+  });
+});
 
 describe('hiddenCosts', () => {
   it('reference cake: box 1.20 + utilities 1.00 = 2.20 of 31.875', () => {

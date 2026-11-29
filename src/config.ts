@@ -7,9 +7,13 @@ export { APP_NAME, APPLICATION_ID } from './app-id';
 /** From package.json (injected by Vite). */
 export const APP_VERSION: string = __APP_VERSION__;
 
-export const SUPPORTED_LANGUAGES = ['en', 'uk'] as const;
+export const SUPPORTED_LANGUAGES = ['en', 'uk', 'ru', 'pl', 'de', 'es'] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 export const FALLBACK_LANGUAGE: Language = 'en';
+
+export function isLanguage(value: unknown): value is Language {
+  return typeof value === 'string' && (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
+}
 
 /** Limits of the free tier (TZ §8). The basic calculation is never limited. */
 export const FREE_LIMITS = {

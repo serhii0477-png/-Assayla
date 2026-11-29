@@ -6,7 +6,11 @@
     "language": {
       "label": "Мова",
       "en": "English",
-      "uk": "Українська"
+      "uk": "Українська",
+      "ru": "Русский",
+      "pl": "Polski",
+      "de": "Deutsch",
+      "es": "Español"
     },
     "theme": {
       "label": "Тема",
@@ -31,7 +35,11 @@
       "targetMargin": "Цільова маржа",
       "targetMarginHint": "Частка ціни, що лишається вам прибутком після всіх витрат і оплати вашої праці.",
       "hiddenTime": "Прихований час",
-      "hiddenTimeHint": "Додатковий час на закупівлю, прибирання й листування — додається до кожного нового виробу."
+      "hiddenTimeHint": "Додатковий час на закупівлю, прибирання й листування — додається до кожного нового виробу.",
+      "name": "Ваше ім’я"
+    },
+    "appearance": {
+      "title": "Вигляд"
     }
   },
   "status": {
@@ -89,7 +97,9 @@
       "detected": "{{language}} · {{currency}} · {{units}}",
       "change": "Змінити",
       "changeTitle": "Мова, валюта, міри",
-      "start": "Почати"
+      "start": "Почати",
+      "nameLabel": "Як до вас звертатися? (необов’язково)",
+      "nameHint": "Напишіть так, як вам приємно, наприклад «Анно»."
     },
     "pick": {
       "title": "Що ви робите?",
@@ -141,6 +151,13 @@
     "incomplete": {
       "title": "Ціна поки неостаточна",
       "missing": "Немає ціни для: {{names}}."
+    },
+    "breakdown": {
+      "title": "Куди йдуть гроші",
+      "ingredients": "Складники",
+      "packaging": "Упаковка",
+      "time": "Ваш час",
+      "extras": "Інше"
     }
   },
   "issues": {
@@ -177,12 +194,15 @@
       "price": "Ціна {{value}}",
       "recommended": "Рекомендована {{value}}",
       "incomplete": "Неостаточно",
-      "pricesChanged": "Ціни змінилися"
+      "pricesChanged": "Ціни змінилися",
+      "margin": "Маржа {{value}}"
     },
     "count_one": "{{count}} виріб",
     "count_few": "{{count}} вироби",
     "count_many": "{{count}} виробів",
-    "count_other": "{{count}} виробу"
+    "count_other": "{{count}} виробу",
+    "greeting": "Привіт, {{name}}!",
+    "greetingNoName": "Привіт!"
   },
   "pantry": {
     "title": "Інгредієнти",

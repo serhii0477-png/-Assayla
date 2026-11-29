@@ -1,9 +1,19 @@
 import type { HTMLAttributes } from 'react';
+import { TONE_BG, type Tone } from './look';
 
-export function Card({ className = '', ...rest }: HTMLAttributes<HTMLElement>) {
+export interface CardProps extends HTMLAttributes<HTMLElement> {
+  /** Pastel background instead of the plain surface. */
+  tone?: Tone | undefined;
+}
+
+export function Card({ className = '', tone, ...rest }: CardProps) {
   return (
     <section
-      className={['rounded-card border border-border bg-surface p-4', className].join(' ')}
+      className={[
+        'rounded-card p-4 shadow-card',
+        tone ? TONE_BG[tone] : 'bg-surface',
+        className,
+      ].join(' ')}
       {...rest}
     />
   );
