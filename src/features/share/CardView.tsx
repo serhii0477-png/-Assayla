@@ -1,0 +1,254 @@
+import { forwardRef, type CSSProperties } from 'react';
+import { CARD_H, CARD_W, nameFontSize, type CardContent, type CardTemplate } from './card-layout';
+
+/**
+ * Fixed palettes (not theme tokens): the exported image must look the same in light and dark
+ * mode. Long names wrap and shrink — never cut (TZ M6).
+ */
+const THEMES: Record<
+  CardTemplate,
+  {
+    bg: string;
+    fg: string;
+    muted: string;
+    accent: string;
+    priceBg: string;
+    priceFg: string;
+    font: string;
+  }
+> = {
+  classic: {
+    bg: '#FFFDF9',
+    fg: '#2B2520',
+    muted: '#6B625A',
+    accent: '#7B3F8F',
+    priceBg: '#F3E9F6',
+    priceFg: '#5A2C6A',
+    font: 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif',
+  },
+  minimal: {
+    bg: '#F6F1EA',
+    fg: '#2B2520',
+    muted: '#6B625A',
+    accent: '#2B2520',
+    priceBg: 'transparent',
+    priceFg: '#2B2520',
+    font: 'Georgia, "Times New Roman", "Noto Serif", serif',
+  },
+  bold: {
+    bg: '#7B3F8F',
+    fg: '#FFFFFF',
+    muted: '#EBDDF0',
+    accent: '#FFFFFF',
+    priceBg: '#FFFFFF',
+    priceFg: '#5A2C6A',
+    font: 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif',
+  },
+};
+
+const clampText = (text: string | undefined, max: number) =>
+  text && text.length > max ? `${text.slice(0, max - 1)}…` : text;
+
+export const CardView = forwardRef<HTMLDivElement, { content: CardContent }>(function CardView(
+  { content },
+  ref,
+) {
+  const th = THEMES[content.template];
+  const root: CSSProperties = {
+    width: CARD_W,
+    height: CARD_H,
+    background: th.bg,
+    color: th.fg,
+    fontFamily: th.font,
+    display: 'flex',
+    flexDirection: 'column',
+    overflow: 'hidden',
+    position: 'relative',
+    boxSizing: 'border-box',
+  };
+  const nameStyle: CSSProperties = {
+    fontSize: nameFontSize(content.name),
+    lineHeight: 1.12,
+    fontWeight: content.template === 'minimal' ? 600 : 800,
+    overflowWrap: 'anywhere',
+    hyphens: 'auto',
+    margin: 0,
+  };
+  const small: CSSProperties = { fontSize: 13, lineHeight: 1.35, color: th.muted, margin: 0 };
+  const hasPhoto = !!content.photoUrl;
+  const centered = content.template === 'minimal';
+
+  const details = (
+    <>
+      {content.description ? (
+        <p style={{ ...small, color: th.fg }}>{clampText(content.description, 160)}</p>
+      ) : null}
+      {content.ingredients ? (
+        <p style={small}>
+          <b style={{ color: th.fg }}>{content.labels.ingredients}:</b>{' '}
+          {clampText(content.ingredients, 180)}
+        </p>
+      ) : null}
+      {content.weight ? (
+        <p style={small}>
+          <b style={{ color: th.fg }}>{content.labels.weight}:</b> {content.weight}
+        </p>
+      ) : null}
+    </>
+  );
+
+  const price = content.price ? (
+    <div
+      data-testid="card-price"
+      style={{
+        alignSelf: centered ? 'center' : 'flex-start',
+        background: th.priceBg,
+        color: th.priceFg,
+        borderRadius: content.template === 'minimal' ? 0 : 999,
+        padding: content.template === 'minimal' ? '0 0 2px' : '8px 18px',
+        fontSize: 30,
+        fontWeight: 800,
+        fontVariantNumeric: 'tabular-nums',
+        whiteSpace: 'nowrap',
+        borderBottom: content.template === 'minimal' ? `2px solid ${th.fg}` : undefined,
+      }}
+    >
+      {content.price}
+    </div>
+  ) : null;
+
+  const brand =
+    content.brand.name || content.brand.contact || content.brand.logoUrl ? (
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10,
+          justifyContent: centered ? 'center' : 'flex-start',
+          minWidth: 0,
+        }}
+      >
+        {content.brand.logoUrl ? (
+          <img
+            src={content.brand.logoUrl}
+            alt=""
+            style={{ width: 34, height: 34, borderRadius: 999, objectFit: 'cover', flexShrink: 0 }}
+          />
+        ) : null}
+        <div style={{ minWidth: 0, textAlign: centered ? 'center' : 'left' }}>
+          {content.brand.name ? (
+            <p style={{ margin: 0, fontSize: 14, fontWeight: 700, overflowWrap: 'anywhere' }}>
+              {clampText(content.brand.name, 40)}
+            </p>
+          ) : null}
+          {content.brand.contact ? (
+            <p style={{ ...small, fontSize: 12, overflowWrap: 'anywhere' }}>
+              {clampText(content.brand.contact, 60)}
+            </p>
+          ) : null}
+        </div>
+      </div>
+    ) : null;
+
+  const watermark = content.watermark ? (
+    <span
+      data-testid="card-watermark"
+      style={{
+        position: 'absolute',
+        right: 12,
+        bottom: 8,
+        fontSize: 10,
+        color: th.muted,
+        opacity: 0.8,
+      }}
+    >
+      {content.labels.watermark}
+    </span>
+  ) : null;
+
+  if (content.template === 'bold') {
+    return (
+      <div ref={ref} style={{ ...root, padding: 24, gap: 14 }} data-testid="card">
+        {hasPhoto ? (
+          <img
+            src={content.photoUrl}
+            alt=""
+            style={{
+              width: 150,
+              height: 150,
+              borderRadius: 999,
+              objectFit: 'cover',
+              border: '4px solid #FFFFFF',
+              alignSelf: 'flex-end',
+              marginBottom: -40,
+            }}
+          />
+        ) : null}
+        <h1 style={nameStyle}>{content.name}</h1>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>{details}</div>
+        <div style={{ flex: 1 }} />
+        {price}
+        {brand}
+        {watermark}
+      </div>
+    );
+  }
+
+  return (
+    <div ref={ref} style={root} data-testid="card">
+      {hasPhoto ? (
+        <img
+          src={content.photoUrl}
+          alt=""
+          style={{
+            width: centered ? CARD_W - 48 : CARD_W,
+            height: centered ? 170 : 190,
+            objectFit: 'cover',
+            margin: centered ? '24px 24px 0' : 0,
+            borderRadius: centered ? 12 : 0,
+            flexShrink: 0,
+          }}
+        />
+      ) : content.template === 'classic' ? (
+        // No photo: a calm decorative band with the first letter, so the card never looks empty.
+        <div
+          aria-hidden="true"
+          style={{
+            height: 150,
+            flexShrink: 0,
+            background: `linear-gradient(135deg, ${th.priceBg} 0%, #E6D3EC 100%)`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: th.accent,
+            fontSize: 72,
+            fontWeight: 800,
+            opacity: 0.9,
+          }}
+        >
+          {content.name.trim().charAt(0).toUpperCase()}
+        </div>
+      ) : null}
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 8,
+          padding: centered ? '20px 28px 22px' : '18px 22px 22px',
+          flex: 1,
+          minHeight: 0,
+          textAlign: centered ? 'center' : 'left',
+          border: centered && !hasPhoto ? `1px solid ${th.muted}` : undefined,
+          margin: centered && !hasPhoto ? 16 : 0,
+        }}
+      >
+        <h1 style={nameStyle}>{content.name}</h1>
+        {details}
+        <div style={{ flex: 1 }} />
+        {price}
+        {brand}
+      </div>
+      {watermark}
+    </div>
+  );
+});

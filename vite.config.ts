@@ -13,7 +13,8 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  // blob:/data: — the card exporter inlines the product photo and logo.
+  "connect-src 'self' blob: data:",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'none'",

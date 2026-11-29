@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Copy, MoreVertical, Scale, Trash2 } from 'lucide-react';
+import { Copy, MoreVertical, Scale, Share2, Trash2 } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
@@ -132,6 +132,12 @@ function ProductEditor({
       title={recipe.name}
       onBack={() => navigate('/')}
       backLabel={t('nav.products')}
+      footer={
+        <Button block onClick={() => navigate(`/p/${recipe.id}/card`)}>
+          <Share2 aria-hidden="true" size={20} />
+          {t('card.open')}
+        </Button>
+      }
       actions={
         <button
           type="button"

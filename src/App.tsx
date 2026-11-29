@@ -14,6 +14,7 @@ import { HomeScreen } from './features/products/HomeScreen';
 import { ProductScreen } from './features/products/ProductScreen';
 import { ResultScreen } from './features/products/ResultScreen';
 import { SettingsScreen } from './features/settings/SettingsScreen';
+import { CardScreen } from './features/share/CardScreen';
 import { TabBar } from './ui/TabBar';
 import { ToastHost } from './ui/ToastHost';
 
@@ -56,6 +57,7 @@ function Routes() {
         <Route path="/p/:id/prices">{(p) => <QuickPrices recipeId={p.id} />}</Route>
         <Route path="/p/:id/time">{(p) => <YourTime recipeId={p.id} />}</Route>
         <Route path="/p/:id/result">{(p) => <ResultScreen recipeId={p.id} />}</Route>
+        <Route path="/p/:id/card">{(p) => <CardScreen recipeId={p.id} />}</Route>
         <Route path="/p/:id">{(p) => <ProductScreen key={p.id} recipeId={p.id} />}</Route>
         <Route path="/ingredients/update" component={PriceUpdateFlow} />
         <Route path="/ingredients">
