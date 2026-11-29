@@ -38,6 +38,7 @@ export function LineEditSheet({
   const locale = useLocale();
   const settings = useSettings();
   const refId = line && line.kind !== 'custom' ? line.refId : undefined;
+  const recipes = useLiveQuery(() => db.recipes.toArray(), [db]);
   const ingredient = useLiveQuery(
     () => (refId ? db.ingredients.get(refId) : undefined),
     [db, refId],
@@ -70,12 +71,16 @@ export function LineEditSheet({
     });
   }
 
+  const subName =
+    line.kind === 'subrecipe' ? recipes?.find((r) => r.id === line.refId)?.name : undefined;
   const title =
     line.kind === 'custom'
       ? line.label
-      : ingredient
-        ? ingredientDisplayName(ingredient, lang)
-        : t('editor.line.missing');
+      : line.kind === 'subrecipe'
+        ? t('editor.sub.lineName', { name: subName ?? '?' })
+        : ingredient
+          ? ingredientDisplayName(ingredient, lang)
+          : t('editor.line.missing');
 
   return (
     <Sheet open title={title} onClose={onClose} closeLabel={t('common.done')}>

@@ -12,6 +12,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { useLanguage, useRepos, useSettings } from '../../app/hooks';
+import { useProGate } from '../../app/pro';
+import { FREE_LIMITS } from '../../config';
 import { getTemplate } from '../../data';
 import { analytics } from '../../services/analytics';
 import { Button } from '../../ui/Button';
@@ -63,11 +65,19 @@ export function TemplatePicker() {
   const lang = useLanguage();
   const repos = useRepos();
   const settings = useSettings();
+  const gate = useProGate();
   const [more, setMore] = useState(false);
   const [busy, setBusy] = useState(false);
 
   async function pick(templateKey: string) {
     if (!settings || busy) return;
+    if (
+      settings.onboardingDone &&
+      (await repos.recipes.count()) >= FREE_LIMITS.products &&
+      !gate('product_limit')
+    ) {
+      return;
+    }
     setBusy(true);
     // Restarting onboarding replaces the unsaved draft instead of piling up copies.
     if (!settings.onboardingDone && settings.draftRecipeId) {

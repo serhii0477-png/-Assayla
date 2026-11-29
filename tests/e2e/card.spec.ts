@@ -70,6 +70,13 @@ test('uk: share a card as PNG and PDF; long name is not cut', async ({ page }) =
   expect(png.suggestedFilename()).toMatch(/\.png$/);
   expect(pngSize(await png.path())).toEqual({ width: 1080, height: 1350 });
 
+  // PDF is Pro (TZ §8): paywall first, then a demo purchase unlocks it.
+  await page.getByRole('button', { name: 'PDF' }).click();
+  const paywall = page.getByRole('dialog', { name: 'Знайте свою ціну по всіх виробах' });
+  await expect(paywall.getByText('Картки в PDF — у Pro')).toBeVisible();
+  await paywall.getByRole('button', { name: 'Спробувати безкоштовно' }).click();
+  await expect(page.getByTestId('card-watermark')).toHaveCount(0);
+
   const [pdf] = await Promise.all([
     page.waitForEvent('download'),
     page.getByRole('button', { name: 'PDF' }).click(),

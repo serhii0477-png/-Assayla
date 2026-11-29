@@ -7,6 +7,7 @@ import { Screen } from '../../ui/Screen';
 import { SegmentedControl } from '../../ui/SegmentedControl';
 import { THEME_MODES, applyTheme, type ThemeMode } from '../../ui/theme';
 import { BackupCard } from './BackupCard';
+import { ProCard } from './ProCard';
 import { RegionFields } from './RegionFields';
 
 /** Settings (basic, M3): profile numbers, region, theme, backup. Full screen in M4/M7. */
@@ -64,6 +65,7 @@ export function SettingsScreen() {
         />
       </Card>
 
+      <ProCard />
       <BackupCard />
     </Screen>
   );

@@ -208,3 +208,34 @@ describe('shoppingList', () => {
     expect(a.ok && list?.total.eq(a.cost.ingredientsCost.plus(a.cost.packagingBatch))).toBe(true);
   });
 });
+
+describe('compareChannels', () => {
+  it('prices match the formula S for every channel', async () => {
+    const { compareChannels } = await import('./scenarios');
+    const channels = [
+      { id: 'mp', name: 'Marketplace', feePct: 12, feeFixed: dec('0.30') },
+      { id: 'dl', name: 'Delivery', feePct: 25, feeFixed: dec(0) },
+    ];
+    const ctx = referenceContext(referenceCake({ currentPrice: dec(50) }), {}, channels);
+    const rows = compareChannels('cake', ctx);
+    expect(rows.map((r) => r.channelId)).toEqual([undefined, 'mp', 'dl']);
+    // S = (31.875 + f_fix) / (1 − 0.30 − f_pct)
+    expect(rows[0]?.recommendedPrice?.toFixed(4)).toBe('45.5357');
+    expect(rows[1]?.recommendedPrice?.toFixed(4)).toBe('55.4741');
+    expect(rows[2]?.recommendedPrice?.toFixed(4)).toBe('70.8333');
+    // At the current price 50: profit 18.125 direct; with 12% + 0.30: 50×0.88 − 0.30 − 31.875
+    expect(rows[0]?.evaluation?.profit.toString()).toBe('18.125');
+    expect(rows[1]?.evaluation?.profit.toString()).toBe('11.825');
+  });
+
+  it('marks channels where margin + fee ≥ 100% and handles unknown products', async () => {
+    const { compareChannels } = await import('./scenarios');
+    const ctx = referenceContext(referenceCake(), {}, [
+      { id: 'x', name: 'X', feePct: 80, feeFixed: dec(0) },
+    ]);
+    const rows = compareChannels('cake', ctx);
+    expect(rows[1]?.recommendedPrice).toBeNull();
+    expect(rows[1]?.evaluation).toBeNull();
+    expect(compareChannels('nope', ctx)).toEqual([]);
+  });
+});

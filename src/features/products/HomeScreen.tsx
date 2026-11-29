@@ -1,9 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Lightbulb, Plus, RefreshCw } from 'lucide-react';
+import { Lightbulb, ListOrdered, Plus, RefreshCw } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'wouter';
 import { useCalcContext, useDb, useLocale, useRepos, useSettings } from '../../app/hooks';
+import { useProGate } from '../../app/pro';
+import { FREE_LIMITS } from '../../config';
 import { analyzeRecipe } from '../../domain';
 import { Button } from '../../ui/Button';
 import { formatMoney } from '../../ui/format';
@@ -18,6 +20,7 @@ export function HomeScreen() {
   const repos = useRepos();
   const locale = useLocale();
   const settings = useSettings();
+  const gate = useProGate();
   const ctx = useCalcContext();
   const recipes = useLiveQuery(() => db.recipes.orderBy('updatedAt').reverse().toArray(), [db]);
 
@@ -29,13 +32,31 @@ export function HomeScreen() {
   if (!settings || !recipes) return <Screen withTabBar>{null}</Screen>;
   const { currency } = settings;
 
+  function newProduct() {
+    // Free: up to 3 products (TZ §8 trigger 1). Existing products always keep working.
+    if (recipes && recipes.length >= FREE_LIMITS.products && !gate('product_limit')) return;
+    navigate('/start');
+  }
+
   return (
     <Screen
       title={t('home.title')}
       eyebrow={recipes.length ? t('home.count', { count: recipes.length }) : undefined}
+      actions={
+        recipes.length ? (
+          <button
+            type="button"
+            onClick={() => gate('price_list') && navigate('/pricelist')}
+            className="flex min-h-12 items-center gap-1 rounded-xl px-2 font-semibold text-accent"
+          >
+            <ListOrdered aria-hidden="true" size={20} />
+            {t('priceList.open')}
+          </button>
+        ) : undefined
+      }
       withTabBar
       footer={
-        <Button block onClick={() => navigate('/start')}>
+        <Button block onClick={newProduct}>
           <Plus aria-hidden="true" size={20} />
           {t('home.newProduct')}
         </Button>

@@ -146,3 +146,25 @@ Dependency: **`html-to-image`** — renders the card DOM to PNG/JPEG. Loaded laz
 - 2026-11-29 · **Share**: Web Share API with the file (Android share sheet in Chrome / the WebView), otherwise a download. In M8 the Capacitor Share + Filesystem plugins take over on Android. ≤ 3 taps: product → **Share card** → **Share picture** → app in the share sheet.
 - 2026-11-29 · **Free mark** "made with Assayla" is shown unless Pro is active; PDF, logo and no-mark become Pro gates in M7 (TZ §8).
 - 2026-11-29 · CSP `connect-src` now allows `blob:` and `data:` (the exporter inlines the photo and logo).
+
+## M7 — Pro
+
+Dependencies:
+
+| Package                              | Why                                                                                     |
+| ------------------------------------ | --------------------------------------------------------------------------------------- |
+| `@capacitor/core` 8                  | Platform detection (`Capacitor.isNativePlatform()`); the rest of Capacitor comes in M8. |
+| `@revenuecat/purchases-capacitor` 15 | Google Play Billing via RevenueCat (TZ §3). Imported lazily, only on Android.           |
+
+- 2026-11-29 · **`BillingService`** (`src/services/billing`): `init / getOffers / purchase / restore / isPro / subscribe`. `RevenueCatBilling` on Android when `VITE_REVENUECAT_ANDROID_KEY` is set at build time; otherwise `MockBilling` (dev, web demo). Entitlement `pro`; products `pro_monthly`, `pro_yearly`, `pro_lifetime` (only with `FEATURE_FLAGS.proLifetime`). Android product ids may carry a base plan suffix (`pro_yearly:yearly`) — matched by prefix.
+- 2026-11-29 · **Prices are never in code**: they come from the store offers. The mock shows clearly labelled `DEMO …` prices and a "Demo mode: no payment is taken" banner on the paywall.
+- 2026-11-29 · **Offline**: the store's answer is written to `settings.proEntitlement { active, checkedAt }`; the app trusts it for **7 days** (`isProActive()`), then falls back to Free until the store answers again. Billing never blocks start-up.
+- 2026-11-29 · **Free limits** (`config.ts`): 3 products (new and duplicates; existing products always keep working), 1 sales channel per product. **Pro**: unlimited products, sub-recipes ("parts", e.g. cream in a cake), channel comparison, price history, cards without the mark, with logo, PDF, price list. **Never limited**: cost, price, margin, real pay per hour, what-if, ingredients, packaging, price impact, backup (TZ §8).
+- 2026-11-29 · **Paywall triggers** (TZ §8): 4th product; card PDF / logo / "remove the mark" / price list; opening sub-recipes, channel comparison or price history; and **once** a soft offer after the 3rd saved result. **Never before the first result** (the host renders nothing until `firstResultSeen`). One full page, benefit headline, three points, plans with the yearly one highlighted and its trial, "Try for free", "Restore purchases", terms and privacy links, a large close button; Escape closes.
+- 2026-11-29 · **Lapsed Pro keeps the data**: sub-recipe lines keep being calculated, more than 3 products stay usable, the stored logo isn't printed on cards until Pro is back.
+- 2026-11-29 · **Hidden test switch** (TZ §8 "hidden debug toggle"): Settings → tap the version 5 times → "Test: Pro on". Only with `MockBilling`; it never exists in a build with real billing.
+- 2026-11-29 · **Channel comparison** (feature 9) — `compareChannels()` in `domain`: for each channel (plus "no fee") the recommended price by the S formula and profit/margin at the current price (or at that channel's recommended price).
+- 2026-11-29 · **Sub-recipes in the editor**: "Add a part (Pro)" lists other products, excluding any that would create a cycle; quantity in the part's yield unit (or another unit of the same kind).
+- 2026-11-29 · **Price list** (Pro): up to 12 products with their current (or recommended) prices, brand, PNG/PDF via the card exporter.
+- 2026-11-29 · Legal links point to `https://assayla.app/terms` and `/privacy` (`config.ts → LINKS`); the owner publishes the pages (M9).
+- 2026-11-29 · App version comes from `package.json` (`0.7.0`), injected by Vite.

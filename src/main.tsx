@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import { getDb, initDatabase } from './data';
 import { initI18n, initialLanguage } from './i18n';
+import { initBilling } from './services/billing';
 import { applyTheme } from './ui/theme';
 import './index.css';
 
@@ -17,6 +18,7 @@ async function start() {
     console.error('Local storage is unavailable', error);
   }
   initI18n(language);
+  void initBilling(); // never blocks start-up; works offline with the cached Pro status
 
   const root = document.getElementById('root');
   if (!root) throw new Error('Root element #root is missing');

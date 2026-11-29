@@ -2,7 +2,10 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { useDb, useRepos, useSettings } from '../../app/hooks';
+import { openPaywall } from '../../app/pro';
 import { markOnboardingFinished } from '../../app/session';
+import { SOFT_OFFER_AFTER_RESULTS } from '../../config';
+import { isProActive } from '../../services/billing';
 import { analytics } from '../../services/analytics';
 import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
@@ -31,9 +34,21 @@ export function ResultScreen({ recipeId }: { recipeId: string }) {
     if (!settings) return;
     if (!settings.onboardingDone) analytics.track({ name: 'onboarding_completed' });
     analytics.track({ name: 'product_saved' });
-    await repos.settings.update({ onboardingDone: true, draftRecipeId: undefined });
+    const resultsSaved = (settings.resultsSaved ?? 0) + 1;
+    // TZ §8 trigger 4: once, after the third successful result — a soft offer, easy to close.
+    const softOffer =
+      resultsSaved >= SOFT_OFFER_AFTER_RESULTS &&
+      !settings.softOfferShown &&
+      !isProActive(settings.proEntitlement);
+    await repos.settings.update({
+      onboardingDone: true,
+      draftRecipeId: undefined,
+      resultsSaved,
+      ...(softOffer ? { softOfferShown: true } : {}),
+    });
     markOnboardingFinished();
     navigate('/', { replace: true });
+    if (softOffer) openPaywall('soft_offer');
   }
 
   if (!recipe || !settings) return <Screen>{null}</Screen>;
