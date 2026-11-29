@@ -56,7 +56,7 @@ We use this data only to provide Pro features and to understand how many people 
 
 ### 5. Permissions
 
-Internet and network state (purchases only), Google Play billing, vibration (short haptic feedback).
+Internet and network state (purchases only), Google Play billing, vibration (short haptic feedback), notifications and starting after a reboot (only for the price-check reminders you turn on; they are planned on the phone).
 
 ### 6. How long data is kept and how to delete it
 
@@ -139,7 +139,8 @@ Assayla («застосунок») допомагає майстрам раху�
 ### 5. Дозволи
 
 Інтернет і стан мережі (лише для покупок), оплата через Google Play, вібрація (короткий тактильний
-відгук).
+відгук), сповіщення й запуск після перезавантаження (лише для нагадувань про ціни, якщо ви їх
+увімкнули; вони плануються на самому телефоні).
 
 ### 6. Скільки зберігаються дані і як їх видалити
 
