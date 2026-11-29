@@ -64,3 +64,26 @@ Where the TZ leaves room, the engine does this (all covered by tests):
 - 2026-11-29 · **Status comparison tolerance**: margins are compared to the target at 10 decimal places so the exact recommended price is always "good", never "careful" because of the 20th digit.
 - 2026-11-29 · **Purchase quantity ≤ 0** counts as "no price".
 - 2026-11-29 · **Performance**: a 100-line product is analysed well under 16 ms (test in `cost.test.ts`).
+
+## M2 — Data
+
+Dependencies:
+
+| Package                | Why                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------- |
+| `dexie`                | IndexedDB with versioned schema, transactions (TZ §3).                                            |
+| `dexie-react-hooks`    | `useLiveQuery`: screens re-render when data changes; no duplicate state in Zustand.               |
+| `zod`                  | Validation of imported backups. Loaded lazily with the backup module (not in the initial bundle). |
+| `nanoid`               | Short unique ids (TZ §4).                                                                         |
+| `fake-indexeddb` (dev) | IndexedDB in unit tests.                                                                          |
+
+- 2026-11-29 · **Records store decimals as strings**; `mappers.ts` converts to domain `Decimal`. No money ever passes through `number`.
+- 2026-11-29 · **Migrations**: `MIGRATIONS` list in `src/data/db.ts`; every data migration first copies all tables into `snapshots` (last 3 kept). An import also snapshots the current data first. · TZ §10 "snapshot before migration", and an accidental import can be recovered.
+- 2026-11-29 · **The ingredient library is a catalogue, not user data.** It is bundled (`src/data/seed/ingredients.json`) and only the ingredients a person uses are copied into their database (with `seedKey`, without price). Library names follow the interface language until the person renames the ingredient.
+- 2026-11-29 · **Library sources**: density and piece weight come only from USDA FoodData Central SR Legacy household measures (April 2018 CSV), computed by `scripts/seed/build-seed.mjs` (density = portion grams ÷ US-customary volume). Every value carries its USDA `fdcId`; the full table is in [`SEED_SOURCES.md`](SEED_SOURCES.md). 107 items, 59 with density, 10 with piece weight. Items without a USDA value (waxes, oils for candles/soap, chocolate bars, etc.) have none, and the app asks the person instead of guessing. Results match the TZ reference values (flour 0.528, sugar 0.845, butter 0.959, milk 1.031, honey 1.433, water 1.000 g/ml, egg 50 g).
+- 2026-11-29 · **Templates** (10) use only library ingredients, ≤ 8 lines incl. packaging (fits quick price entry), no prices, hidden time = the user's default (15%).
+- 2026-11-29 · **Channel presets** are stored with `presetKey` and an empty name; the name is translated at display time ("Direct sales" / «Прямі продажі»…).
+- 2026-11-29 · **Language and theme now live in Settings** (replaces the M0 `localStorage` stopgap). If IndexedDB is blocked, the app still opens with device defaults and simply doesn't save.
+- 2026-11-29 · **Default settings from the device locale**: currency by region (eurozone → EUR, UA → UAH, PL → PLN, US → USD, GB → GBP, …; language fallback uk → UAH), unit system US/UK/metric, cup 240 ml for US else 250 ml. Hourly rate starts at 0 and is asked in onboarding ("Your time"). Prices include tax by default (typical for small sellers), tax itself is off.
+- 2026-11-29 · Repository errors are named `RecordNotFoundError` / `CycleError` — Dexie rewraps errors named like DOM exceptions (`NotFoundError`).
+- 2026-11-29 · Initial JS is now ~144 KB gzip (Dexie + data layer + library); budget 300 KB.

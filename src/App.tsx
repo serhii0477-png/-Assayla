@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { APP_NAME, SUPPORTED_LANGUAGES, type Language } from './config';
+import { getDb, repositories } from './data';
+import { BackupCard } from './features/settings/BackupCard';
 import { changeLanguage } from './i18n';
 import { isLanguage } from './i18n/detect';
 import { BigNumber } from './ui/BigNumber';
@@ -11,8 +14,8 @@ import { StatusChip } from './ui/StatusChip';
 import { THEME_MODES, applyTheme, type ThemeMode } from './ui/theme';
 
 /**
- * M0 skeleton: language + theme switch and a design preview (approved: Plum accent).
- * Numbers below are static demo strings from the reference example (TZ §5), formatted by Intl only.
+ * Skeleton (M0–M2): language + theme saved in Settings, data summary, backup, design preview.
+ * Numbers in the preview are static demo strings from the TZ reference example, formatted by Intl.
  */
 const DEMO = { unitCost: '31.875', price: '45.54', hourly: '24.11' } as const;
 
@@ -28,9 +31,26 @@ function formatDemo(value: `${number}`, lng: string): string {
 export default function App() {
   const { t, i18n } = useTranslation();
   const lng = isLanguage(i18n.resolvedLanguage) ? i18n.resolvedLanguage : 'en';
-  const [theme, setTheme] = useState<ThemeMode>('system');
+  const db = getDb();
+  const repo = repositories(db);
+  const settings = useLiveQuery(() => db.settings.get('app'), [db]);
+  const counts = useLiveQuery(
+    async () => ({ recipes: await db.recipes.count(), ingredients: await db.ingredients.count() }),
+    [db],
+  );
+  const theme: ThemeMode = settings?.theme ?? 'system';
 
   useEffect(() => applyTheme(theme), [theme]);
+
+  function setLanguage(value: Language) {
+    void changeLanguage(value);
+    if (settings) void repo.settings.update({ language: value });
+  }
+
+  function setTheme(value: ThemeMode) {
+    applyTheme(value);
+    if (settings) void repo.settings.update({ theme: value });
+  }
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col gap-4 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-8">
@@ -50,7 +70,7 @@ export default function App() {
             value,
             label: t(`settings.language.${value}`),
           }))}
-          onChange={(value) => void changeLanguage(value)}
+          onChange={setLanguage}
         />
         <SegmentedControl<ThemeMode>
           label={t('settings.theme.label')}
@@ -59,6 +79,22 @@ export default function App() {
           onChange={setTheme}
         />
       </Card>
+
+      {counts ? (
+        <Card className="flex flex-col gap-3">
+          <p role="status">{t('shell.home.dataSummary', counts)}</p>
+          {settings ? (
+            <Button
+              variant="secondary"
+              onClick={() => void repo.recipes.createFromTemplate('cake', lng, settings)}
+            >
+              {t('shell.home.addSample')}
+            </Button>
+          ) : null}
+        </Card>
+      ) : null}
+
+      <BackupCard />
 
       <Card className="flex flex-col gap-4" aria-labelledby="design-preview-title">
         <div>
@@ -93,12 +129,7 @@ export default function App() {
 
         <p className="text-sm text-muted">{t('shell.home.productCount', { count: 3 })}</p>
 
-        <div className="flex flex-col gap-2">
-          <Button block>{t('design.preview.primaryAction')}</Button>
-          <Button block variant="ghost">
-            {t('design.preview.secondaryAction')}
-          </Button>
-        </div>
+        <Button block>{t('design.preview.primaryAction')}</Button>
       </Card>
     </div>
   );
