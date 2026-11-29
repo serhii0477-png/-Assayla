@@ -37,7 +37,10 @@ import { StatusChip } from '../../ui/StatusChip';
 import { Switch } from '../../ui/Switch';
 import { showToast } from '../../ui/toast';
 import { AddLineSheet, type LineTarget } from './AddLineSheet';
+import { ChannelCompareSheet } from './ChannelCompareSheet';
 import { LineEditSheet } from './LineEditSheet';
+import { SubrecipeSheet } from './SubrecipeSheet';
+import { useProGate } from '../../app/pro';
 
 const DELIVERY_LINE_ID = 'delivery';
 
@@ -69,6 +72,9 @@ export function LinesSection({
   const ingredients = useLiveQuery(() => db.ingredients.toArray(), [db]) ?? [];
   const [adding, setAdding] = useState(false);
   const [customOpen, setCustomOpen] = useState(false);
+  const [subOpen, setSubOpen] = useState(false);
+  const gate = useProGate();
+  const recipes = useLiveQuery(() => db.recipes.toArray(), [db]) ?? [];
   const [editingId, setEditingId] = useState<string>();
 
   const list: RecipeLineRecord[] = target === 'lines' ? recipe.lines : recipe.packaging;
@@ -96,12 +102,18 @@ export function LinesSection({
             const c = costOf(line.id);
             const ing =
               line.kind !== 'custom' ? ingredients.find((i) => i.id === line.refId) : undefined;
+            const sub =
+              line.kind === 'subrecipe' ? recipes.find((r) => r.id === line.refId) : undefined;
             const name =
               line.kind === 'custom'
                 ? line.label
-                : ing
-                  ? ingredientDisplayName(ing, lang)
-                  : t('editor.line.missing');
+                : line.kind === 'subrecipe'
+                  ? sub
+                    ? t('editor.sub.lineName', { name: sub.name })
+                    : t('editor.line.missing')
+                  : ing
+                    ? ingredientDisplayName(ing, lang)
+                    : t('editor.line.missing');
             return (
               <li key={line.id}>
                 <button
@@ -139,7 +151,15 @@ export function LinesSection({
         <Button variant="ghost" onClick={() => setCustomOpen(true)}>
           {t('editor.addCustom')}
         </Button>
+        {target === 'lines' ? (
+          <Button variant="ghost" onClick={() => gate('subrecipes') && setSubOpen(true)}>
+            {t('editor.sub.add')}
+          </Button>
+        ) : null}
       </div>
+      {target === 'lines' ? (
+        <SubrecipeSheet recipe={recipe} open={subOpen} onClose={() => setSubOpen(false)} />
+      ) : null}
 
       <AddLineSheet
         recipe={recipe}
@@ -464,6 +484,8 @@ export function ChannelSection({ recipe }: { recipe: RecipeRecord }) {
   const settings = useSettings();
   const locale = useLocale();
   const channels = useLiveQuery(() => repos.channels.list(), [db]) ?? [];
+  const gate = useProGate();
+  const [compare, setCompare] = useState(false);
   const [editing, setEditing] = useState<ChannelRecord>();
   if (!settings) return null;
   const name = (c: ChannelRecord) => (c.presetKey ? t(`channels.preset.${c.presetKey}`) : c.name);
@@ -518,6 +540,14 @@ export function ChannelSection({ recipe }: { recipe: RecipeRecord }) {
           </div>
         ))}
       </fieldset>
+      <Button
+        variant="ghost"
+        className="self-start"
+        onClick={() => gate('channel_compare') && setCompare(true)}
+      >
+        {t('editor.channel.compare')}
+      </Button>
+      <ChannelCompareSheet recipe={recipe} open={compare} onClose={() => setCompare(false)} />
       <Sheet
         open={!!editing}
         title={editing ? name(editing) : ''}

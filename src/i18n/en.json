@@ -224,7 +224,8 @@
     },
     "history": {
       "title": "Price history (per {{basis}})",
-      "chart": "Price went from {{first}} to {{last}}"
+      "chart": "Price went from {{first}} to {{last}}",
+      "pro": "Price history (Pro)"
     },
     "flow": {
       "title": "Update prices",
@@ -328,7 +329,14 @@
       "feePct": "Fee, %",
       "feePctHint": "Share of the price the platform keeps.",
       "feeFixed": "Fixed fee per order",
-      "feeFixedHint": "A flat amount per sale, if any."
+      "feeFixedHint": "A flat amount per sale, if any.",
+      "compare": "Compare channels (Pro)",
+      "compareTitle": "Channels side by side",
+      "compareAtCurrent": "Profit and margin at your current price {{price}}.",
+      "compareAtRecommended": "Profit and margin at each channel’s recommended price.",
+      "colPrice": "Recommended",
+      "colProfit": "Profit",
+      "colMargin": "Margin"
     },
     "whatIf": {
       "hint": "Try changes — nothing is saved.",
@@ -377,6 +385,14 @@
     },
     "alert": {
       "text": "Ingredient prices changed: cost {{before}} → {{now}}"
+    },
+    "sub": {
+      "add": "Add a part (Pro)",
+      "title": "Add a part",
+      "hint": "Another product used inside this one — e.g. cream in a cake. Its cost and work are counted.",
+      "none": "No other products to add. Create the part (e.g. “Cream”) as a product first.",
+      "batch": "Batch: {{qty}} {{unit}}",
+      "lineName": "{{name}} (part)"
     }
   },
   "impact": {
@@ -429,6 +445,65 @@
       "addLogo": "Add logo",
       "replaceLogo": "Change logo",
       "removeLogo": "Remove logo"
-    }
+    },
+    "removeMark": "Remove the Assayla mark"
+  },
+  "paywall": {
+    "title": "Know your price for every product",
+    "reason": {
+      "product_limit": "Free includes 3 products",
+      "card_no_mark": "Cards without the Assayla mark are in Pro",
+      "card_pdf": "PDF cards are in Pro",
+      "card_logo": "Your own logo on cards is in Pro",
+      "price_list": "Price lists are in Pro",
+      "subrecipes": "Parts like cream or filling are in Pro",
+      "channel_compare": "Channel comparison is in Pro",
+      "price_history": "Price history is in Pro",
+      "soft_offer": "You already priced 3 products — nice!",
+      "settings": "Assayla Pro"
+    },
+    "benefits": {
+      "products": "Unlimited products and parts (cream, filling, dough) inside them",
+      "insights": "Compare sales channels side by side and see how ingredient prices change",
+      "cards": "Cards without the mark, with your logo, as PDF — and price lists"
+    },
+    "demo": "Demo mode: no payment is taken. Real purchases work in the Android app.",
+    "loading": "Loading plans…",
+    "offline": "Can’t reach the store. Check the connection and try again.",
+    "plans": "Plans",
+    "period": {
+      "month": "Monthly",
+      "year": "Yearly",
+      "lifetime": "Forever"
+    },
+    "best": "Best value",
+    "trial_one": "{{count}} day free, then the price below",
+    "trial_other": "{{count}} days free, then the price below",
+    "tryFree": "Try for free",
+    "subscribe": "Get Pro",
+    "freeForever": "The basic calculation always stays free.",
+    "restore": "Restore purchases",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "welcome": "Pro is on. Thank you!",
+    "restored": "Purchases restored — Pro is on.",
+    "nothingToRestore": "No purchases found for this account.",
+    "error": "The purchase didn’t go through. Nothing was charged. Try again."
+  },
+  "pro": {
+    "free": "Free plan",
+    "active": "Pro is on",
+    "freeHint": "Up to 3 products; the full calculation is always free.",
+    "activeHint": "Last checked with the store: {{date}}. Works offline for 7 days.",
+    "upgrade": "See Pro",
+    "version": "Version {{version}}",
+    "debug": "Test: Pro on",
+    "debugHint": "Visible only in the demo build (no real billing)."
+  },
+  "priceList": {
+    "open": "Price list",
+    "title": "Price list",
+    "titleBrand": "{{name}} — prices",
+    "hint": "Up to {{max}} products. Untick the ones you don’t want to show."
   }
 }

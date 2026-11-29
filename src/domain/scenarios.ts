@@ -248,3 +248,34 @@ export function shoppingList(
   const total = sum([...items.map((i) => i.cost ?? ZERO), ...extras.map((e) => e.cost)]);
   return { factor, items, extras, total, incomplete };
 }
+
+// ─── Channel comparison (TZ §7 feature 9, Pro) ──────────────────────────────
+
+export interface ChannelComparisonRow {
+  /** undefined = direct sales without a fee. */
+  channelId: string | undefined;
+  /** S for this channel's fees (rounding applied), or null when margin + fee ≥ 100%. */
+  recommendedPrice: Dec | null;
+  /** At the current price (or, without one, at this channel's recommended price). */
+  evaluation: PriceEvaluation | null;
+}
+
+/** The same product priced for every sales channel, side by side. */
+export function compareChannels(recipeId: string, ctx: CalcContext): ChannelComparisonRow[] {
+  const recipe = ctx.recipes.get(recipeId);
+  if (!recipe) return [];
+  const ids: (string | undefined)[] = [undefined, ...ctx.channels.keys()];
+  const rows: ChannelComparisonRow[] = [];
+  for (const channelId of ids) {
+    const a = analyzeRecipe(recipeId, ctx, { channelId: channelId ?? null });
+    if (!a.ok) continue;
+    const recommendedPrice = a.recommended.ok ? a.recommended.value.customerPrice : null;
+    const price = recipe.currentPrice ?? recommendedPrice;
+    rows.push({
+      channelId,
+      recommendedPrice,
+      evaluation: price ? evaluatePrice(price, a.pricing) : null,
+    });
+  }
+  return rows;
+}

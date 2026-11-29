@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { useAnalysis, useDb, useLanguage, useLocale, useRepos, useSettings } from '../../app/hooks';
+import { useIsPro, useProGate } from '../../app/pro';
 import {
   ingredientDisplayName,
   type CardOptions,
@@ -61,6 +62,8 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
   const locale = useLocale();
   const analysis = useAnalysis(recipe.id);
   const ingredients = useLiveQuery(() => db.ingredients.toArray(), [db], NO_INGREDIENTS);
+  const isPro = useIsPro();
+  const gate = useProGate();
   const photoUrl = usePhotoUrl(recipe.id);
   const cardRef = useRef<HTMLDivElement>(null);
   const photoInput = useRef<HTMLInputElement>(null);
@@ -105,9 +108,10 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
     brand: {
       name: settings.brand.name,
       contact: settings.brand.contact,
-      logoUrl: settings.brand.logo,
+      // Own logo is Pro (TZ §8); it stays stored if Pro lapses but isn't printed.
+      logoUrl: isPro ? settings.brand.logo : undefined,
     },
-    watermark: !settings.proEntitlement.active,
+    watermark: !isPro,
     labels: {
       ingredients: t('card.labels.ingredients'),
       weight: t('card.labels.weight'),
@@ -174,7 +178,11 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
             <Share2 aria-hidden="true" size={20} />
             {busy === 'png' ? t('card.working') : t('card.sharePng')}
           </Button>
-          <Button variant="secondary" onClick={() => void exportAs('pdf')} disabled={!!busy}>
+          <Button
+            variant="secondary"
+            onClick={() => gate('card_pdf') && void exportAs('pdf')}
+            disabled={!!busy}
+          >
             <FileText aria-hidden="true" size={20} />
             {busy === 'pdf' ? t('card.working') : t('card.pdf')}
           </Button>
@@ -191,6 +199,15 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
           </div>
         </div>
       </div>
+      {!isPro ? (
+        <button
+          type="button"
+          onClick={() => gate('card_no_mark')}
+          className="min-h-12 self-start text-sm font-semibold text-accent"
+        >
+          {t('card.removeMark')}
+        </button>
+      ) : null}
       {priceIsDraft && options.showPrice ? (
         <p className="text-sm text-caution">{t('card.priceDraft')}</p>
       ) : null}
@@ -284,7 +301,10 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
           {settings.brand.logo ? (
             <img src={settings.brand.logo} alt="" className="h-12 w-12 rounded-full object-cover" />
           ) : null}
-          <Button variant="secondary" onClick={() => logoInput.current?.click()}>
+          <Button
+            variant="secondary"
+            onClick={() => gate('card_logo') && logoInput.current?.click()}
+          >
             {settings.brand.logo ? t('card.brand.replaceLogo') : t('card.brand.addLogo')}
           </Button>
           {settings.brand.logo ? (

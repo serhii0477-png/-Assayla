@@ -15,6 +15,8 @@ import { ProductScreen } from './features/products/ProductScreen';
 import { ResultScreen } from './features/products/ResultScreen';
 import { SettingsScreen } from './features/settings/SettingsScreen';
 import { CardScreen } from './features/share/CardScreen';
+import { PriceListScreen } from './features/share/PriceListScreen';
+import { PaywallHost } from './features/paywall/PaywallHost';
 import { TabBar } from './ui/TabBar';
 import { ToastHost } from './ui/ToastHost';
 
@@ -60,6 +62,7 @@ function Routes() {
         <Route path="/p/:id/card">{(p) => <CardScreen recipeId={p.id} />}</Route>
         <Route path="/p/:id">{(p) => <ProductScreen key={p.id} recipeId={p.id} />}</Route>
         <Route path="/ingredients/update" component={PriceUpdateFlow} />
+        <Route path="/pricelist" component={PriceListScreen} />
         <Route path="/ingredients">
           <IngredientsScreen />
           <TabBar />
@@ -87,6 +90,7 @@ export default function App() {
   return (
     <Router hook={useHashLocation}>
       <Routes />
+      <PaywallHost />
       <ToastHost />
     </Router>
   );

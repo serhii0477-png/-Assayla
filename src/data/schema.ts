@@ -149,6 +149,9 @@ export const settingsRecordSchema = z.object({
   draftRecipeId: id.optional(),
   homeHintDismissed: z.boolean().optional(),
   firstResultSeen: z.boolean().optional(),
+  /** Products saved after seeing a result (for the one-time soft Pro offer, TZ §8 trigger 4). */
+  resultsSaved: z.number().int().min(0).optional(),
+  softOfferShown: z.boolean().optional(),
   analyticsConsent: z.enum(['unknown', 'granted', 'denied']),
   proEntitlement: z.object({
     active: z.boolean(),

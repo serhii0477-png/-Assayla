@@ -141,3 +141,21 @@ Manual on a phone (5 minutes) — open the web app on your Android phone (same W
 3. **PDF** → open the file on the phone.
 4. Rename a product to something very long (2 lines+) → the whole name is on the card.
 5. Switch the language to English and check the card again.
+
+## M7 — Pro (Mock billing)
+
+Automated:
+
+- `src/features/paywall/Pro.test.tsx` — 7-day offline cache (6 cases); 4th product → paywall (reason, demo banner, close, "basic calculation free", yearly + 7-day trial) → **demo purchase lifts the limit** and records `trial_started`; closing keeps the limit and the 3 products; **no paywall before the first result**; card PDF and "remove the mark" are Pro, Pro hides the mark; sub-recipes and channel comparison are Pro and work with Pro; price history is Pro; soft offer once after the 3rd saved result; Settings restore + hidden test switch.
+- `src/domain/scenarios.test.ts` — channel comparison prices match the S formula (45.5357 / 55.4741 / 70.8333).
+- `tests/e2e/pro.spec.ts` — uk: 3 products (Free) → «Новий виріб» → paywall → «Спробувати безкоштовно» → «Pro увімкнено» → the 4th product can be created.
+- `tests/e2e/card.spec.ts` — PDF opens the paywall first, works after the demo purchase.
+
+Manual (5 minutes):
+
+1. With 3 products: **Новий виріб** → paywall; close it → nothing changed.
+2. Product → **Поділитися карткою** → **PDF** / «Прибрати позначку» / **Додати логотип** → paywall with the right reason.
+3. Product → **Склад → Додати частину (Pro)**, **Канал продажу → Порівняти канали (Pro)**; Ingredient → **Історія цін (Pro)** → paywall.
+4. Paywall → **Спробувати безкоштовно** (demo) → everything above works; the card has no mark.
+5. **Налаштування** → tap «Версія 0.7.0» five times → «Тест: Pro увімкнено» switch → turn Pro off/on.
+6. Offline cache is covered by unit tests (real 7-day expiry can only be checked on a device with the store — M8).

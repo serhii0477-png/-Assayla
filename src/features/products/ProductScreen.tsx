@@ -4,6 +4,8 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { useAnalysis, useDb, useLocale, useRepos, useSettings } from '../../app/hooks';
+import { useProGate } from '../../app/pro';
+import { FREE_LIMITS } from '../../config';
 import { clearPriceAlerts, type RecipeRecord } from '../../data';
 import { dec, parseUserNumber, roundMoney, type Dec, type RecipeAnalysis } from '../../domain';
 import { AnimatedNumber } from '../../ui/AnimatedNumber';
@@ -77,6 +79,7 @@ function ProductEditor({
   const repos = useRepos();
   const locale = useLocale();
   const settings = useSettings();
+  const gate = useProGate();
   const [menu, setMenu] = useState(false);
   const [scale, setScale] = useState(false);
   const [priceText, setPriceText] = useState(recipe.currentPrice ?? '');
@@ -96,6 +99,7 @@ function ProductEditor({
 
   async function duplicate() {
     setMenu(false);
+    if ((await repos.recipes.count()) >= FREE_LIMITS.products && !gate('product_limit')) return;
     const copy = await repos.recipes.duplicate(
       recipe.id,
       t('editor.menu.copyName', { name: recipe.name }),

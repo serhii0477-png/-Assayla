@@ -2,6 +2,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import pkg from './package.json' with { type: 'json' };
 
 /**
  * Content Security Policy for production builds only.
@@ -35,6 +36,9 @@ function cspPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), cspPlugin()],
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+  },
   build: {
     target: 'es2022',
     sourcemap: true,

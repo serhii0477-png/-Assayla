@@ -1,7 +1,9 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
+import { LineChart } from 'lucide-react';
 import { useDb, useLanguage, useLocale, useRepos, useSettings } from '../../app/hooks';
+import { openPaywall, useIsPro } from '../../app/pro';
 import {
   ingredientDisplayName,
   libraryItem,
@@ -46,6 +48,7 @@ export function IngredientSheet({
   const locale = useLocale();
   const settings = useSettings();
   const unitId = useId();
+  const isPro = useIsPro();
   const usage = useLiveQuery(
     () => (ingredient ? repos.ingredients.usage(ingredient.id) : []),
     [db, ingredient?.id],
@@ -199,7 +202,18 @@ export function IngredientSheet({
         />
       </div>
 
-      <PriceHistory ingredient={ing} />
+      {isPro ? (
+        <PriceHistory ingredient={ing} />
+      ) : ing.priceHistory.length > 0 ? (
+        <button
+          type="button"
+          onClick={() => openPaywall('price_history')}
+          className="flex min-h-12 items-center gap-2 self-start font-semibold text-accent"
+        >
+          <LineChart aria-hidden="true" size={20} />
+          {t('pantry.history.pro')}
+        </button>
+      ) : null}
 
       <p className="text-sm text-muted">
         {usage?.length
