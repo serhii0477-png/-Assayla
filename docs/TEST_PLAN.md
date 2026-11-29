@@ -89,3 +89,22 @@ Task given (read aloud, once): «Уявіть, що ви щойно встано
 | 3   |                                        |      |                        |                |                      |       |
 
 Median: ____ (target ≤ 3:00). After the task, ask: «Чи повірили б ви цим числам? Чого не вистачило?»
+
+## M4 — Product editor
+
+Automated:
+
+- `src/domain/scenarios.test.ts` — hidden costs (reference cake: 2.20 of 31.875 = 6.9%), scaling, what-if (discount, ±20% prices, batch ×2 spreads utilities), shopping list (packs, losses, merging units, sub-recipes, unpriced items), agreement with the engine.
+- `src/features/products/ProductScreen.test.tsx` — **UI numbers equal the engine** for the TZ reference cake ($31.88 / $45.54 / $13.75 at $30, "Losing money", −6.3%, hidden 6.9%); text entry ("2 cups milk" → `2 cup · Milk · $0.58`, unreadable text → manual form); remove line + Undo; what-if discount; checklist (delivery +2.00, +15% time); ×2 shopping list ("Butter: 400 g (2 packs) — $6.00", total $16.75); duplicate; delete + Undo.
+- `tests/e2e/editor.spec.ts` — the same flow in Ukrainian on a phone viewport.
+
+Manual (5 minutes) — open any product from **Products**:
+
+1. **Add ingredient** → type «2 склянки молока» → the line shows «2 склянка · Молоко · ?» → enter the pack price → the cost appears → **Add** → the numbers at the top change.
+2. Type nonsense («трохи любові») → a manual form appears instead of an error.
+3. Tap a line → change the amount, or **Remove** → **Undo** within 5 s.
+4. **Costs** → switch on «Енергія, газ, вода», enter an amount → «Приховані витрати = N%» changes.
+5. **Sales channel** → pick «Маркетплейс» → **Комісія** → 15% → the recommended price rises.
+6. **What if?** → move the sliders → "Now / Then" table; leave and come back — nothing was saved.
+7. **⋮ → Make more & shopping list** → ×2 → **Copy** → paste into a messenger.
+8. **⋮ → Duplicate**, then **⋮ → Delete** → **Undo**.

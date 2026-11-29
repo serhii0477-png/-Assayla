@@ -12,6 +12,8 @@ export interface ScreenProps {
   children: ReactNode;
   /** Leaves room for the tab bar. */
   withTabBar?: boolean;
+  /** Buttons on the right of the header (e.g. a "more" menu). */
+  actions?: ReactNode;
 }
 
 export function Screen({
@@ -22,6 +24,7 @@ export function Screen({
   footer,
   children,
   withTabBar = false,
+  actions,
 }: ScreenProps) {
   return (
     <div
@@ -32,15 +35,22 @@ export function Screen({
     >
       {onBack || title || eyebrow ? (
         <header className="flex flex-col gap-1 pt-1 pb-3">
-          {onBack ? (
-            <button
-              type="button"
-              onClick={onBack}
-              className="-ml-2 flex min-h-12 w-fit items-center gap-1 rounded-xl px-2 text-accent"
-            >
-              <ChevronLeft aria-hidden="true" size={22} />
-              {backLabel}
-            </button>
+          {onBack || actions ? (
+            <div className="flex items-center justify-between gap-2">
+              {onBack ? (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="-ml-2 flex min-h-12 w-fit items-center gap-1 rounded-xl px-2 text-accent"
+                >
+                  <ChevronLeft aria-hidden="true" size={22} />
+                  {backLabel}
+                </button>
+              ) : (
+                <span />
+              )}
+              {actions}
+            </div>
           ) : null}
           {eyebrow ? <p className="text-sm font-semibold text-accent">{eyebrow}</p> : null}
           {title ? <h1 className="text-2xl leading-tight font-bold">{title}</h1> : null}

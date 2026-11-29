@@ -56,6 +56,8 @@ export interface CostBreakdown {
   laborMinutes: Dec;
   /** Own labour cost for the batch. */
   laborCost: Dec;
+  /** Part of `laborCost` that pays for hidden time (shopping, cleaning, messages). */
+  hiddenLaborCost: Dec;
   utilities: Dec;
   /** o · Σ C_line */
   overhead: Dec;
@@ -157,6 +159,10 @@ class CostEngine {
     const hourlyRate = recipe.hourlyRate ?? settings.hourlyRate;
     const laborMinutes = recipe.activeMinutes.times(ONE.plus(pct(recipe.hiddenTimePct || 0)));
     const laborCost = laborMinutes.div(60).times(hourlyRate);
+    const hiddenLaborCost = recipe.activeMinutes
+      .times(pct(recipe.hiddenTimePct || 0))
+      .div(60)
+      .times(hourlyRate);
     const utilities = recipe.utilitiesPerBatch;
     const overhead = ingredientsCost.times(pct(recipe.overheadPct || 0));
 
@@ -184,6 +190,7 @@ class CostEngine {
         packagingBatch,
         laborMinutes,
         laborCost,
+        hiddenLaborCost,
         utilities,
         overhead,
         batchCost,

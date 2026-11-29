@@ -77,7 +77,7 @@ export function HomeScreen() {
             return (
               <li key={recipe.id}>
                 <Link
-                  href={`/p/${recipe.id}/result`}
+                  href={`/p/${recipe.id}`}
                   className="flex flex-col gap-2 rounded-card border border-border bg-surface p-4 hover:border-accent"
                 >
                   <div className="flex items-start justify-between gap-2">

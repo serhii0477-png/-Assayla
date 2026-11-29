@@ -72,7 +72,8 @@
     "skip": "Skip",
     "done": "Done",
     "cancel": "Cancel",
-    "gotIt": "Got it"
+    "gotIt": "Got it",
+    "undo": "Undo"
   },
   "nav": {
     "label": "Main sections",
@@ -158,7 +159,8 @@
       "cycle": "A product can’t contain itself.",
       "recipe_not_found": "This product doesn’t exist any more.",
       "margin_fee_too_high": "Margin plus platform fee can’t be 100% or more — lower one of them."
-    }
+    },
+    "range": "Enter a number from {{min}} to {{max}}"
   },
   "home": {
     "title": "Products",
@@ -208,5 +210,132 @@
     "pcs": "pcs",
     "min": "min",
     "hour": "h"
+  },
+  "editor": {
+    "sections": {
+      "lines": "Ingredients",
+      "packaging": "Packaging",
+      "time": "Work & time",
+      "costs": "Costs",
+      "channel": "Sales channel",
+      "whatIf": "What if?"
+    },
+    "packagingHint": "Packaging is per one item: box, ribbon, label.",
+    "emptyLines": "Nothing here yet.",
+    "addIngredient": "Add ingredient",
+    "addPackaging": "Add packaging",
+    "addCustom": "Add your own line",
+    "add": {
+      "title": "Add ingredient",
+      "packagingTitle": "Add packaging",
+      "label": "Type it like you’d say it",
+      "placeholder": "300 g flour",
+      "packagingPlaceholder": "1 cake box",
+      "hint": "Amount, unit and name, e.g. “2 cups sugar” or “3 eggs”.",
+      "suggestions": "Suggestions",
+      "manual": "I couldn’t read that — fill it in here:",
+      "qty": "Amount",
+      "name": "Name",
+      "newIngredient": "New ingredient — enter the pack price now or later.",
+      "submit": "Add"
+    },
+    "line": {
+      "missing": "Deleted ingredient",
+      "noPrice": "no price",
+      "remove": "Remove from product",
+      "removed": "Line removed",
+      "ingredientNote": "This is the ingredient itself — changes apply to all products that use it.",
+      "packPrice": "Pack price ({{qty}} {{unit}})",
+      "waste": "Losses",
+      "wasteHint": "Peel, leftovers on the bowl, trimming — the share you pay for but don’t use."
+    },
+    "custom": {
+      "label": "Name",
+      "placeholder": "Decoration, gas for the trip…",
+      "costPerBatch": "Cost for the batch",
+      "costPerUnit": "Cost per item"
+    },
+    "time": {
+      "name": "Product name",
+      "yield": "One batch makes",
+      "yieldHint": "How many items one batch gives you.",
+      "rate": "Pay per hour for this product",
+      "rateHint": "Leave empty to use your usual rate ({{rate}})."
+    },
+    "costs": {
+      "hiddenShort": "hidden {{value}}",
+      "hiddenShare": "Hidden costs = {{value}} of the cost ({{sum}} per batch)",
+      "checklist": "What did you forget?",
+      "packaging": "Packaging",
+      "packagingHint": "Boxes, bags, ribbons, labels.",
+      "packagingRemoved": "Packaging removed",
+      "utilities": "Energy, gas, water",
+      "utilitiesField": "Energy, gas, water per batch",
+      "utilitiesHint": "Oven, stove, hot water for one batch.",
+      "delivery": "Delivery",
+      "deliveryField": "Delivery cost per item",
+      "fees": "Platform fee",
+      "feesHint": "Pick a sales channel and enter its fee.",
+      "losses": "Losses and other overheads",
+      "lossesField": "Losses and overheads, % of ingredients",
+      "lossesHint": "Spoiled batches, test bakes, small supplies.",
+      "hiddenTime": "Shopping and cleaning (+{{pct}}% time)",
+      "hiddenTimeHint": "Time you spend outside the kitchen is work too."
+    },
+    "channel": {
+      "none": "No fee (direct sales)",
+      "hint": "Where you mostly sell this product. Fees are included in the recommended price.",
+      "fee": "{{pct}}% + {{fixed}}",
+      "editFees": "Fees",
+      "feePct": "Fee, %",
+      "feePctHint": "Share of the price the platform keeps.",
+      "feeFixed": "Fixed fee per order",
+      "feeFixedHint": "A flat amount per sale, if any."
+    },
+    "whatIf": {
+      "hint": "Try changes — nothing is saved.",
+      "discount": "Discount to the customer",
+      "ingredientPrices": "Ingredient prices",
+      "batch": "Batch size",
+      "now": "Now",
+      "then": "Then",
+      "price": "Price",
+      "profit": "Profit per item",
+      "margin": "Margin",
+      "hourly": "Pay per hour",
+      "batchProfit": "Profit per batch",
+      "noPrice": "Enter a current price or fix the calculation first.",
+      "reset": "Reset"
+    },
+    "scale": {
+      "title": "Make more",
+      "factor": "Batches",
+      "factorHint": "That makes {{units}} {{unit}}.",
+      "packs_one": "{{count}} pack",
+      "packs_other": "{{count}} packs",
+      "total": "Total: {{value}}",
+      "incomplete": "Some prices are missing — the total is not final.",
+      "copy": "Copy shopping list",
+      "copied": "Shopping list copied",
+      "textTitle": "{{name}} × {{factor}} ({{units}} {{unit}}):"
+    },
+    "margin": {
+      "label": "Target margin",
+      "fromSettings": "As in Settings. Move to set it for this product only.",
+      "custom": "Only for this product (Settings: {{value}}%)."
+    },
+    "summary": {
+      "price": "Recommended",
+      "hourly": "Per hour",
+      "hourlyAtRecommended": "Per hour*"
+    },
+    "menu": {
+      "open": "More actions",
+      "duplicate": "Duplicate",
+      "scale": "Make more & shopping list",
+      "delete": "Delete",
+      "copyName": "{{name}} (copy)",
+      "deleted": "“{{name}}” deleted"
+    }
   }
 }
