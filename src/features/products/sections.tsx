@@ -517,7 +517,7 @@ export function ChannelSection({ recipe }: { recipe: RecipeRecord }) {
         </label>
         {channels.map((c) => (
           <div key={c.id} className="flex min-h-12 items-center gap-3">
-            <label className="flex flex-1 items-center gap-3">
+            <label className="flex min-h-12 flex-1 items-center gap-3">
               <input
                 type="radio"
                 name={`channel-${recipe.id}`}

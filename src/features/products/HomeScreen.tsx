@@ -8,7 +8,7 @@ import { useProGate } from '../../app/pro';
 import { FREE_LIMITS } from '../../config';
 import { analyzeRecipe, type Dec, type MarginStatus } from '../../domain';
 import { Button } from '../../ui/Button';
-import { formatMoney, formatPercent } from '../../ui/format';
+import { formatMoney, formatPercent, formatWholePercent } from '../../ui/format';
 import { Illustration, Wordmark } from '../../ui/illustrations';
 import { productLook, TONE_BG } from '../../ui/look';
 import { Screen } from '../../ui/Screen';
@@ -49,7 +49,7 @@ function MarginHeart({
       </svg>
       <span className="relative -mt-1 text-[0.7rem] font-extrabold tabular-nums">
         <span className="sr-only">{label}</span>
-        <span aria-hidden="true">{formatPercent(margin, locale).replace(/\s/g, '')}</span>
+        <span aria-hidden="true">{formatWholePercent(margin, locale)}</span>
       </span>
     </span>
   );
@@ -178,7 +178,7 @@ export function HomeScreen() {
                   ) : null}
                   {analysis.ok ? (
                     <>
-                      <div className="mt-auto flex w-full items-center justify-center gap-1.5">
+                      <div className="mt-auto flex w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
                         {price && price.gt(0) ? (
                           <span className="text-lg font-extrabold tabular-nums">
                             {formatMoney(price, currency, locale)}

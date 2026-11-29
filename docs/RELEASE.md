@@ -1,6 +1,6 @@
 # Release guide (Android / Google Play)
 
-Status: **M8 — first test build ready to upload to internal testing.** Upload key, Play Console and RevenueCat setup are owner actions (marked **Owner**).
+Status: **M9 — release candidate 1.0.0 (versionCode 10000).** Store texts, privacy policy, Data safety draft and screenshots are ready; upload key, Play Console and RevenueCat setup are owner actions (marked **Owner**).
 
 ## 1. Requirements (checked 2026-11-29 against official docs)
 
@@ -63,14 +63,14 @@ Google keeps the app signing key (Play App Signing); you keep only the **upload 
 
 ## 6. Device check before each upload
 
-Done on the emulator (Pixel 7, Android 16) on 2026-11-29: install, splash, first-3-minutes flow, numeric keyboard with comma/dot, Android back button, edge-to-edge insets, card sharing through the Android share sheet. **Still to do on a real phone (owner):** cold start time, haptics, sharing to Viber/Telegram/Instagram, backup to Drive/Files and restore, dark theme, font size 200%, purchase/restore with a test account.
+Use **`docs/QA_CHECKLIST.md`** on 3 phones (install, cold start < 2 s, first 3 minutes, sharing to messengers, backup/restore, Pro purchase/restore with a licence tester, TalkBack, font size, dark theme, airplane mode). Everything that can be automated already runs in CI.
 
-| Check                               | Phone 1 | Phone 2 | Phone 3 |
-| ----------------------------------- | ------- | ------- | ------- |
-| Installs from internal testing      |         |         |         |
-| First result ≤ 3 min                |         |         |         |
-| Card → share to a messenger         |         |         |         |
-| Backup → Drive → restore            |         |         |         |
-| Back button everywhere              |         |         |         |
-| Purchase / restore (test account)   |         |         |         |
-| Offline: airplane mode, all screens |         |         |         |
+Done on the emulator (Pixel 7, Android 16) on 2026-11-29: install, splash, first-3-minutes flow, numeric keyboard with comma/dot, Android back button, edge-to-edge insets, card sharing through the Android share sheet.
+
+## 7. Store listing — Owner
+
+1. Texts in 6 languages: `docs/STORE_LISTING.md` (limits checked by `npm run listing:check`). Add the languages in Play Console → Store presence → Main store listing → Manage translations.
+2. Screenshots: `npm run store:screenshots` → `builds/store-screenshots/<lang>/01…07.png` (1080×1920, demo data; 07 is an optional extra). Upload 01–06 (+07) per language.
+3. Feature graphic 1024×500 and the 512×512 icon: the icon is `public/icon.svg` (export at 512 px); the feature graphic can reuse the peach background, the tag and the "Know your price" line.
+4. Privacy policy: fill the placeholders in `docs/PRIVACY_POLICY.md`, publish it (GitHub Pages works: Settings → Pages), put the URL into Play Console and `LINKS.privacy` in `src/config.ts` (and `LINKS.terms`).
+5. App content → Data safety: answers in `docs/DATA_SAFETY.md`.
