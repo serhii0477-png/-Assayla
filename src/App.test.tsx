@@ -2,67 +2,82 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
-import { getDb, initDatabase } from './data';
+import { resetSession } from './app/session';
+import { getDb, initDatabase, repositories } from './data';
 import i18n, { initI18n } from './i18n';
 
-describe('App skeleton', () => {
+async function resetData(locale = 'en-US') {
+  const db = getDb();
+  await Promise.all([
+    db.settings.clear(),
+    db.recipes.clear(),
+    db.ingredients.clear(),
+    db.channels.clear(),
+  ]);
+  await initDatabase(db, locale, 'en');
+  initI18n('en');
+  await i18n.changeLanguage('en');
+  resetSession();
+  window.location.hash = '#/';
+}
+
+describe('App routing', () => {
   beforeEach(async () => {
-    const db = getDb();
-    await Promise.all([db.settings.clear(), db.recipes.clear(), db.ingredients.clear()]);
-    await initDatabase(db, 'en-US', 'en');
-    initI18n('en');
-    await i18n.changeLanguage('en');
+    await resetData();
   });
 
-  it('switches language without reload and saves it in settings', async () => {
+  it('first launch opens Welcome with detected region, no sign-up', async () => {
+    render(<App />);
+    expect(
+      await screen.findByRole('heading', { name: 'Find out what your work is really worth' }),
+    ).toBeInTheDocument();
+    expect(await screen.findByText('English · USD · US')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: /email/i })).toBeNull();
+  });
+
+  it('"Change" opens a sheet where language switches without reload and is saved', async () => {
     const user = userEvent.setup();
     render(<App />);
-
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Know what your work is really worth' }),
-    ).toBeInTheDocument();
-
-    await user.click(await screen.findByRole('radio', { name: 'Українська' }));
-
+    await user.click(await screen.findByRole('button', { name: 'Change' }));
+    expect(screen.getByRole('dialog', { name: 'Language, currency, units' })).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: 'Українська' }));
     expect(
       await screen.findByRole('heading', {
-        level: 1,
         name: 'Дізнайтесь, скільки реально коштує ваша робота',
       }),
     ).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('uk');
     await waitFor(async () => expect((await getDb().settings.get('app'))?.language).toBe('uk'));
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('applies and saves the theme', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await screen.findByRole('status');
-
-    await user.click(screen.getByRole('radio', { name: 'Dark' }));
-    expect(document.documentElement.dataset.theme).toBe('dark');
-    await waitFor(async () => expect((await getDb().settings.get('app'))?.theme).toBe('dark'));
-
-    await user.click(screen.getByRole('radio', { name: 'System' }));
-    expect(document.documentElement.dataset.theme).toBeUndefined();
-  });
-
-  it('shows saved data and adds a sample product from a template', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    expect(
-      await screen.findByText('Saved on this device: 0 products, 0 ingredients.'),
-    ).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Add a sample product (test)' }));
-    expect(
-      await screen.findByText('Saved on this device: 1 products, 8 ingredients.'),
-    ).toBeInTheDocument();
-  });
-
-  it('shows margin status as words, not colour only', () => {
-    render(<App />);
-    for (const word of ['Losing money', 'Careful', 'Good']) {
-      expect(screen.getByText(word)).toBeInTheDocument();
+  it('after onboarding, home shows products with cost and status words', async () => {
+    const db = getDb();
+    const repo = repositories(db);
+    const settings = await repo.settings.update({ onboardingDone: true, hourlyRate: '15' });
+    const cake = await repo.recipes.createFromTemplate('cake', 'en', settings);
+    for (const ing of await repo.ingredients.list()) {
+      await repo.ingredients.update(ing.id, { purchasePrice: '1' });
     }
+    await repo.recipes.update(cake.id, { currentPrice: '10' });
+
+    render(<App />);
+    expect(await screen.findByRole('heading', { name: 'Products' })).toBeInTheDocument();
+    const card = await screen.findByRole('link', { name: /Chocolate cake/ });
+    expect(card).toHaveTextContent('Losing money');
+    expect(card).toHaveTextContent('Cost $');
+    expect(screen.getByRole('navigation', { name: 'Main sections' })).toBeInTheDocument();
+    expect(
+      screen.getByText('Change an ingredient’s price — and see how your profit changes.'),
+    ).toBeInTheDocument();
+  });
+
+  it('home shows an empty state with one action when there are no products', async () => {
+    await repositories(getDb()).settings.update({ onboardingDone: true });
+    render(<App />);
+    expect(await screen.findByText('No products yet')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'New product' })).toBeInTheDocument();
   });
 });

@@ -2,16 +2,6 @@
   "app": {
     "tagline": "Price it right"
   },
-  "shell": {
-    "home": {
-      "title": "Know what your work is really worth",
-      "subtitle": "Skeleton build (M2): data is saved on this device. Screens arrive in M3.",
-      "productCount_one": "{{count}} product",
-      "productCount_other": "{{count}} products",
-      "dataSummary": "Saved on this device: {{recipes}} products, {{ingredients}} ingredients.",
-      "addSample": "Add a sample product (test)"
-    }
-  },
   "settings": {
     "language": {
       "label": "Language",
@@ -23,20 +13,25 @@
       "system": "System",
       "light": "Light",
       "dark": "Dark"
-    }
-  },
-  "design": {
-    "preview": {
-      "title": "Design preview",
-      "hint": "Approved look: Plum accent. Status colours are reserved for margin.",
-      "unitCost": "Cost per item",
-      "unitCostHint": "Everything one item costs you: ingredients, packaging, energy and your time.",
-      "recommendedPrice": "Recommended price",
-      "recommendedPriceHint": "The price that keeps your target margin after paying for your work.",
-      "hourlyPay": "Your real hourly pay",
-      "hourlyPayHint": "What you actually earn per hour at your current price.",
-      "primaryAction": "Save product",
-      "secondaryAction": "Change"
+    },
+    "currency": {
+      "label": "Currency",
+      "popular": "Popular",
+      "all": "All currencies",
+      "hint": "Changing the currency only changes the symbol — amounts are not converted."
+    },
+    "units": {
+      "label": "Measurement system",
+      "metric": "Metric",
+      "us": "US",
+      "uk": "UK"
+    },
+    "profile": {
+      "title": "Your numbers",
+      "targetMargin": "Target margin",
+      "targetMarginHint": "Share of the price that stays with you as profit after all costs and your pay.",
+      "hiddenTime": "Hidden time",
+      "hiddenTimeHint": "Extra time for shopping, cleaning and messages, added to every new product."
     }
   },
   "status": {
@@ -70,5 +65,148 @@
       "newer_version": "This backup was made by a newer version of Assayla. Update the app and try again.",
       "file_too_large": "The file is too large to be an Assayla backup. Nothing was changed."
     }
+  },
+  "common": {
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "done": "Done",
+    "cancel": "Cancel",
+    "gotIt": "Got it"
+  },
+  "nav": {
+    "label": "Main sections",
+    "products": "Products",
+    "ingredients": "Ingredients",
+    "settings": "Settings"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Find out what your work is really worth",
+      "body": "In 3 minutes: the real cost of your product, a price that doesn’t lose money, and what your hour actually earns. No sign-up — your data stays on this device.",
+      "detected": "{{language}} · {{currency}} · {{units}}",
+      "change": "Change",
+      "changeTitle": "Language, currency, units",
+      "start": "Start"
+    },
+    "pick": {
+      "title": "What do you make?",
+      "hint": "We’ll load typical ingredients and time. Quantities are examples — change them to yours later.",
+      "cakes": "Cakes & desserts",
+      "cookies": "Cookies",
+      "candles": "Candles",
+      "soap": "Soap",
+      "other": "Something else",
+      "skip": "Skip — start with an empty product"
+    },
+    "prices": {
+      "title": "Quick prices",
+      "progress": "{{current}} of {{total}}",
+      "question": "{{name}} — how much does a pack cost?",
+      "skipHint": "Don’t know right now? Skip — we’ll mark the result as not final."
+    },
+    "time": {
+      "title": "Your time",
+      "minutes": "Minutes of work per batch",
+      "minutesHint": "Only hands-on time: mixing, decorating, packing. We add {{pct}}% for shopping, cleaning and messages.",
+      "rate": "Pay you want per hour",
+      "rateHint": "What an hour of your work should earn — at least what you’d get at a regular job.",
+      "submit": "Show my result"
+    }
+  },
+  "result": {
+    "perUnit": "Numbers are for one item. A batch makes {{count}} {{unit}}.",
+    "unitCost": "Cost per item",
+    "unitCostHint": "Everything one item costs you: ingredients, packaging, energy and your time.",
+    "recommendedPrice": "Recommended price",
+    "recommendedPriceDraft": "Recommended price (not final)",
+    "recommendedPriceHint": "Keeps a {{margin}}% margin after paying for your work. Margin = profit ÷ price.",
+    "hourlyPay": "Your real pay per hour",
+    "hourlyPayAtRecommended": "Pay per hour at the recommended price",
+    "hourlyPayHint": "What you actually earn for an hour of work, after all costs.",
+    "currentPrice": "Your current price",
+    "currentPriceHint": "What customers pay you now for one item.",
+    "margin": "Margin {{value}}",
+    "verdict": {
+      "loss": "At {{price}} you are working at a loss.",
+      "caution": "At {{price}} you earn, but less than your {{target}}% target.",
+      "good": "At {{price}} your price is healthy."
+    },
+    "hourlyBelowRate": "Your hour costs more than you earn.",
+    "enterCurrentPrice": "Enter your current price — we’ll show what you really earn per hour.",
+    "enterMissingPrices": "Enter missing prices",
+    "save": "Save product",
+    "incomplete": {
+      "title": "The price is not final yet",
+      "missing": "No price for: {{names}}."
+    }
+  },
+  "issues": {
+    "missing_price": "{{name}}: no price yet.",
+    "needs_density": "I don’t know how much a cup or spoon of “{{name}}” weighs — add it in Ingredients.",
+    "needs_piece_weight": "I don’t know how much one piece of “{{name}}” weighs — add it in Ingredients.",
+    "missing_ingredient": "One ingredient was deleted — remove it from the product.",
+    "missing_subrecipe": "A part of this product was deleted.",
+    "subrecipe_unit_mismatch": "A part of this product uses a unit that doesn’t match its batch.",
+    "subrecipe_invalid": "A part of this product can’t be calculated."
+  },
+  "errors": {
+    "number": "Enter a number, e.g. 12.50",
+    "positive": "Enter a number greater than 0",
+    "calc": {
+      "invalid_yield": "The batch size must be more than 0.",
+      "cycle": "A product can’t contain itself.",
+      "recipe_not_found": "This product doesn’t exist any more.",
+      "margin_fee_too_high": "Margin plus platform fee can’t be 100% or more — lower one of them."
+    }
+  },
+  "home": {
+    "title": "Products",
+    "newProduct": "New product",
+    "hint": "Change an ingredient’s price — and see how your profit changes.",
+    "hintAction": "Open ingredients",
+    "empty": {
+      "title": "No products yet",
+      "body": "Add your first product — it takes about 3 minutes."
+    },
+    "card": {
+      "cost": "Cost {{value}}",
+      "price": "Price {{value}}",
+      "recommended": "Recommended {{value}}",
+      "incomplete": "Not final"
+    },
+    "count_one": "{{count}} product",
+    "count_other": "{{count}} products"
+  },
+  "pantry": {
+    "title": "Ingredients",
+    "pack": {
+      "qty": "Pack size",
+      "unit": "Unit",
+      "price": "Pack price",
+      "priceHint": "The price of the whole pack, as on the receipt."
+    },
+    "packPrice": "{{price}} / {{qty}} {{unit}}",
+    "noPrice": "No price",
+    "savePrice": "Save price",
+    "empty": {
+      "title": "No ingredients yet",
+      "body": "They appear here when you add a product."
+    }
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "l": "l",
+    "oz": "oz",
+    "lb": "lb",
+    "fl_oz": "fl oz",
+    "cup": "cup",
+    "tbsp": "tbsp",
+    "tsp": "tsp",
+    "pcs": "pcs",
+    "min": "min",
+    "hour": "h"
   }
 }

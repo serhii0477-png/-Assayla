@@ -1,0 +1,118 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/**
+ * TZ M3 acceptance: a new user reaches the result screen (welcome → template → quick prices →
+ * your time → result) and saves the product. Numbers are checked against the engine by hand:
+ *
+ *   flour 300/1000×48 = 14.40 · sugar 250/1000×52.5 = 13.125 · butter 200/200×95 = 95
+ *   eggs 4/10×65 = 26 · cocoa 50/100×60 = 30 · cream 400/500×120 = 96 · baking powder 10/10×8 = 8
+ *   ingredients = 282.525; labour 120 min × 1.15 = 2.3 h × 150 = 345 → cost 627.525 ≈ 627,53
+ *   price at 30% = 896.46; at 600: margin −4.6%, pay (600 − 282.525) / 2.3 = 138.03 / h
+ */
+
+async function typePrice(page: Page, step: number, total: number, price: string) {
+  await expect(page.getByText(`${step} з ${total}`)).toBeVisible();
+  await page.getByLabel('Ціна пачки').fill(price);
+  await page.getByRole('button', { name: 'Далі' }).click();
+}
+
+test('new user gets the first result and saves the product (uk)', async ({ page }) => {
+  const started = Date.now();
+  await page.goto('/');
+
+  // 1. Welcome: detected language, currency and units; no sign-up.
+  await expect(page.getByRole('heading', { name: /скільки реально коштує/ })).toBeVisible();
+  await expect(page.getByText('Українська · UAH · Метрична')).toBeVisible();
+  await page.getByRole('button', { name: 'Почати' }).click();
+
+  // 2. What do you make?
+  await page.getByRole('button', { name: 'Торти й десерти' }).click();
+
+  // 3. Quick prices: 8 items, one per screen. Comma decimals are accepted.
+  await expect(page.getByText('1 з 8')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Борошно пшеничне — скільки коштує пачка?' }),
+  ).toBeVisible();
+  const prices = ['48', '52,5', '95', '65', '60', '120', '8'];
+  for (const [i, price] of prices.entries()) await typePrice(page, i + 1, 8, price);
+  await expect(page.getByText('8 з 8')).toBeVisible();
+  await page.getByRole('button', { name: 'Пропустити', exact: true }).click(); // cake box: skip
+
+  // 4. Your time.
+  await expect(page.getByRole('heading', { name: 'Ваш час' })).toBeVisible();
+  await expect(page.getByLabel('Хвилин роботи на партію')).toHaveValue('120');
+  await page.getByLabel('Бажана оплата за годину').fill('150');
+  await page.getByRole('button', { name: 'Показати результат' }).click();
+
+  // 5. Result: three numbers, marked not final because the box has no price.
+  await expect(page.getByRole('heading', { name: 'Шоколадний торт' })).toBeVisible();
+  await expect(page.getByText('Немає ціни для: Коробка для торта.')).toBeVisible();
+  await expect(page.getByTestId('unit-cost')).toContainText('627,53');
+  await expect(page.getByTestId('recommended-price')).toContainText('896,46');
+  await expect(page.getByTestId('hourly-pay')).toContainText('266,93');
+
+  await page.getByLabel('Ваша поточна ціна').fill('600');
+  const verdict = page.getByTestId('verdict');
+  await expect(verdict).toContainText('У мінусі');
+  await expect(verdict).toContainText('ви працюєте в мінус');
+  await expect(verdict).toContainText('Ваша година коштує більше, ніж ви заробляєте.');
+  await expect(page.getByTestId('hourly-pay')).toContainText('138,03');
+
+  const seconds = (Date.now() - started) / 1000;
+  test.info().annotations.push({ type: 'time-to-result', description: `${seconds.toFixed(1)} s` });
+
+  // 6. Save → home with the hint and the product card.
+  await page.getByRole('button', { name: 'Зберегти виріб' }).click();
+  await expect(page.getByRole('heading', { name: 'Вироби' })).toBeVisible();
+  await expect(
+    page.getByText('Змініть ціну інгредієнта — і побачите, як зміниться прибуток.'),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: /Шоколадний торт/ })).toContainText('627,53');
+
+  // Data survives a reload.
+  await page.reload();
+  await expect(page.getByRole('link', { name: /Шоколадний торт/ })).toBeVisible();
+
+  // Changing an ingredient price changes the product's cost.
+  await page.getByRole('link', { name: 'Інгредієнти', exact: true }).click();
+  await page.getByRole('button', { name: /Борошно пшеничне/ }).click();
+  await page.getByLabel('Ціна пачки').fill('148');
+  await page.getByRole('button', { name: 'Зберегти ціну' }).click();
+  await page.getByRole('link', { name: 'Вироби', exact: true }).click();
+  await expect(page.getByRole('link', { name: /Шоколадний торт/ })).toContainText('657,53');
+});
+
+test('skipping everything still shows an honest, not-final result @en', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('English · USD · US')).toBeVisible();
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Soap' }).click();
+  for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Skip', exact: true }).click();
+  await page.getByRole('button', { name: 'Show my result' }).click();
+  await expect(page.getByText('The price is not final yet')).toBeVisible();
+  await expect(page.getByTestId('unit-cost')).toBeVisible();
+  // Paywall never appears before the first result (TZ §8) — there is no paywall at all yet.
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('restarting onboarding does not pile up draft products', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Почати' }).click();
+  await page.getByRole('button', { name: 'Печиво' }).click();
+  await expect(page.getByText('1 з 7')).toBeVisible();
+  await page.goto('/#/start');
+  await page.getByRole('button', { name: 'Мило' }).click();
+  await expect(page.getByText(/з 6/)).toBeVisible();
+  const count = await page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        const req = indexedDB.open('assayla');
+        req.onsuccess = () => {
+          const tx = req.result.transaction('recipes', 'readonly');
+          const c = tx.objectStore('recipes').count();
+          c.onsuccess = () => resolve(c.result);
+        };
+      }),
+  );
+  expect(count).toBe(1);
+});
