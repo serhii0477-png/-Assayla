@@ -50,7 +50,7 @@ export function NumberField({
           inputMode="decimal"
           autoComplete="off"
           enterKeyHint="next"
-          className="min-w-0 flex-1 bg-transparent py-2 text-lg tabular-nums outline-none focus-visible:outline-none"
+          className="min-h-12 min-w-0 flex-1 bg-transparent py-2 text-lg tabular-nums outline-none focus-visible:outline-none"
           value={value}
           onChange={(e) => onChange(e.target.value.replace(/[^\d.,\s-]/g, ''))}
           aria-invalid={error ? true : undefined}

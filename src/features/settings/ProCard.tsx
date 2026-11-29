@@ -59,7 +59,7 @@ export function ProCard() {
       {/* Hidden test switch (mock billing only): tap the version 5 times. */}
       <button
         type="button"
-        className="self-start text-xs text-muted"
+        className="-ml-2 min-h-12 min-w-12 self-start px-2 text-xs text-muted"
         onClick={() => setTaps((n) => n + 1)}
       >
         {t('pro.version', { version: APP_VERSION })}

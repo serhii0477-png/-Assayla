@@ -187,3 +187,15 @@ How to check by hand (`npm run dev`, phone size):
 4. Settings → Appearance: switch Light / Dark / System — whole app changes at once; change the name — Home greeting changes.
 5. Settings → Language: try each of the 6 languages; texts, number format and ingredient names change; type an ingredient line in that language in the product editor ("2 EL Zucker", "300 g de harina", "200 g mąki", "300 г муки").
 6. Android: new launcher icon (price tag), themed icon on Android 13+ (long-press home → Wallpaper & style → Themed icons), splash shows the tag.
+
+## M9 — Quality & release
+
+Automated:
+
+```powershell
+npm run verify          # + store listing limits
+npm run e2e             # + a11y (WCAG AA light/dark, 200% font, 48 dp), offline (internet blocked)
+npm run store:screenshots   # 6 languages × 7 screenshots → builds/store-screenshots/
+```
+
+By hand: `docs/QA_CHECKLIST.md` on 3 phones (cold start < 2 s, TalkBack, sharing, purchases with a licence tester, airplane mode) and the 3-person usability test (median ≤ 3 min).

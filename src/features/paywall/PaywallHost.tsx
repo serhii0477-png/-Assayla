@@ -125,7 +125,10 @@ function Paywall({ trigger }: { trigger: PaywallTrigger }) {
         </ul>
 
         {billing.kind === 'mock' ? (
-          <p className="rounded-card bg-caution-soft p-3 text-sm text-caution">
+          <p
+            data-testid="paywall-demo"
+            className="rounded-card bg-caution-soft p-3 text-sm text-caution"
+          >
             {t('paywall.demo')}
           </p>
         ) : null}
@@ -135,7 +138,7 @@ function Paywall({ trigger }: { trigger: PaywallTrigger }) {
         ) : offers.length === 0 ? (
           <p className="text-muted">{t('paywall.offline')}</p>
         ) : (
-          <fieldset className="flex flex-col gap-2">
+          <fieldset data-testid="paywall-plans" className="flex flex-col gap-2">
             <legend className="sr-only">{t('paywall.plans')}</legend>
             {offers.map((o) => {
               const checked = selected?.planId === o.planId;
@@ -158,7 +161,7 @@ function Paywall({ trigger }: { trigger: PaywallTrigger }) {
                     <span className="font-semibold">
                       {t(`paywall.period.${o.period}`)}
                       {o.planId === 'pro_yearly' ? (
-                        <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-xs text-on-accent">
+                        <span className="ml-2 inline-block rounded-full bg-accent px-2 py-0.5 text-xs whitespace-nowrap text-on-accent">
                           {t('paywall.best')}
                         </span>
                       ) : null}

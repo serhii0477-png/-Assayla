@@ -1,3 +1,4 @@
+import type { IllustrationName } from '../../ui/look';
 /** Card size in CSS px; exported at ×3 → 1080 × 1350 (4:5, fits Instagram and messengers). */
 export const CARD_W = 360;
 export const CARD_H = 450;
@@ -9,6 +10,8 @@ export interface CardContent {
   name: string;
   description?: string | undefined;
   photoUrl?: string | undefined;
+  /** Product picture for the band when there is no photo (variant 3 line art). */
+  illustration?: IllustrationName | undefined;
   /** Already formatted, e.g. "45,54 грн". */
   price?: string | undefined;
   ingredients?: string | undefined;

@@ -1,4 +1,5 @@
 import { forwardRef, type CSSProperties } from 'react';
+import { Illustration } from '../../ui/illustrations';
 import { CARD_H, CARD_W, nameFontSize, type CardContent, type CardTemplate } from './card-layout';
 
 /**
@@ -211,7 +212,7 @@ export const CardView = forwardRef<HTMLDivElement, { content: CardContent }>(fun
           }}
         />
       ) : content.template === 'classic' ? (
-        // No photo: a calm decorative band with the first letter, so the card never looks empty.
+        // No photo: a calm band with the product's line drawing (or its first letter).
         <div
           aria-hidden="true"
           style={{
@@ -227,7 +228,11 @@ export const CardView = forwardRef<HTMLDivElement, { content: CardContent }>(fun
             opacity: 0.9,
           }}
         >
-          {content.name.trim().charAt(0).toUpperCase()}
+          {content.illustration ? (
+            <Illustration name={content.illustration} size={110} />
+          ) : (
+            content.name.trim().charAt(0).toUpperCase()
+          )}
         </div>
       ) : null}
       <div

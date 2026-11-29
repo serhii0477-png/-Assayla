@@ -42,6 +42,12 @@ export function formatMoneyNumber(value: number, currency: string, locale: strin
   }
 }
 
+/** Fraction → whole percent without spaces ("31%") for tight badges; give the exact value as a label. */
+export function formatWholePercent(fraction: Dec, locale: string): string {
+  const pct = toPercent(fraction, 0);
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(asString(pct)) + '%';
+}
+
 /** Fraction (0.3071) → "30.71%" / "30,71 %". */
 export function formatPercent(fraction: Dec, locale: string): string {
   const pct = toPercent(fraction, 1);

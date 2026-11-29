@@ -17,6 +17,7 @@ import { analytics } from '../../services/analytics';
 import { resizeLogo, resizePhoto } from '../../services/images';
 import { Accordion } from '../../ui/Accordion';
 import { AutosaveText } from '../../ui/AutosaveFields';
+import { productLook } from '../../ui/look';
 import { Button } from '../../ui/Button';
 import { formatMoney } from '../../ui/format';
 import { Screen } from '../../ui/Screen';
@@ -98,6 +99,7 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
     name: recipe.name,
     description: options.description,
     photoUrl,
+    illustration: productLook(recipe).illustration,
     price:
       options.showPrice && priceValue
         ? formatMoney(priceValue, settings.currency, locale)

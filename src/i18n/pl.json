@@ -40,7 +40,8 @@
     },
     "appearance": {
       "title": "Wygląd"
-    }
+    },
+    "legal": "Informacje prawne"
   },
   "status": {
     "loss": "Na minusie",

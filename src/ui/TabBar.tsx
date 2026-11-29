@@ -21,12 +21,13 @@ export function TabBar() {
         {TABS.map(({ href, key, Icon }) => {
           const active = href === '/' ? location === '/' : location.startsWith(href);
           return (
-            <li key={href} className="flex-1">
+            <li key={href} className="min-w-0 flex-1">
               <Link
                 href={href}
                 aria-current={active ? 'page' : undefined}
+                aria-label={t(key)}
                 className={[
-                  'group flex min-h-16 flex-col items-center justify-center gap-0.5 text-sm',
+                  'group flex min-h-16 min-w-0 flex-col items-center justify-center gap-0.5 text-sm',
                   active ? 'font-bold text-text' : 'text-muted',
                 ].join(' ')}
               >
@@ -38,7 +39,8 @@ export function TabBar() {
                 >
                   <Icon aria-hidden="true" size={22} strokeWidth={active ? 2.4 : 2} />
                 </span>
-                {t(key)}
+                {/* At 200% font a long label ("Налаштування") is cut with "…"; the name stays full. */}
+                <span className="max-w-full truncate px-1">{t(key)}</span>
               </Link>
             </li>
           );

@@ -179,6 +179,16 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Long single words ("Налаштування") must wrap at 200% system font instead of widening the page. */
+  h1,
+  h2,
+  h3,
+  p,
+  label,
+  legend {
+    overflow-wrap: break-word;
+  }
+
   :focus-visible {
     outline: 3px solid var(--focus-ring);
     outline-offset: 2px;

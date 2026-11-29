@@ -1,6 +1,7 @@
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocale, useRepos, useSettings } from '../../app/hooks';
+import { LINKS } from '../../config';
 import { AutosaveNumber, AutosaveText } from '../../ui/AutosaveFields';
 import { Card } from '../../ui/Card';
 import { currencySymbol } from '../../ui/format';
@@ -92,6 +93,25 @@ export function SettingsScreen() {
 
       <ProCard />
       <BackupCard />
+
+      <nav aria-label={t('settings.legal')} className="flex flex-wrap justify-center gap-x-4">
+        <a
+          href={LINKS.privacy}
+          target="_blank"
+          rel="noreferrer"
+          className="flex min-h-12 items-center px-2 font-semibold text-accent"
+        >
+          {t('paywall.privacy')}
+        </a>
+        <a
+          href={LINKS.terms}
+          target="_blank"
+          rel="noreferrer"
+          className="flex min-h-12 items-center px-2 font-semibold text-accent"
+        >
+          {t('paywall.terms')}
+        </a>
+      </nav>
     </Screen>
   );
 }

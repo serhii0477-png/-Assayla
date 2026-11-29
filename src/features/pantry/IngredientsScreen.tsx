@@ -91,7 +91,7 @@ export function IngredientsScreen() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('pantry.search')}
-              className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none focus-visible:outline-none"
+              className="min-h-12 min-w-0 flex-1 bg-transparent py-2 text-base outline-none focus-visible:outline-none"
             />
           </div>
           <SegmentedControl<Sort>
