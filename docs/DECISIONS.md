@@ -131,3 +131,18 @@ Dependencies:
 - 2026-11-29 · **Sequential update mode** (`#/ingredients/update`): one ingredient per screen, oldest first, shows the previous price and when it was set; **Same price** confirms it (moves the date, no history point), **Skip**, **Finish** at any time; one impact sheet for the whole session.
 - 2026-11-29 · **Price history** is recorded on every price/pack change since M2; the ingredient sheet shows the last points per kg/l/piece and a small SVG line (no chart library). It becomes Pro in M7 (TZ §8); recording stays free.
 - 2026-11-29 · Deleting an ingredient shows where it is used and offers **Undo**; products keep working and report the missing ingredient.
+
+## M6 — Customer card
+
+Dependency: **`html-to-image`** — renders the card DOM to PNG/JPEG. Loaded lazily on export (not in the initial bundle).
+
+- 2026-11-29 · **No PDF library.** The card is a picture, so `features/share/pdf.ts` writes a minimal valid PDF 1.4 by hand (one page, the card as a JPEG/DCTDecode image, A4 width) — ~60 lines instead of ~100 KB of jsPDF. Covered by tests (header, xref offsets, image bytes).
+- 2026-11-29 · **Card size** 360 × 450 CSS px, exported ×3 → **1080 × 1350 px** (4:5 — Instagram feed and messengers). The preview is the same element scaled to the screen width, so what you see is what is exported.
+- 2026-11-29 · **Three styles**: Classic (photo or a soft band with the first letter), Minimal (serif, framed), Bold (plum background, round photo). Fixed palettes, not theme tokens — the image looks the same in light and dark mode.
+- 2026-11-29 · **Long names are never cut**: the font size steps down with the name length (34 → 16 px) and words wrap anywhere; tested in all three styles and in e2e (heading fits inside the card).
+- 2026-11-29 · **What to show**: price, ingredients (names of the product's ingredient lines), weight/size (free text, e.g. "1,2 кг", "коробка 12 шт" — the app can't know the finished weight), optional short description. Options are saved per product (`recipe.card`); brand (name, contact, logo) is global (`settings.brand`).
+- 2026-11-29 · **Price on the card** = the current price, otherwise the recommended one; a warning appears if it is not final; a zero price is never shown.
+- 2026-11-29 · **Photo** of the product: chosen on the card screen, stored as a ≤ 400 px JPEG Blob (TZ §4); the logo as a ≤ 256 px PNG data URL inside Settings, so both travel with the JSON backup.
+- 2026-11-29 · **Share**: Web Share API with the file (Android share sheet in Chrome / the WebView), otherwise a download. In M8 the Capacitor Share + Filesystem plugins take over on Android. ≤ 3 taps: product → **Share card** → **Share picture** → app in the share sheet.
+- 2026-11-29 · **Free mark** "made with Assayla" is shown unless Pro is active; PDF, logo and no-mark become Pro gates in M7 (TZ §8).
+- 2026-11-29 · CSP `connect-src` now allows `blob:` and `data:` (the exporter inlines the photo and logo).

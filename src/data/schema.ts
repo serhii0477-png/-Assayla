@@ -86,6 +86,17 @@ export const recipeRecordSchema = z.object({
   channelId: id.optional(),
   templateKey: z.string().optional(),
   notes: z.string().max(5000).optional(),
+  /** Customer card options (TZ §6, M6). */
+  card: z
+    .object({
+      template: z.enum(['classic', 'minimal', 'bold']),
+      showPrice: z.boolean(),
+      showIngredients: z.boolean(),
+      showWeight: z.boolean(),
+      weightText: z.string().max(60).optional(),
+      description: z.string().max(300).optional(),
+    })
+    .optional(),
   /** Set when ingredient prices changed the cost; cleared when the person has seen it. */
   priceAlert: z
     .object({
@@ -156,6 +167,7 @@ export type RecipeRecord = z.infer<typeof recipeRecordSchema>;
 export type RecipeLineRecord = z.infer<typeof recipeLineSchema>;
 export type PackagingLineRecord = z.infer<typeof packagingLineSchema>;
 export type ChannelRecord = z.infer<typeof channelRecordSchema>;
+export type CardOptions = NonNullable<RecipeRecord['card']>;
 export type ChannelPreset = z.infer<typeof channelPresetSchema>;
 export type SettingsRecord = z.infer<typeof settingsRecordSchema>;
 export type PricePointRecord = z.infer<typeof pricePointSchema>;

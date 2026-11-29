@@ -390,5 +390,45 @@
     "updated": "Price updated",
     "apply_one": "Apply the new price",
     "apply_other": "Apply new prices ({{count}})"
+  },
+  "card": {
+    "open": "Share card",
+    "title": "Card for customers",
+    "sharePng": "Share picture",
+    "pdf": "PDF",
+    "working": "Preparing…",
+    "saved": "Card saved to Downloads",
+    "error": "Couldn’t create the card. Try again.",
+    "photoError": "Couldn’t read this image. Try another one.",
+    "priceDraft": "Some ingredient prices are missing — the price on the card is not final.",
+    "template": "Style",
+    "templates": {
+      "classic": "Classic",
+      "minimal": "Minimal",
+      "bold": "Bold"
+    },
+    "show": "What to show",
+    "showPrice": "Price",
+    "showIngredients": "Ingredients",
+    "showWeight": "Weight or size",
+    "weightText": "Weight or size, e.g. “1.2 kg” or “box of 12”",
+    "description": "Short description (optional)",
+    "addPhoto": "Add photo",
+    "replacePhoto": "Change photo",
+    "removePhoto": "Remove photo",
+    "labels": {
+      "ingredients": "Ingredients",
+      "weight": "Weight",
+      "watermark": "made with Assayla"
+    },
+    "brand": {
+      "title": "Your brand",
+      "hint": "Shown on every card: your name, contact and logo.",
+      "name": "Brand or your name",
+      "contact": "Contact (phone, @account, website)",
+      "addLogo": "Add logo",
+      "replaceLogo": "Change logo",
+      "removeLogo": "Remove logo"
+    }
   }
 }

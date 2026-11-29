@@ -125,3 +125,19 @@ Manual (4 minutes):
 3. **Set price** on one → "Price updated"; close the sheet → on **Products** the others show «Ціни змінилися» → open one → the banner offers the new price or **Got it**.
 4. **Ingredients → Update prices** → walk through: change one, **Same price** for another, **Finish** → one impact sheet.
 5. Sort by «Давно не оновлювали»; search «цук».
+
+## M6 — Customer card
+
+Automated:
+
+- `src/features/share/pdf.test.ts` — the hand-written PDF is valid (header, every xref offset points at its object, JPEG bytes intact, 595 × 744 pt page for 1080 × 1350).
+- `src/features/share/Card.test.tsx` — long names shown in full in all 3 styles (font shrinks, words wrap); only switched-on parts appear; Free mark; Cyrillic file names; uk card screen: price 950,00, ingredients, style and brand saved.
+- `tests/e2e/card.spec.ts` — uk: long name fits inside the card, **PNG 1080 × 1350** and **PDF** files are produced; en: Minimal style exports, no zero price on the card.
+
+Manual on a phone (5 minutes) — open the web app on your Android phone (same Wi-Fi: `npm run dev -- --host`, then http://<computer-ip>:5173) or wait for the M8 test build:
+
+1. Product → **Поділитися карткою** → switch styles, turn on «Склад», add a photo, fill «Ваш бренд».
+2. **Поділитися картинкою** → the Android share sheet opens → send to yourself in a messenger → the picture opens and looks like the preview.
+3. **PDF** → open the file on the phone.
+4. Rename a product to something very long (2 lines+) → the whole name is on the card.
+5. Switch the language to English and check the card again.
