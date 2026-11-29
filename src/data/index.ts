@@ -7,3 +7,4 @@ export * from './library';
 export * from './templates';
 export * from './repositories';
 export * from './calc-context';
+export * from './impact';

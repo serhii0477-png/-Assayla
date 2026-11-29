@@ -41,7 +41,7 @@ describe('App routing', () => {
     render(<App />);
     await user.click(await screen.findByRole('button', { name: 'Change' }));
     expect(screen.getByRole('dialog', { name: 'Language, currency, units' })).toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: 'Українська' }));
+    await user.click(await screen.findByRole('radio', { name: 'Українська' }));
     expect(
       await screen.findByRole('heading', {
         name: 'Дізнайтесь, скільки реально коштує ваша робота',

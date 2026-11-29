@@ -86,6 +86,14 @@ export const recipeRecordSchema = z.object({
   channelId: id.optional(),
   templateKey: z.string().optional(),
   notes: z.string().max(5000).optional(),
+  /** Set when ingredient prices changed the cost; cleared when the person has seen it. */
+  priceAlert: z
+    .object({
+      since: isoDate,
+      /** Unit cost before the first unseen change (exact decimal string). */
+      unitCostBefore: decimalString,
+    })
+    .optional(),
   createdAt: isoDate,
   updatedAt: isoDate,
 });

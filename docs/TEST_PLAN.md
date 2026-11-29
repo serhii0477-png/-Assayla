@@ -108,3 +108,20 @@ Manual (5 minutes) — open any product from **Products**:
 6. **What if?** → move the sliders → "Now / Then" table; leave and come back — nothing was saved.
 7. **⋮ → Make more & shopping list** → ×2 → **Copy** → paste into a messenger.
 8. **⋮ → Duplicate**, then **⋮ → Delete** → **Undo**.
+
+## M5 — Ingredients & price impact
+
+Automated:
+
+- `src/data/impact.test.ts` — **a flour price change changes the margin of three products** and marks only them; the mark keeps the cost before the first unseen change; marking doesn't reorder products; clearing; no mark when no cost moved; sequential-session comparison.
+- `src/domain/units.test.ts` — price per kg/l/piece; cup weight ↔ density.
+- `src/features/pantry/IngredientsScreen.test.tsx` — per-kg prices, search, "not updated for a while"; impact sheet for 3 products (Bread: cost $1.00 → $2.00, margin 80% → 60%, price for 30% $2.86); **Set price**, badges for the rest on Home; **Apply new prices (3)**; sequential update with **Same price**; cup weight → density.
+- `tests/e2e/first-minutes.spec.ts` — after onboarding, flour 48 → 148 shows «Собівартість 627,53 → 657,53», «Маржа -4,6% → -9,6%», and the card shows «Ціни змінилися».
+
+Manual (4 minutes):
+
+1. Create 2–3 products that use flour (templates: cake, cookies, gingerbread) and give them current prices.
+2. **Ingredients** → flour → change the pack price → the **Price change impact** sheet lists the products with old → new cost and margin.
+3. **Set price** on one → "Price updated"; close the sheet → on **Products** the others show «Ціни змінилися» → open one → the banner offers the new price or **Got it**.
+4. **Ingredients → Update prices** → walk through: change one, **Same price** for another, **Finish** → one impact sheet.
+5. Sort by «Давно не оновлювали»; search «цук».

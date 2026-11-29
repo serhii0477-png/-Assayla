@@ -4,9 +4,10 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { useAnalysis, useDb, useLocale, useRepos, useSettings } from '../../app/hooks';
-import type { RecipeRecord } from '../../data';
-import { parseUserNumber, type Dec, type RecipeAnalysis } from '../../domain';
+import { clearPriceAlerts, type RecipeRecord } from '../../data';
+import { dec, parseUserNumber, roundMoney, type Dec, type RecipeAnalysis } from '../../domain';
 import { AnimatedNumber } from '../../ui/AnimatedNumber';
+import { Button } from '../../ui/Button';
 import { currencySymbol, formatMoney, formatMoneyNumber, formatPercent } from '../../ui/format';
 import { NumberField } from '../../ui/NumberField';
 import { Screen } from '../../ui/Screen';
@@ -142,6 +143,9 @@ function ProductEditor({
         </button>
       }
     >
+      {recipe.priceAlert && analysis.ok ? (
+        <PriceAlertBanner recipe={recipe} analysis={analysis} />
+      ) : null}
       {analysis.ok ? (
         <Summary recipe={recipe} analysis={analysis} />
       ) : (
@@ -227,6 +231,53 @@ function ProductEditor({
       </Sheet>
       <ScaleSheet recipe={recipe} open={scale} onClose={() => setScale(false)} />
     </Screen>
+  );
+}
+
+/** "Ingredient prices changed" (TZ §7 feature 2) — cost before → now, update the price, dismiss. */
+function PriceAlertBanner({
+  recipe,
+  analysis,
+}: {
+  recipe: RecipeRecord;
+  analysis: RecipeAnalysis;
+}) {
+  const { t } = useTranslation();
+  const db = useDb();
+  const repos = useRepos();
+  const settings = useSettings();
+  const locale = useLocale();
+  if (!settings || !recipe.priceAlert) return null;
+  const money = (v: Dec) => formatMoney(v, settings.currency, locale);
+  const rec = analysis.recommended;
+  const newPrice = rec.ok ? roundMoney(rec.value.customerPrice, settings.currency) : undefined;
+  const canUpdate =
+    newPrice && recipe.currentPrice !== undefined && newPrice.toString() !== recipe.currentPrice;
+  return (
+    <div role="status" className="flex flex-col gap-2 rounded-card bg-accent-soft p-4">
+      <p className="font-semibold">
+        {t('editor.alert.text', {
+          before: money(dec(recipe.priceAlert.unitCostBefore)),
+          now: money(analysis.cost.unitCost),
+        })}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {canUpdate ? (
+          <Button
+            variant="primary"
+            onClick={() => {
+              void repos.recipes.update(recipe.id, { currentPrice: newPrice.toString() });
+              void clearPriceAlerts(db, [recipe.id]);
+            }}
+          >
+            {t('impact.updatePrice', { price: money(newPrice) })}
+          </Button>
+        ) : null}
+        <Button variant="ghost" onClick={() => void clearPriceAlerts(db, [recipe.id])}>
+          {t('common.gotIt')}
+        </Button>
+      </div>
+    </div>
   );
 }
 

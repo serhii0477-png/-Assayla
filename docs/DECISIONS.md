@@ -119,3 +119,15 @@ Dependencies:
 - 2026-11-29 · **Delete with Undo for 5 s** (TZ §6) for products and lines, via a tiny toast store (`ui/toast.ts`).
 - 2026-11-29 · Sub-recipe lines are supported by the engine and the shopping list, but adding them in the editor comes with Pro (M7), where opening sub-recipes is a paywall trigger.
 - 2026-11-29 · Bug fixed during M4: the bottom sheet re-focused itself on every re-render, stealing focus from inputs (typing stopped after one character, Enter didn't submit). The sheet now focuses once when opened.
+
+## M5 — Ingredients & price impact
+
+- 2026-11-29 · **Ingredients screen**: search (also by library names in both languages), sort by name or "not updated for a while" (no price first, then oldest), price **per kg / l / piece** (`pricePerBasis()` in `domain`) so packs of different sizes compare, "updated N days ago" (older than 30 days is highlighted). Primary action: **Update prices**.
+- 2026-11-29 · **Editing an ingredient autosaves** (TZ §6) — name, pack, price, losses, weights. A price/pack change runs `updateIngredientsWithImpact()` and opens the impact sheet if any product's cost moved.
+- 2026-11-29 · **"How much does a cup weigh?"** — the person answers in grams for their cup size (240/250 ml); the app stores density (`densityFromCupGrams()`), and offers the USDA library value as the placeholder ("approximate, change if yours differs"). Same for one piece.
+- 2026-11-29 · **Price change impact** (feature 2): `markImpact()` compares all product costs before/after and stores `priceAlert { since, unitCostBefore }` on affected products **without touching `updatedAt`** (the home order stays). The sheet shows cost old → new, margin old → new at the current price (colour by status), the price that restores the target margin, **Set price** per row, and **Apply new prices (N)** for all products that have a current price. Prices are rounded to the currency when applied.
+- 2026-11-29 · **"Prices changed" badge** stays on product cards until the person sets the price (sheet or banner) or taps **Got it** on the product's banner ("Ingredient prices changed: cost X → Y"). Closing the sheet keeps the badges as a to-do list.
+- 2026-11-29 · Changing a pack price **inside a product** also marks the _other_ products that use the ingredient (not the one being edited).
+- 2026-11-29 · **Sequential update mode** (`#/ingredients/update`): one ingredient per screen, oldest first, shows the previous price and when it was set; **Same price** confirms it (moves the date, no history point), **Skip**, **Finish** at any time; one impact sheet for the whole session.
+- 2026-11-29 · **Price history** is recorded on every price/pack change since M2; the ingredient sheet shows the last points per kg/l/piece and a small SVG line (no chart library). It becomes Pro in M7 (TZ §8); recording stays free.
+- 2026-11-29 · Deleting an ingredient shows where it is used and offers **Undo**; products keep working and report the missing ingredient.

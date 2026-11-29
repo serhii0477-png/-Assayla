@@ -9,6 +9,7 @@ import { TemplatePicker } from './features/onboarding/TemplatePicker';
 import { Welcome } from './features/onboarding/Welcome';
 import { YourTime } from './features/onboarding/YourTime';
 import { IngredientsScreen } from './features/pantry/IngredientsScreen';
+import { PriceUpdateFlow } from './features/pantry/PriceUpdateFlow';
 import { HomeScreen } from './features/products/HomeScreen';
 import { ProductScreen } from './features/products/ProductScreen';
 import { ResultScreen } from './features/products/ResultScreen';
@@ -56,6 +57,7 @@ function Routes() {
         <Route path="/p/:id/time">{(p) => <YourTime recipeId={p.id} />}</Route>
         <Route path="/p/:id/result">{(p) => <ResultScreen recipeId={p.id} />}</Route>
         <Route path="/p/:id">{(p) => <ProductScreen key={p.id} recipeId={p.id} />}</Route>
+        <Route path="/ingredients/update" component={PriceUpdateFlow} />
         <Route path="/ingredients">
           <IngredientsScreen />
           <TabBar />
