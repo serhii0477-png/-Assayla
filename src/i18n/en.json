@@ -41,7 +41,15 @@
     "appearance": {
       "title": "Appearance"
     },
-    "legal": "Legal"
+    "legal": "Legal",
+    "reminder": {
+      "title": "Reminders",
+      "label": "Remind me to check prices",
+      "off": "Off",
+      "twoWeeks": "Every 2 weeks",
+      "month": "Monthly",
+      "hint": "A quiet notification with your most-used ingredients. Nothing is sent anywhere."
+    }
   },
   "status": {
     "loss": "Losing money",
@@ -161,7 +169,10 @@
       "packaging": "Packaging",
       "time": "Your time",
       "extras": "Extras"
-    }
+    },
+    "perKg": "{{price}} per kg",
+    "perPortion": "{{price}} per portion",
+    "addWeight": "Sell by weight or by the slice? Add the weight or the number of portions."
   },
   "issues": {
     "missing_price": "{{name}}: no price yet.",
@@ -203,7 +214,12 @@
     "count_one": "{{count}} product",
     "count_other": "{{count}} products",
     "greeting": "Hi, {{name}}!",
-    "greetingNoName": "Hi!"
+    "greetingNoName": "Hi!",
+    "trend": {
+      "up": "In 30 days your costs rose by {{pct}} on average.",
+      "down": "In 30 days your costs fell by {{pct}} on average.",
+      "top": "Most: {{name}} {{pct}}."
+    }
   },
   "pantry": {
     "title": "Ingredients",
@@ -299,7 +315,15 @@
       "qty": "Amount",
       "name": "Name",
       "newIngredient": "New ingredient — enter the pack price now or later.",
-      "submit": "Add"
+      "submit": "Add",
+      "pasteHint": "You can paste a whole recipe — one ingredient per line.",
+      "skipped": "skipped",
+      "batchTitle_one": "{{count}} ingredient recognised",
+      "batchTitle_other": "{{count}} ingredients recognised",
+      "batchSkipped_one": "{{count}} line skipped — add it separately if needed.",
+      "batchSkipped_other": "{{count}} lines skipped — add them separately if needed.",
+      "submitMany_one": "Add {{count}} ingredient",
+      "submitMany_other": "Add {{count}} ingredients"
     },
     "line": {
       "missing": "Deleted ingredient",
@@ -322,7 +346,12 @@
       "yield": "One batch makes",
       "yieldHint": "How many items one batch gives you.",
       "rate": "Pay per hour for this product",
-      "rateHint": "Leave empty to use your usual rate ({{rate}})."
+      "rateHint": "Leave empty to use your usual rate ({{rate}}).",
+      "weight": "Weight of one item",
+      "weightHint": "For the price per kilogram: weigh the finished item.",
+      "weightEstimate": "All ingredients ≈ {{grams}} g per item; the finished item is usually a little lighter.",
+      "portions": "Portions in one item",
+      "portionsHint": "For the price per slice or portion."
     },
     "costs": {
       "hiddenShort": "hidden {{value}}",
@@ -469,7 +498,14 @@
       "replaceLogo": "Change logo",
       "removeLogo": "Remove logo"
     },
-    "removeMark": "Remove the Assayla mark"
+    "removeMark": "Remove the Assayla mark",
+    "pricePer": {
+      "label": "Price on the card",
+      "item": "Per item",
+      "kg": "Per kg",
+      "portion": "Per portion"
+    },
+    "portionShort": "portion"
   },
   "paywall": {
     "title": "Know your price for every product",
@@ -528,5 +564,16 @@
     "title": "Price list",
     "titleBrand": "{{name}} — prices",
     "hint": "Up to {{max}} products. Untick the ones you don’t want to show."
+  },
+  "reminder": {
+    "title": "Time to check prices",
+    "body": "{{names}} — have prices changed? Updating takes a minute.",
+    "bodyGeneric": "Have ingredient prices changed? Updating takes a minute.",
+    "promptTitle": "Prices in shops change",
+    "promptBody": "Remind you every 2 weeks to check the prices of your main ingredients?",
+    "enable": "Remind me",
+    "notNow": "No, thanks",
+    "denied": "Notifications are off for Assayla — turn them on in the phone settings.",
+    "enabled": "Done — we’ll remind you in 2 weeks."
   }
 }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
         android:allowBackup="true"
@@ -37,4 +38,7 @@
 
     <!-- Permissions: only network (purchases). No storage, camera or location (TZ M8). -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Price reminders come every few weeks: inexact alarms are enough, so no exact-alarm
+         permission (Google Play restricts it to alarm and calendar apps). -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 </manifest>

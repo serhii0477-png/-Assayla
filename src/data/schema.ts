@@ -86,6 +86,10 @@ export const recipeRecordSchema = z.object({
   hourlyRate: decimalString.optional(),
   channelId: id.optional(),
   templateKey: z.string().optional(),
+  /** Weight of one finished item in grams (price per kg). */
+  unitWeightG: decimalString.optional(),
+  /** Portions in one item (price per portion). */
+  portionsPerUnit: z.number().int().min(1).max(1000).optional(),
   notes: z.string().max(5000).optional(),
   /** Customer card options (TZ §6, M6). */
   card: z
@@ -96,6 +100,8 @@ export const recipeRecordSchema = z.object({
       showWeight: z.boolean(),
       weightText: z.string().max(60).optional(),
       description: z.string().max(300).optional(),
+      /** Which price the card shows: per item (default), per kg or per portion. */
+      pricePer: z.enum(['item', 'kg', 'portion']).optional(),
     })
     .optional(),
   /** Set when ingredient prices changed the cost; cleared when the person has seen it. */
@@ -151,6 +157,10 @@ export const settingsRecordSchema = z.object({
   /** Product created during onboarding but not saved yet (replaced if onboarding restarts). */
   draftRecipeId: id.optional(),
   homeHintDismissed: z.boolean().optional(),
+  /** Price-check reminder (local notification): off, every 2 or every 4 weeks. */
+  reminderEvery: z.enum(['off', '2w', '4w']).optional(),
+  /** The one-time "remind me to check prices?" card was answered. */
+  reminderAsked: z.boolean().optional(),
   firstResultSeen: z.boolean().optional(),
   /** Products saved after seeing a result (for the one-time soft Pro offer, TZ §8 trigger 4). */
   resultsSaved: z.number().int().min(0).optional(),

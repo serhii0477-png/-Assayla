@@ -17,6 +17,7 @@ import { SettingsScreen } from './features/settings/SettingsScreen';
 import { CardScreen } from './features/share/CardScreen';
 import { PriceListScreen } from './features/share/PriceListScreen';
 import { PaywallHost } from './features/paywall/PaywallHost';
+import { ReminderScheduler } from './features/reminders/Reminders';
 import { TabBar } from './ui/TabBar';
 import { ToastHost } from './ui/ToastHost';
 
@@ -92,6 +93,7 @@ export default function App() {
       <Routes />
       <PaywallHost />
       <ToastHost />
+      <ReminderScheduler />
     </Router>
   );
 }

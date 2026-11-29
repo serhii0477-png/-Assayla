@@ -18,8 +18,8 @@ import { resizeLogo, resizePhoto } from '../../services/images';
 import { Accordion } from '../../ui/Accordion';
 import { AutosaveText } from '../../ui/AutosaveFields';
 import { productLook } from '../../ui/look';
+import { customerPriceText, pricePerModes, type PricePer } from './price-text';
 import { Button } from '../../ui/Button';
-import { formatMoney } from '../../ui/format';
 import { Screen } from '../../ui/Screen';
 import { SegmentedControl } from '../../ui/SegmentedControl';
 import { Switch } from '../../ui/Switch';
@@ -82,6 +82,12 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
   const rawPrice = current?.customerPrice ?? recommended;
   // A zero price (nothing priced yet) is never put on a customer card.
   const priceValue = rawPrice?.gt(0) ? roundMoney(rawPrice, settings.currency) : undefined;
+  // Price per item, per kg or per portion (only offered when weight / portions are known).
+  const modes = pricePerModes(recipe);
+  const pricePer = options.pricePer && modes.includes(options.pricePer) ? options.pricePer : 'item';
+  const priceText = priceValue
+    ? customerPriceText(recipe, priceValue, pricePer, settings.currency, locale, t)
+    : undefined;
   const priceIsDraft =
     recipe.currentPrice === undefined && analysis?.ok === true && !analysis.complete;
 
@@ -100,10 +106,7 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
     description: options.description,
     photoUrl,
     illustration: productLook(recipe).illustration,
-    price:
-      options.showPrice && priceValue
-        ? formatMoney(priceValue, settings.currency, locale)
-        : undefined,
+    price: options.showPrice ? priceText : undefined,
     ingredients:
       options.showIngredients && ingredientNames.length ? ingredientNames.join(', ') : undefined,
     weight: options.showWeight && options.weightText ? options.weightText : undefined,
@@ -231,6 +234,16 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
           checked={options.showPrice}
           onChange={(v) => setOptions({ showPrice: v })}
         />
+        {options.showPrice && modes.length > 1 ? (
+          <div className="pb-2">
+            <SegmentedControl<PricePer>
+              label={t('card.pricePer.label')}
+              value={pricePer}
+              options={modes.map((v) => ({ value: v, label: t(`card.pricePer.${v}`) }))}
+              onChange={(v) => setOptions({ pricePer: v })}
+            />
+          </div>
+        ) : null}
         <Switch
           label={t('card.showIngredients')}
           checked={options.showIngredients}

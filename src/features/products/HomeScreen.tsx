@@ -12,6 +12,7 @@ import { formatMoney, formatPercent, formatWholePercent } from '../../ui/format'
 import { Illustration, Wordmark } from '../../ui/illustrations';
 import { productLook, TONE_BG } from '../../ui/look';
 import { Screen } from '../../ui/Screen';
+import { CostTrendCard, ReminderPrompt } from '../reminders/Reminders';
 import { StatusChip } from '../../ui/StatusChip';
 
 const HEART_STROKE: Record<MarginStatus, string> = {
@@ -140,6 +141,9 @@ export function HomeScreen() {
           </div>
         </div>
       ) : null}
+
+      <ReminderPrompt productCount={recipes.length} />
+      {recipes.length ? <CostTrendCard recipes={recipes} /> : null}
 
       {recipes.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-card bg-surface p-6 text-center shadow-card">

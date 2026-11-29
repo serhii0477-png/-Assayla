@@ -8,11 +8,11 @@ import { useIsPro } from '../../app/pro';
 import { analyzeRecipe, roundMoney } from '../../domain';
 import { analytics } from '../../services/analytics';
 import { Button } from '../../ui/Button';
-import { formatMoney } from '../../ui/format';
 import { Screen } from '../../ui/Screen';
 import { showToast } from '../../ui/toast';
 import { CARD_H, CARD_W } from './card-layout';
 import { cardFileName, renderCard, shareOrDownload, type CardFormat } from './exportCard';
+import { customerPriceText } from './price-text';
 
 const MAX_ITEMS = 12;
 
@@ -127,11 +127,18 @@ export function PriceListScreen() {
         {
           id: r.id,
           name: r.name,
-          price: formatMoney(roundMoney(raw, settings.currency), settings.currency, locale),
+          price: customerPriceText(
+            r,
+            roundMoney(raw, settings.currency),
+            r.card?.pricePer,
+            settings.currency,
+            locale,
+            t,
+          ),
         },
       ];
     });
-  }, [ctx, recipes, settings, locale]);
+  }, [ctx, recipes, settings, locale, t]);
 
   if (settings && !isPro) return <Redirect to="/" replace />;
   if (!settings) return <Screen>{null}</Screen>;

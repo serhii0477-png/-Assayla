@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { Check, Minus } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDb, useLanguage, useLocale, useRepos, useSettings } from '../../app/hooks';
@@ -18,7 +19,10 @@ import {
   dec,
   ingredientLineCost,
   parseIngredientLine,
+  parseRecipeText,
   parseUserNumber,
+  splitRecipeLines,
+  type RecipeTextLine,
   type Unit,
 } from '../../domain';
 import { analytics } from '../../services/analytics';
@@ -86,6 +90,14 @@ export function AddLineSheet({
     [text, lexicon],
   );
   const unreadable = text.trim() !== '' && !parsed;
+  // Several lines (a recipe pasted from notes or a message) → add them all at once.
+  const batch = useMemo(
+    () =>
+      target === 'lines' && splitRecipeLines(text).length > 1
+        ? parseRecipeText(text, lexicon)
+        : null,
+    [text, lexicon, target],
+  );
 
   const resolved: Resolved | undefined = useMemo(() => {
     if (parsed) {
@@ -251,6 +263,65 @@ export function AddLineSheet({
     }
   }
 
+  /**
+   * Adds every recognised line of a pasted recipe in one save. Library items and new names are
+   * created once even if they appear twice (e.g. sugar in the dough and in the cream); prices are
+   * asked later (quick prices, or "no price" in the editor).
+   */
+  async function addMany(lines: RecipeTextLine[]) {
+    if (!settings || busy) return;
+    setBusy(true);
+    try {
+      const created = new Map<string, string>();
+      const newLines: RecipeLineRecord[] = [];
+      for (const { parsed: p } of lines) {
+        if (!p) continue;
+        const matchId = p.match?.id;
+        let ingredientId: string;
+        if (matchId && !matchId.startsWith('lib:')) {
+          ingredientId = matchId;
+        } else if (matchId) {
+          const seedKey = matchId.slice(4);
+          ingredientId =
+            created.get(seedKey) ?? (await repos.ingredients.createFromLibrary(seedKey, lang)).id;
+          created.set(seedKey, ingredientId);
+        } else {
+          const key = p.name.toLowerCase();
+          const existing = ingredients.find(
+            (i) =>
+              ingredientDisplayName(i, lang).toLowerCase() === key || i.name.toLowerCase() === key,
+          );
+          ingredientId =
+            existing?.id ??
+            created.get(key) ??
+            (
+              await repos.ingredients.create({
+                name: p.name,
+                kind: recipe.kind,
+                purchaseQty: '1',
+                purchaseUnit:
+                  p.unit === 'cup' || p.unit === 'tbsp' || p.unit === 'tsp' ? 'g' : p.unit,
+              })
+            ).id;
+          created.set(key, ingredientId);
+        }
+        newLines.push({
+          id: newId(),
+          kind: 'ingredient',
+          refId: ingredientId,
+          qty: p.qty.toString(),
+          unit: p.unit,
+        });
+      }
+      await repos.recipes.update(recipe.id, { lines: [...recipe.lines, ...newLines] });
+      haptic();
+      reset();
+      onClose();
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (!settings) return null;
   const symbol = currencySymbol(settings.currency, locale);
 
@@ -275,11 +346,13 @@ export function AddLineSheet({
           <label htmlFor={textId} className="text-sm font-medium text-muted">
             {t('editor.add.label')}
           </label>
-          <input
+          {/* A textarea, so a whole pasted recipe keeps its line breaks. Enter still adds. */}
+          <textarea
             id={textId}
             autoFocus
             autoComplete="off"
             enterKeyHint="done"
+            rows={batch ? Math.min(batch.length, 8) : 1}
             placeholder={
               target === 'lines'
                 ? t('editor.add.placeholder')
@@ -291,12 +364,29 @@ export function AddLineSheet({
               setPack(undefined);
               setError(undefined);
             }}
-            className="min-h-12 rounded-xl border border-border bg-surface px-3 text-lg"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey && !batch) {
+                e.preventDefault();
+                void add();
+              }
+            }}
+            className="min-h-12 resize-none rounded-xl border border-border bg-surface px-3 py-2.5 text-lg"
           />
-          <p className="text-sm text-muted">{t('editor.add.hint')}</p>
+          <p className="text-sm text-muted">
+            {t('editor.add.hint')} {target === 'lines' ? t('editor.add.pasteHint') : null}
+          </p>
         </div>
 
-        {suggestions.length ? (
+        {batch ? (
+          <BatchPreview
+            lines={batch}
+            ingredients={ingredients}
+            busy={busy}
+            onAdd={() => void addMany(batch)}
+          />
+        ) : null}
+
+        {!batch && suggestions.length ? (
           <ul className="flex flex-wrap gap-2" aria-label={t('editor.add.suggestions')}>
             {suggestions.map((s) => (
               <li key={s.seedKey}>
@@ -317,7 +407,7 @@ export function AddLineSheet({
           </ul>
         ) : null}
 
-        {unreadable ? (
+        {!batch && unreadable ? (
           <div className="flex flex-col gap-3 rounded-card bg-surface-2 p-3">
             <p className="text-sm">{t('editor.add.manual')}</p>
             <div className="flex items-end gap-2">
@@ -356,7 +446,7 @@ export function AddLineSheet({
           </div>
         ) : null}
 
-        {resolved ? (
+        {!batch && resolved ? (
           <div className="flex flex-col gap-3">
             <p
               className="rounded-card bg-accent-soft p-3 font-semibold tabular-nums"
@@ -387,10 +477,70 @@ export function AddLineSheet({
           </div>
         ) : null}
 
-        <Button type="submit" block disabled={!resolved || busy}>
-          {t('editor.add.submit')}
-        </Button>
+        {!batch ? (
+          <Button type="submit" block disabled={!resolved || busy}>
+            {t('editor.add.submit')}
+          </Button>
+        ) : null}
       </form>
     </Sheet>
+  );
+}
+
+/** Pasted recipe: what will be added and which lines are skipped (headings, "a pinch of salt"). */
+function BatchPreview({
+  lines,
+  ingredients,
+  busy,
+  onAdd,
+}: {
+  lines: RecipeTextLine[];
+  ingredients: readonly IngredientRecord[];
+  busy: boolean;
+  onAdd: () => void;
+}) {
+  const { t } = useTranslation();
+  const lang = useLanguage();
+  const locale = useLocale();
+  const ok = lines.filter((l) => l.parsed);
+  const skipped = lines.length - ok.length;
+  const nameOf = (l: RecipeTextLine): string => {
+    const id = l.parsed?.match?.id;
+    if (id?.startsWith('lib:'))
+      return libraryItem(id.slice(4))?.names[lang] ?? l.parsed?.name ?? '';
+    const ing = id ? ingredients.find((i) => i.id === id) : undefined;
+    return ing ? ingredientDisplayName(ing, lang) : (l.parsed?.name ?? '');
+  };
+  return (
+    <div className="flex flex-col gap-3" data-testid="batch-preview">
+      <p className="font-bold">{t('editor.add.batchTitle', { count: ok.length })}</p>
+      <ul className="flex flex-col gap-1 rounded-card bg-accent-soft p-3">
+        {lines.map((l, i) => (
+          <li key={`${i}-${l.text}`} className="flex gap-2 tabular-nums">
+            {l.parsed ? (
+              <>
+                <Check aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-good" />
+                <span>
+                  {formatQty(l.parsed.qty, locale)} {t(`units.${l.parsed.unit}`)} · {nameOf(l)}
+                </span>
+              </>
+            ) : (
+              <>
+                <Minus aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-muted" />
+                <span className="text-muted">
+                  {l.text} — {t('editor.add.skipped')}
+                </span>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+      {skipped ? (
+        <p className="text-sm text-muted">{t('editor.add.batchSkipped', { count: skipped })}</p>
+      ) : null}
+      <Button block disabled={busy || ok.length === 0} onClick={onAdd}>
+        {t('editor.add.submitMany', { count: ok.length })}
+      </Button>
+    </div>
   );
 }

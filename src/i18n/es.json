@@ -41,7 +41,15 @@
     "appearance": {
       "title": "Apariencia"
     },
-    "legal": "Información legal"
+    "legal": "Información legal",
+    "reminder": {
+      "title": "Recordatorios",
+      "label": "Recordarme revisar los precios",
+      "off": "No",
+      "twoWeeks": "Cada 2 semanas",
+      "month": "Cada mes",
+      "hint": "Un aviso discreto con tus ingredientes principales. No se envía nada a ningún sitio."
+    }
   },
   "status": {
     "loss": "En pérdidas",
@@ -161,7 +169,10 @@
       "packaging": "Envase",
       "time": "Tu tiempo",
       "extras": "Otros"
-    }
+    },
+    "perKg": "{{price}} por kg",
+    "perPortion": "{{price}} por porción",
+    "addWeight": "¿Vendes por peso o por porciones? Añade el peso o el número de porciones."
   },
   "issues": {
     "missing_price": "{{name}}: aún sin precio.",
@@ -204,7 +215,12 @@
     "count_other": "{{count}} productos",
     "greeting": "¡Hola, {{name}}!",
     "greetingNoName": "¡Hola!",
-    "count_many": "{{count}} productos"
+    "count_many": "{{count}} productos",
+    "trend": {
+      "up": "En 30 días tus costes subieron de media un {{pct}}.",
+      "down": "En 30 días tus costes bajaron de media un {{pct}}.",
+      "top": "El que más: {{name}} {{pct}}."
+    }
   },
   "pantry": {
     "title": "Ingredientes",
@@ -301,7 +317,18 @@
       "qty": "Cantidad",
       "name": "Nombre",
       "newIngredient": "Ingrediente nuevo: pon el precio del paquete ahora o más tarde.",
-      "submit": "Añadir"
+      "submit": "Añadir",
+      "pasteHint": "Puedes pegar una receta entera: un ingrediente por línea.",
+      "skipped": "omitida",
+      "batchTitle_one": "{{count}} ingrediente reconocido",
+      "batchTitle_many": "{{count}} ingredientes reconocidos",
+      "batchTitle_other": "{{count}} ingredientes reconocidos",
+      "batchSkipped_one": "{{count}} línea omitida: añádela aparte si hace falta.",
+      "batchSkipped_many": "{{count}} líneas omitidas: añádelas aparte si hace falta.",
+      "batchSkipped_other": "{{count}} líneas omitidas: añádelas aparte si hace falta.",
+      "submitMany_one": "Añadir {{count}} ingrediente",
+      "submitMany_many": "Añadir {{count}} ingredientes",
+      "submitMany_other": "Añadir {{count}} ingredientes"
     },
     "line": {
       "missing": "Ingrediente eliminado",
@@ -324,7 +351,12 @@
       "yield": "Una tanda da",
       "yieldHint": "Cuántas unidades da una tanda.",
       "rate": "Pago por hora para este producto",
-      "rateHint": "Déjalo vacío para usar tu tarifa habitual ({{rate}})."
+      "rateHint": "Déjalo vacío para usar tu tarifa habitual ({{rate}}).",
+      "weight": "Peso de una unidad",
+      "weightHint": "Para el precio por kilo: pesa el producto terminado.",
+      "weightEstimate": "Todos los ingredientes ≈ {{grams}} g por unidad; el producto terminado suele pesar algo menos.",
+      "portions": "Porciones por unidad",
+      "portionsHint": "Para el precio por trozo o porción."
     },
     "costs": {
       "hiddenShort": "ocultos {{value}}",
@@ -474,7 +506,14 @@
       "replaceLogo": "Cambiar logo",
       "removeLogo": "Quitar logo"
     },
-    "removeMark": "Quitar la marca de Assayla"
+    "removeMark": "Quitar la marca de Assayla",
+    "pricePer": {
+      "label": "Precio en la tarjeta",
+      "item": "Por unidad",
+      "kg": "Por kg",
+      "portion": "Por porción"
+    },
+    "portionShort": "porción"
   },
   "paywall": {
     "title": "Conoce tu precio para cada producto",
@@ -534,5 +573,16 @@
     "title": "Lista de precios",
     "titleBrand": "{{name}}: precios",
     "hint": "Hasta {{max}} productos. Desmarca los que no quieras mostrar."
+  },
+  "reminder": {
+    "title": "Hora de revisar los precios",
+    "body": "{{names}}: ¿han cambiado los precios? Actualizarlos lleva un minuto.",
+    "bodyGeneric": "¿Han cambiado los precios de los ingredientes? Actualizarlos lleva un minuto.",
+    "promptTitle": "Los precios en las tiendas cambian",
+    "promptBody": "¿Te recordamos cada 2 semanas revisar los precios de tus ingredientes principales?",
+    "enable": "Recordármelo",
+    "notNow": "No, gracias",
+    "denied": "Las notificaciones de Assayla están desactivadas: actívalas en los ajustes del teléfono.",
+    "enabled": "Hecho: te lo recordaremos dentro de 2 semanas."
   }
 }

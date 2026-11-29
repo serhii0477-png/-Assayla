@@ -8,3 +8,5 @@ export * from './pricing';
 export * from './analyze';
 export * from './parser';
 export * from './scenarios';
+export * from './portions';
+export * from './trend';

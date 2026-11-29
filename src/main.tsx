@@ -5,6 +5,7 @@ import { getDb, initDatabase } from './data';
 import { initI18n, initialLanguage } from './i18n';
 import { initBilling } from './services/billing';
 import { initNative } from './services/native';
+import { initReminderTaps } from './services/reminders';
 import { applyTheme } from './ui/theme';
 import './index.css';
 
@@ -29,6 +30,9 @@ async function start() {
     </StrictMode>,
   );
   void initNative(); // Android: back button, system bars, hide the splash screen
+  void initReminderTaps((route) => {
+    window.location.hash = `#${route}`;
+  });
 }
 
 void start();

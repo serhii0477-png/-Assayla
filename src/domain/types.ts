@@ -98,6 +98,10 @@ export interface Recipe {
   hourlyRate?: Dec | undefined;
   channelId?: string | undefined;
   templateKey?: string | undefined;
+  /** Weight of one finished item in grams — for the price per kg. */
+  unitWeightG?: Dec | undefined;
+  /** Portions (slices) in one item — for the price per portion. */
+  portionsPerUnit?: number | undefined;
   notes?: string | undefined;
   createdAt: string;
   updatedAt: string;

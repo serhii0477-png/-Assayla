@@ -41,7 +41,15 @@
     "appearance": {
       "title": "Aussehen"
     },
-    "legal": "Rechtliches"
+    "legal": "Rechtliches",
+    "reminder": {
+      "title": "Erinnerungen",
+      "label": "An Preisprüfung erinnern",
+      "off": "Aus",
+      "twoWeeks": "Alle 2 Wochen",
+      "month": "Monatlich",
+      "hint": "Eine leise Benachrichtigung mit deinen wichtigsten Zutaten. Es wird nichts verschickt."
+    }
   },
   "status": {
     "loss": "Im Minus",
@@ -161,7 +169,10 @@
       "packaging": "Verpackung",
       "time": "Deine Zeit",
       "extras": "Sonstiges"
-    }
+    },
+    "perKg": "{{price}} pro kg",
+    "perPortion": "{{price}} pro Portion",
+    "addWeight": "Verkaufst du nach Gewicht oder stückweise? Gib das Gewicht oder die Portionen an."
   },
   "issues": {
     "missing_price": "{{name}}: noch kein Preis.",
@@ -203,7 +214,12 @@
     "count_one": "{{count}} Produkt",
     "count_other": "{{count}} Produkte",
     "greeting": "Hallo, {{name}}!",
-    "greetingNoName": "Hallo!"
+    "greetingNoName": "Hallo!",
+    "trend": {
+      "up": "In 30 Tagen sind deine Kosten im Schnitt um {{pct}} gestiegen.",
+      "down": "In 30 Tagen sind deine Kosten im Schnitt um {{pct}} gesunken.",
+      "top": "Am stärksten: {{name}} {{pct}}."
+    }
   },
   "pantry": {
     "title": "Zutaten",
@@ -299,7 +315,15 @@
       "qty": "Menge",
       "name": "Name",
       "newIngredient": "Neue Zutat — gib den Packungspreis jetzt oder später ein.",
-      "submit": "Hinzufügen"
+      "submit": "Hinzufügen",
+      "pasteHint": "Du kannst ein ganzes Rezept einfügen — eine Zutat pro Zeile.",
+      "skipped": "übersprungen",
+      "batchTitle_one": "{{count}} Zutat erkannt",
+      "batchTitle_other": "{{count}} Zutaten erkannt",
+      "batchSkipped_one": "{{count}} Zeile übersprungen — füge sie bei Bedarf einzeln hinzu.",
+      "batchSkipped_other": "{{count}} Zeilen übersprungen — füge sie bei Bedarf einzeln hinzu.",
+      "submitMany_one": "{{count}} Zutat hinzufügen",
+      "submitMany_other": "{{count}} Zutaten hinzufügen"
     },
     "line": {
       "missing": "Gelöschte Zutat",
@@ -322,7 +346,12 @@
       "yield": "Eine Charge ergibt",
       "yieldHint": "Wie viele Stück eine Charge ergibt.",
       "rate": "Stundenlohn für dieses Produkt",
-      "rateHint": "Leer lassen, um deinen üblichen Satz zu nutzen ({{rate}})."
+      "rateHint": "Leer lassen, um deinen üblichen Satz zu nutzen ({{rate}}).",
+      "weight": "Gewicht eines Stücks",
+      "weightHint": "Für den Kilopreis: wiege das fertige Produkt.",
+      "weightEstimate": "Alle Zutaten ≈ {{grams}} g pro Stück; das fertige Produkt ist meist etwas leichter.",
+      "portions": "Portionen pro Stück",
+      "portionsHint": "Für den Preis pro Stück oder Portion."
     },
     "costs": {
       "hiddenShort": "versteckt {{value}}",
@@ -469,7 +498,14 @@
       "replaceLogo": "Logo ändern",
       "removeLogo": "Logo entfernen"
     },
-    "removeMark": "Assayla-Zeichen entfernen"
+    "removeMark": "Assayla-Zeichen entfernen",
+    "pricePer": {
+      "label": "Preis auf der Karte",
+      "item": "Pro Stück",
+      "kg": "Pro kg",
+      "portion": "Pro Portion"
+    },
+    "portionShort": "Portion"
   },
   "paywall": {
     "title": "Kenne deinen Preis für jedes Produkt",
@@ -528,5 +564,16 @@
     "title": "Preisliste",
     "titleBrand": "{{name}} — Preise",
     "hint": "Bis zu {{max}} Produkte. Entferne den Haken bei denen, die nicht erscheinen sollen."
+  },
+  "reminder": {
+    "title": "Zeit, die Preise zu prüfen",
+    "body": "{{names}} — haben sich die Preise geändert? Das Aktualisieren dauert eine Minute.",
+    "bodyGeneric": "Haben sich die Zutatenpreise geändert? Das Aktualisieren dauert eine Minute.",
+    "promptTitle": "Preise im Laden ändern sich",
+    "promptBody": "Alle 2 Wochen daran erinnern, die Preise deiner wichtigsten Zutaten zu prüfen?",
+    "enable": "Erinnern",
+    "notNow": "Nein, danke",
+    "denied": "Benachrichtigungen für Assayla sind aus — schalte sie in den Telefoneinstellungen ein.",
+    "enabled": "Fertig — wir erinnern dich in 2 Wochen."
   }
 }

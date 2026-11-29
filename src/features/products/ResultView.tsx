@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { Scale } from 'lucide-react';
 import { useCallback, useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'wouter';
@@ -6,6 +7,8 @@ import { useAnalysis, useDb, useLanguage, useLocale, useRepos, useSettings } fro
 import { ingredientDisplayName, type RecipeRecord } from '../../data';
 import {
   costShares,
+  dec,
+  portionPrices,
   parseUserNumber,
   type CostBreakdown,
   type Dec,
@@ -17,6 +20,7 @@ import { currencySymbol, formatMoney, formatMoneyNumber, formatPercent } from '.
 import { Illustration } from '../../ui/illustrations';
 import { productLook, TONE_BG, type Tone } from '../../ui/look';
 import { NumberField } from '../../ui/NumberField';
+import { PortionFields } from './PortionFields';
 import { StatusChip } from '../../ui/StatusChip';
 
 function ResultNumber({
@@ -29,6 +33,7 @@ function ResultNumber({
   testId,
   tone,
   center = false,
+  extra,
 }: {
   label: string;
   value: Dec | null | undefined;
@@ -39,6 +44,8 @@ function ResultNumber({
   testId: string;
   tone: Tone;
   center?: boolean;
+  /** Second line under the number, e.g. "850 грн за кг · 85 грн за порцію". */
+  extra?: string | undefined;
 }) {
   const format = useCallback(
     (n: number) => formatMoneyNumber(n, currency, locale),
@@ -68,6 +75,11 @@ function ResultNumber({
         )}
         {value && suffix ? <span className="text-xl font-bold"> {suffix}</span> : null}
       </div>
+      {extra ? (
+        <p className="text-lg font-extrabold tabular-nums" data-testid={`${testId}-per`}>
+          {extra}
+        </p>
+      ) : null}
       <p className="mt-1 text-sm opacity-80">{hint}</p>
     </div>
   );
@@ -226,6 +238,18 @@ function ResultBody({
   const rec = analysis.recommended;
   const current = analysis.current;
   const look = productLook(recipe);
+  const weight = recipe.unitWeightG ? dec(recipe.unitWeightG) : undefined;
+  /** "850 грн за кг · 85 грн за порцію" for a price, when weight or portions are known. */
+  const perLine = (price: Dec): string | undefined => {
+    const p = portionPrices(price, weight, recipe.portionsPerUnit);
+    const parts = [
+      p.perKg ? t('result.perKg', { price: formatMoney(p.perKg, currency, locale) }) : undefined,
+      p.perPortion
+        ? t('result.perPortion', { price: formatMoney(p.perPortion, currency, locale) })
+        : undefined,
+    ].filter(Boolean);
+    return parts.length ? parts.join(' · ') : undefined;
+  };
   const hourly = current?.hourlyPay ?? (rec.ok ? rec.value.evaluation.hourlyPay : null);
   const perUnit = t('result.perUnit', {
     count: Number(recipe.yieldQty),
@@ -256,6 +280,7 @@ function ResultBody({
                     : t('result.recommendedPriceDraft')
                 }
                 hint={t('result.recommendedPriceHint', { margin: settings.targetMarginPct })}
+                extra={perLine(rec.value.customerPrice)}
                 value={rec.value.customerPrice}
                 currency={currency}
                 locale={locale}
@@ -316,6 +341,11 @@ function ResultBody({
               target: settings.targetMarginPct,
             })}
           </p>
+          {perLine(current.customerPrice) ? (
+            <p className="font-semibold tabular-nums text-muted" data-testid="current-per">
+              {perLine(current.customerPrice)}
+            </p>
+          ) : null}
           {current.hourlyBelowRate ? (
             <p className="text-danger">{t('result.hourlyBelowRate')}</p>
           ) : null}
@@ -324,11 +354,38 @@ function ResultBody({
         <p className="text-muted">{t('result.enterCurrentPrice')}</p>
       )}
 
+      <PortionToggle recipe={recipe} />
+
       {!analysis.complete ? (
         <Link href={`/p/${recipeId}/prices`} className="min-h-12 py-3 font-semibold text-accent">
           {t('result.enterMissingPrices')}
         </Link>
       ) : null}
     </div>
+  );
+}
+
+/** "Sell by weight or by the slice?" — reveals weight/portion fields (open when already set). */
+function PortionToggle({ recipe }: { recipe: RecipeRecord }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(
+    recipe.unitWeightG !== undefined || recipe.portionsPerUnit !== undefined,
+  );
+  if (open) {
+    return (
+      <div className="rounded-card bg-surface p-4 shadow-card">
+        <PortionFields recipe={recipe} />
+      </div>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => setOpen(true)}
+      className="flex min-h-12 items-center gap-2 rounded-card bg-butter px-4 py-3 text-left font-bold"
+    >
+      <Scale aria-hidden="true" size={20} className="shrink-0" />
+      {t('result.addWeight')}
+    </button>
   );
 }

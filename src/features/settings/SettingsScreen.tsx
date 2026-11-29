@@ -8,6 +8,8 @@ import { currencySymbol } from '../../ui/format';
 import { Screen } from '../../ui/Screen';
 import { SegmentedControl } from '../../ui/SegmentedControl';
 import { THEME_MODES, applyTheme, type ThemeMode } from '../../ui/theme';
+import { ReminderSetting } from '../reminders/Reminders';
+import { remindersSupported } from '../../services/reminders';
 import { BackupCard } from './BackupCard';
 import { ProCard } from './ProCard';
 import { RegionFields } from './RegionFields';
@@ -90,6 +92,13 @@ export function SettingsScreen() {
       <Card className="flex flex-col gap-4">
         <RegionFields />
       </Card>
+
+      {remindersSupported() ? (
+        <Card className="flex flex-col gap-4">
+          <h2 className="text-lg font-extrabold">{t('settings.reminder.title')}</h2>
+          <ReminderSetting />
+        </Card>
+      ) : null}
 
       <ProCard />
       <BackupCard />

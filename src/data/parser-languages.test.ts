@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Language } from '../config';
-import { parseIngredientLine } from '../domain';
+import { parseIngredientLine, parseRecipeText } from '../domain';
 import { buildLexicon, LIBRARY } from './library';
 import { TEMPLATES } from './templates';
 
@@ -73,5 +73,59 @@ describe('library and templates are translated', () => {
   it('every item and template has a name in each language', () => {
     for (const item of LIBRARY) for (const l of langs) expect(item.names[l]).toBeTruthy();
     for (const tpl of TEMPLATES) for (const l of langs) expect(tpl.names[l]).toBeTruthy();
+  });
+});
+
+describe('a whole recipe pasted at once', () => {
+  it('uk: bullets, numbering, headings and "name — amount" lines', () => {
+    const text = [
+      'Тісто:',
+      '- 300 г борошна',
+      '• Цукор — 200 г',
+      '1. 3 яйця',
+      '2) масло вершкове: 100 г;',
+      '',
+      'Для крему',
+      'Сметана — 400 г.',
+      'Сіль — дрібка',
+      '1 ч. л. розпушувача',
+    ].join('\n');
+    const lines = parseRecipeText(text, buildLexicon([], 'uk'));
+    expect(lines.map((l) => l.text)).toEqual([
+      'Тісто:',
+      '300 г борошна',
+      'Цукор 200 г',
+      '3 яйця',
+      'масло вершкове 100 г',
+      'Для крему',
+      'Сметана 400 г',
+      'Сіль — дрібка',
+      '1 ч. л. розпушувача',
+    ]);
+    const read = lines.map((l) =>
+      l.parsed ? `${l.parsed.qty.toString()} ${l.parsed.unit} ${l.parsed.match?.id ?? '?'}` : null,
+    );
+    expect(read).toEqual([
+      null,
+      '300 g lib:flour_all_purpose',
+      '200 g lib:sugar',
+      '3 pcs lib:egg',
+      '100 g lib:butter',
+      null,
+      '400 g lib:sour_cream',
+      null,
+      '1 tsp lib:baking_powder',
+    ]);
+  });
+
+  it('en and es with Windows line endings', () => {
+    const en = parseRecipeText('2 cups flour\r\n1 cup sugar\r\n3 eggs', buildLexicon([], 'en'));
+    expect(en.map((l) => l.parsed?.match?.id)).toEqual([
+      'lib:flour_all_purpose',
+      'lib:sugar',
+      'lib:egg',
+    ]);
+    const es = parseRecipeText('Harina: 300 g\nAzúcar - 200 g', buildLexicon([], 'es'));
+    expect(es.map((l) => l.parsed?.match?.id)).toEqual(['lib:flour_all_purpose', 'lib:sugar']);
   });
 });

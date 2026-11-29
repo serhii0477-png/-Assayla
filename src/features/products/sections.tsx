@@ -37,6 +37,7 @@ import { StatusChip } from '../../ui/StatusChip';
 import { Switch } from '../../ui/Switch';
 import { showToast } from '../../ui/toast';
 import { AddLineSheet, type LineTarget } from './AddLineSheet';
+import { PortionFields } from './PortionFields';
 import { ChannelCompareSheet } from './ChannelCompareSheet';
 import { LineEditSheet } from './LineEditSheet';
 import { SubrecipeSheet } from './SubrecipeSheet';
@@ -287,6 +288,7 @@ export function TimeSection({
         min={0.001}
         onSave={(v) => v && update({ yieldQty: v.toString() })}
       />
+      <PortionFields recipe={recipe} />
       <AutosaveNumber
         key={`min-${recipe.activeMinutes}`}
         label={t('onboarding.time.minutes')}

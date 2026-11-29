@@ -41,7 +41,15 @@
     "appearance": {
       "title": "Wygląd"
     },
-    "legal": "Informacje prawne"
+    "legal": "Informacje prawne",
+    "reminder": {
+      "title": "Przypomnienia",
+      "label": "Przypominaj o sprawdzeniu cen",
+      "off": "Nie",
+      "twoWeeks": "Co 2 tygodnie",
+      "month": "Co miesiąc",
+      "hint": "Ciche powiadomienie z najczęściej używanymi składnikami. Nic nie jest nigdzie wysyłane."
+    }
   },
   "status": {
     "loss": "Na minusie",
@@ -161,7 +169,10 @@
       "packaging": "Opakowanie",
       "time": "Twój czas",
       "extras": "Inne"
-    }
+    },
+    "perKg": "{{price}} za kg",
+    "perPortion": "{{price}} za porcję",
+    "addWeight": "Sprzedajesz na wagę lub na kawałki? Dodaj wagę lub liczbę porcji."
   },
   "issues": {
     "missing_price": "{{name}}: brak ceny.",
@@ -205,7 +216,12 @@
     "greeting": "Cześć, {{name}}!",
     "greetingNoName": "Cześć!",
     "count_few": "{{count}} produkty",
-    "count_many": "{{count}} produktów"
+    "count_many": "{{count}} produktów",
+    "trend": {
+      "up": "W ciągu 30 dni koszt Twoich produktów wzrósł średnio o {{pct}}.",
+      "down": "W ciągu 30 dni koszt Twoich produktów spadł średnio o {{pct}}.",
+      "top": "Najbardziej: {{name}} {{pct}}."
+    }
   },
   "pantry": {
     "title": "Składniki",
@@ -303,7 +319,21 @@
       "qty": "Ilość",
       "name": "Nazwa",
       "newIngredient": "Nowy składnik — wpisz cenę opakowania teraz albo później.",
-      "submit": "Dodaj"
+      "submit": "Dodaj",
+      "pasteHint": "Możesz wkleić cały przepis — każdy składnik w nowej linii.",
+      "skipped": "pominięto",
+      "batchTitle_one": "Rozpoznano {{count}} składnik",
+      "batchTitle_few": "Rozpoznano {{count}} składniki",
+      "batchTitle_many": "Rozpoznano {{count}} składników",
+      "batchTitle_other": "Rozpoznano {{count}} składnika",
+      "batchSkipped_one": "Pominięto {{count}} linię — w razie potrzeby dodaj ją osobno.",
+      "batchSkipped_few": "Pominięto {{count}} linie — w razie potrzeby dodaj je osobno.",
+      "batchSkipped_many": "Pominięto {{count}} linii — w razie potrzeby dodaj je osobno.",
+      "batchSkipped_other": "Pominięto {{count}} linii — w razie potrzeby dodaj je osobno.",
+      "submitMany_one": "Dodaj {{count}} składnik",
+      "submitMany_few": "Dodaj {{count}} składniki",
+      "submitMany_many": "Dodaj {{count}} składników",
+      "submitMany_other": "Dodaj {{count}} składnika"
     },
     "line": {
       "missing": "Usunięty składnik",
@@ -326,7 +356,12 @@
       "yield": "Z partii wychodzi",
       "yieldHint": "Ile sztuk daje jedna partia.",
       "rate": "Stawka godzinowa dla tego produktu",
-      "rateHint": "Zostaw puste, by obowiązywała Twoja zwykła stawka ({{rate}})."
+      "rateHint": "Zostaw puste, by obowiązywała Twoja zwykła stawka ({{rate}}).",
+      "weight": "Waga jednej sztuki",
+      "weightHint": "Do ceny za kilogram: zważ gotowy wyrób.",
+      "weightEstimate": "Wszystkie składniki ≈ {{grams}} g na sztukę; gotowy wyrób zwykle jest trochę lżejszy.",
+      "portions": "Porcje w jednej sztuce",
+      "portionsHint": "Do ceny za kawałek lub porcję."
     },
     "costs": {
       "hiddenShort": "ukryte {{value}}",
@@ -479,7 +514,14 @@
       "replaceLogo": "Zmień logo",
       "removeLogo": "Usuń logo"
     },
-    "removeMark": "Usuń znak Assayla"
+    "removeMark": "Usuń znak Assayla",
+    "pricePer": {
+      "label": "Cena na karcie",
+      "item": "Za sztukę",
+      "kg": "Za kg",
+      "portion": "Za porcję"
+    },
+    "portionShort": "porcja"
   },
   "paywall": {
     "title": "Znaj swoją cenę dla każdego produktu",
@@ -540,5 +582,16 @@
     "title": "Cennik",
     "titleBrand": "{{name}} — ceny",
     "hint": "Do {{max}} produktów. Odznacz te, których nie chcesz pokazywać."
+  },
+  "reminder": {
+    "title": "Czas sprawdzić ceny",
+    "body": "{{names}} — czy ceny się zmieniły? Aktualizacja zajmie minutę.",
+    "bodyGeneric": "Czy ceny składników się zmieniły? Aktualizacja zajmie minutę.",
+    "promptTitle": "Ceny w sklepach się zmieniają",
+    "promptBody": "Przypominać co 2 tygodnie o sprawdzeniu cen głównych składników?",
+    "enable": "Przypominaj",
+    "notNow": "Nie, dziękuję",
+    "denied": "Powiadomienia Assayla są wyłączone — włącz je w ustawieniach telefonu.",
+    "enabled": "Gotowe — przypomnimy za 2 tygodnie."
   }
 }

@@ -199,3 +199,14 @@ npm run store:screenshots   # 6 languages × 7 screenshots → builds/store-scre
 ```
 
 By hand: `docs/QA_CHECKLIST.md` on 3 phones (cold start < 2 s, TalkBack, sharing, purchases with a licence tester, airplane mode) and the 3-person usability test (median ≤ 3 min).
+
+## 1.0.1 — weight, paste, reminders
+
+Automated: unit tests for `portionPrices`, `ingredientsWeightPerUnit`, `splitRecipeLines`/`parseRecipeText` (uk/en/es pastes), `costTrend`, `nextReminderDate`; App tests for the reminder card (native parts mocked) and the 30-day trend; e2e `tests/e2e/weight-and-paste.spec.ts`.
+
+By hand on a phone (`builds/Assayla-1.0.1-debug.apk`, installs over 1.0.0):
+
+1. Product result → «Продаєте на вагу чи шматочками?» → weight 1200 г, 12 portions → "… за кг · … за порцію" under the price; card → "Ціна на картці: За кг".
+2. Editor → «Додати складник» → paste a recipe from Notes/Telegram (several lines) → preview → «Додати N складників».
+3. Home (after the first tip is closed) → «Ціни в магазинах змінюються» → «Нагадувати» → allow notifications. To see it sooner: Settings → Reminders shows the choice; the reminder comes 2 weeks after the last price update at 10:00 (tap → "Update prices").
+4. Change a price, wait/adjust dates in a backup to see the 30-day trend card.

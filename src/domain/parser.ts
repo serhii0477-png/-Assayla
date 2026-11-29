@@ -123,6 +123,7 @@ function cleanName(raw: string): string {
     .replace(/[’`ʼ']/g, '’')
     .replace(/^\s*(?:of|x|de)\s+/i, '') // "2 cups of sugar", "300 g de harina"
     .replace(/[,;:.!?()]+/g, ' ')
+    .replace(/(^|\s)[—–-]+(?=\s|$)/g, ' ') // "борошно — 300 г": a free-standing dash
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -304,4 +305,47 @@ export function matchLexicon(
   if (prefix) return prefix.entry;
   if (fuzzy.size === 1) return [...fuzzy][0];
   return undefined;
+}
+
+// ─── A whole recipe pasted at once ──────────────────────────────────────────
+
+/** Bullets and numbering at the start of a line: "- ", "• ", "1. ", "2) ". */
+const BULLET = /^\s*(?:[-–—•*·▪●○◦]+|\d{1,2}[.)])\s+/u;
+/** "борошно — 300 г", "мука: 300 г", "flour - 2 cups" → name and amount. */
+const NAME_AMOUNT_SEPARATOR = /\s*(?:[—–:]|\s-)\s*(?=\d|[¼½¾⅓⅔⅛⅜⅝⅞⅕])/u;
+
+/**
+ * Splits pasted text (notes, a message, a web page) into ingredient lines: one per line,
+ * bullets/numbering removed, "name — amount" turned into "name amount", empty lines dropped.
+ */
+export function splitRecipeLines(text: string): string[] {
+  return text
+    .normalize('NFC')
+    .split(/\r?\n/)
+    .map((raw) =>
+      raw
+        .replace(BULLET, '')
+        .replace(NAME_AMOUNT_SEPARATOR, ' ')
+        .replace(/[\s,;.]+$/u, '')
+        .trim(),
+    )
+    .filter((line) => line !== '');
+}
+
+export interface RecipeTextLine {
+  /** The line as it will be shown back to the person. */
+  text: string;
+  /** Null when the line is not an ingredient ("Для крему:") or can't be read. */
+  parsed: ParsedLine | null;
+}
+
+/** Every line of a pasted recipe, parsed with the same rules as a single typed line. */
+export function parseRecipeText(
+  text: string,
+  lexicon: readonly LexiconEntry[] = [],
+): RecipeTextLine[] {
+  return splitRecipeLines(text).map((line) => ({
+    text: line,
+    parsed: parseIngredientLine(line, lexicon),
+  }));
 }
