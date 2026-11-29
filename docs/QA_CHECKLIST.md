@@ -17,12 +17,12 @@ build. Mark ✅ / ❌ and write the bug next to it. A ❌ in a **[critical]** ro
 
 ## A. Install and start
 
-| #   | Check                                                                         | 1   | 2   | 3   |
-| --- | ----------------------------------------------------------------------------- | --- | --- | --- |
-| A1  | **[critical]** Installs from the internal-testing link; icon is the price tag |     |     |     |
-| A2  | Cold start (app killed, tap the icon) → Welcome in **< 2 s** (stopwatch)      |     |     |     |
-| A3  | Splash shows the tag on the peach background; no white flash                  |     |     |     |
-| A4  | Themed icon on Android 13+ (Wallpaper & style → Themed icons) looks right     |     |     |     |
+| #   | Check                                                                                                                       | 1   | 2   | 3   |
+| --- | --------------------------------------------------------------------------------------------------------------------------- | --- | --- | --- |
+| A1  | **[critical]** Installs from the internal-testing link; icon is the price tag                                               |     |     |     |
+| A2  | **[critical]** Cold start (app killed, tap the icon) → Welcome in **< 2 s** (stopwatch; the emulator is not representative) |     |     |     |
+| A3  | Splash shows the tag on the peach background; no white flash                                                                |     |     |     |
+| A4  | Themed icon on Android 13+ (Wallpaper & style → Themed icons) looks right                                                   |     |     |     |
 
 ## B. First 3 minutes **[critical]**
 
