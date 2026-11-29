@@ -7,3 +7,4 @@ export * from './cost';
 export * from './pricing';
 export * from './analyze';
 export * from './parser';
+export * from './scenarios';

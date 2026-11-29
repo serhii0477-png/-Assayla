@@ -12,20 +12,26 @@ export interface SheetProps {
 export function Sheet({ open, title, onClose, closeLabel, children }: SheetProps) {
   const titleId = useId();
   const panel = useRef<HTMLDivElement>(null);
+  // Latest onClose without re-running the effect: re-running it would steal focus from inputs.
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  });
 
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
-    panel.current?.focus();
+    // Focus the dialog only if nothing inside it asked for focus (autoFocus fields keep it).
+    if (!panel.current?.contains(document.activeElement)) panel.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') closeRef.current();
     };
     document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('keydown', onKey);
       previous?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
   return (

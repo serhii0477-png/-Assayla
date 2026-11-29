@@ -1,58 +1,13 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocale, useRepos, useSettings } from '../../app/hooks';
-import { parseUserNumber } from '../../domain';
+import { AutosaveNumber } from '../../ui/AutosaveFields';
 import { Card } from '../../ui/Card';
 import { currencySymbol } from '../../ui/format';
-import { NumberField } from '../../ui/NumberField';
 import { Screen } from '../../ui/Screen';
 import { SegmentedControl } from '../../ui/SegmentedControl';
 import { THEME_MODES, applyTheme, type ThemeMode } from '../../ui/theme';
 import { BackupCard } from './BackupCard';
 import { RegionFields } from './RegionFields';
-
-/**
- * Text field that autosaves a valid number on blur (TZ §6: no "Save" buttons while editing).
- * Rendered with `key={initial}` so an outside change resets the text.
- */
-function AutosaveNumber({
-  label,
-  hint,
-  initial,
-  suffix,
-  max,
-  onSave,
-}: {
-  label: string;
-  hint: string;
-  initial: string;
-  suffix: string;
-  max?: number;
-  onSave: (value: string) => void;
-}) {
-  const { t } = useTranslation();
-  const [text, setText] = useState(initial);
-  const [error, setError] = useState<string>();
-  return (
-    <NumberField
-      label={label}
-      hint={hint}
-      value={text}
-      onChange={setText}
-      suffix={suffix}
-      error={error}
-      onBlur={() => {
-        const v = parseUserNumber(text);
-        if (!v || v.lt(0) || (max !== undefined && v.gt(max))) {
-          setError(t('errors.number'));
-          return;
-        }
-        setError(undefined);
-        if (v.toString() !== initial) onSave(v.toString());
-      }}
-    />
-  );
-}
 
 /** Settings (basic, M3): profile numbers, region, theme, backup. Full screen in M4/M7. */
 export function SettingsScreen() {
@@ -77,7 +32,7 @@ export function SettingsScreen() {
           hint={t('onboarding.time.rateHint')}
           initial={settings.hourlyRate}
           suffix={`${currencySymbol(settings.currency, locale)} / ${t('units.hour')}`}
-          onSave={(v) => void repos.settings.update({ hourlyRate: v })}
+          onSave={(v) => v && void repos.settings.update({ hourlyRate: v.toString() })}
         />
         <AutosaveNumber
           key={`margin-${settings.targetMarginPct}`}
@@ -86,7 +41,7 @@ export function SettingsScreen() {
           initial={String(settings.targetMarginPct)}
           suffix="%"
           max={95}
-          onSave={(v) => void repos.settings.update({ targetMarginPct: Number(v) })}
+          onSave={(v) => v && void repos.settings.update({ targetMarginPct: v.toNumber() })}
         />
         <AutosaveNumber
           key={`hidden-${settings.defaultHiddenTimePct}`}
@@ -95,7 +50,7 @@ export function SettingsScreen() {
           initial={String(settings.defaultHiddenTimePct)}
           suffix="%"
           max={500}
-          onSave={(v) => void repos.settings.update({ defaultHiddenTimePct: Number(v) })}
+          onSave={(v) => v && void repos.settings.update({ defaultHiddenTimePct: v.toNumber() })}
         />
       </Card>
 

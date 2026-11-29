@@ -10,9 +10,11 @@ import { Welcome } from './features/onboarding/Welcome';
 import { YourTime } from './features/onboarding/YourTime';
 import { IngredientsScreen } from './features/pantry/IngredientsScreen';
 import { HomeScreen } from './features/products/HomeScreen';
+import { ProductScreen } from './features/products/ProductScreen';
 import { ResultScreen } from './features/products/ResultScreen';
 import { SettingsScreen } from './features/settings/SettingsScreen';
 import { TabBar } from './ui/TabBar';
+import { ToastHost } from './ui/ToastHost';
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -53,6 +55,7 @@ function Routes() {
         <Route path="/p/:id/prices">{(p) => <QuickPrices recipeId={p.id} />}</Route>
         <Route path="/p/:id/time">{(p) => <YourTime recipeId={p.id} />}</Route>
         <Route path="/p/:id/result">{(p) => <ResultScreen recipeId={p.id} />}</Route>
+        <Route path="/p/:id">{(p) => <ProductScreen key={p.id} recipeId={p.id} />}</Route>
         <Route path="/ingredients">
           <IngredientsScreen />
           <TabBar />
@@ -80,6 +83,7 @@ export default function App() {
   return (
     <Router hook={useHashLocation}>
       <Routes />
+      <ToastHost />
     </Router>
   );
 }
