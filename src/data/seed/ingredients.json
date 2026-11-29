@@ -1,0 +1,1845 @@
+[
+  {
+    "seedKey": "flour_all_purpose",
+    "category": "food",
+    "names": {
+      "en": "All-purpose flour",
+      "uk": "Борошно пшеничне"
+    },
+    "synonyms": {
+      "en": ["flour", "plain flour", "wheat flour", "all purpose flour"],
+      "uk": ["борошно", "борошна", "пшеничне борошно"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.528",
+    "usdaFdcIds": [168894]
+  },
+  {
+    "seedKey": "flour_whole_wheat",
+    "category": "food",
+    "names": {
+      "en": "Whole wheat flour",
+      "uk": "Борошно цільнозернове"
+    },
+    "synonyms": {
+      "en": ["wholemeal flour", "whole-wheat flour"],
+      "uk": ["цільнозернове борошно"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.507",
+    "usdaFdcIds": [168893]
+  },
+  {
+    "seedKey": "flour_rye",
+    "category": "food",
+    "names": {
+      "en": "Rye flour",
+      "uk": "Борошно житнє"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["житнє борошно"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.431",
+    "usdaFdcIds": [168886]
+  },
+  {
+    "seedKey": "flour_rice",
+    "category": "food",
+    "names": {
+      "en": "Rice flour",
+      "uk": "Борошно рисове"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["рисове борошно"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.668",
+    "usdaFdcIds": [169714]
+  },
+  {
+    "seedKey": "flour_almond",
+    "category": "food",
+    "names": {
+      "en": "Almond flour",
+      "uk": "Борошно мигдальне"
+    },
+    "synonyms": {
+      "en": ["ground almonds", "almond meal"],
+      "uk": ["мигдальне борошно", "мелений мигдаль"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.402",
+    "usdaFdcIds": [170567]
+  },
+  {
+    "seedKey": "semolina",
+    "category": "food",
+    "names": {
+      "en": "Semolina",
+      "uk": "Манна крупа"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["манка", "манки", "манної крупи"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.706",
+    "usdaFdcIds": [169715]
+  },
+  {
+    "seedKey": "cornstarch",
+    "category": "food",
+    "names": {
+      "en": "Corn starch",
+      "uk": "Крохмаль кукурудзяний"
+    },
+    "synonyms": {
+      "en": ["cornstarch", "cornflour"],
+      "uk": ["кукурудзяний крохмаль", "крохмаль"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.541",
+    "usdaFdcIds": [169698]
+  },
+  {
+    "seedKey": "potato_starch",
+    "category": "food",
+    "names": {
+      "en": "Potato starch",
+      "uk": "Крохмаль картопляний"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["картопляний крохмаль"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "oats",
+    "category": "food",
+    "names": {
+      "en": "Rolled oats",
+      "uk": "Вівсяні пластівці"
+    },
+    "synonyms": {
+      "en": ["oats", "oatmeal"],
+      "uk": ["вівсянка", "вівсяних пластівців"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.659",
+    "usdaFdcIds": [169705]
+  },
+  {
+    "seedKey": "sugar",
+    "category": "food",
+    "names": {
+      "en": "Sugar",
+      "uk": "Цукор"
+    },
+    "synonyms": {
+      "en": ["granulated sugar", "white sugar", "caster sugar"],
+      "uk": ["цукру", "цукор білий"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.845",
+    "usdaFdcIds": [169655]
+  },
+  {
+    "seedKey": "powdered_sugar",
+    "category": "food",
+    "names": {
+      "en": "Powdered sugar",
+      "uk": "Цукрова пудра"
+    },
+    "synonyms": {
+      "en": ["icing sugar", "confectioners' sugar"],
+      "uk": ["пудра", "цукрової пудри"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.507",
+    "usdaFdcIds": [169656]
+  },
+  {
+    "seedKey": "brown_sugar",
+    "category": "food",
+    "names": {
+      "en": "Brown sugar",
+      "uk": "Цукор коричневий"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["коричневий цукор", "коричневого цукру"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.93",
+    "usdaFdcIds": [168833]
+  },
+  {
+    "seedKey": "vanilla_sugar",
+    "category": "food",
+    "names": {
+      "en": "Vanilla sugar",
+      "uk": "Ванільний цукор"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["ванільного цукру", "ванілін"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "honey",
+    "category": "food",
+    "names": {
+      "en": "Honey",
+      "uk": "Мед"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["меду"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    },
+    "densityGPerMl": "1.433",
+    "usdaFdcIds": [169640]
+  },
+  {
+    "seedKey": "maple_syrup",
+    "category": "food",
+    "names": {
+      "en": "Maple syrup",
+      "uk": "Кленовий сироп"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["кленового сиропу"]
+    },
+    "pack": {
+      "qty": "250",
+      "unit": "ml"
+    },
+    "densityGPerMl": "1.331",
+    "usdaFdcIds": [169661]
+  },
+  {
+    "seedKey": "condensed_milk",
+    "category": "food",
+    "names": {
+      "en": "Sweetened condensed milk",
+      "uk": "Згущене молоко"
+    },
+    "synonyms": {
+      "en": ["condensed milk"],
+      "uk": ["згущенка", "згущеного молока", "згущівка"]
+    },
+    "pack": {
+      "qty": "370",
+      "unit": "g"
+    },
+    "densityGPerMl": "1.293",
+    "usdaFdcIds": [171275]
+  },
+  {
+    "seedKey": "jam",
+    "category": "food",
+    "names": {
+      "en": "Jam",
+      "uk": "Варення / джем"
+    },
+    "synonyms": {
+      "en": ["preserves", "jelly"],
+      "uk": ["джем", "варення", "конфітюр"]
+    },
+    "pack": {
+      "qty": "350",
+      "unit": "g"
+    },
+    "densityGPerMl": "1.353",
+    "usdaFdcIds": [169641]
+  },
+  {
+    "seedKey": "butter",
+    "category": "food",
+    "names": {
+      "en": "Butter",
+      "uk": "Вершкове масло"
+    },
+    "synonyms": {
+      "en": ["unsalted butter"],
+      "uk": ["масло", "масла", "вершкового масла"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.959",
+    "usdaFdcIds": [173430]
+  },
+  {
+    "seedKey": "milk",
+    "category": "food",
+    "names": {
+      "en": "Milk",
+      "uk": "Молоко"
+    },
+    "synonyms": {
+      "en": ["whole milk"],
+      "uk": ["молока"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "ml"
+    },
+    "densityGPerMl": "1.031",
+    "usdaFdcIds": [171265]
+  },
+  {
+    "seedKey": "heavy_cream",
+    "category": "food",
+    "names": {
+      "en": "Heavy cream",
+      "uk": "Вершки 33%"
+    },
+    "synonyms": {
+      "en": ["whipping cream", "double cream", "cream"],
+      "uk": ["вершки", "вершків"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "ml"
+    },
+    "densityGPerMl": "1.006",
+    "usdaFdcIds": [170859]
+  },
+  {
+    "seedKey": "sour_cream",
+    "category": "food",
+    "names": {
+      "en": "Sour cream",
+      "uk": "Сметана"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["сметани"]
+    },
+    "pack": {
+      "qty": "400",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.972",
+    "usdaFdcIds": [171257]
+  },
+  {
+    "seedKey": "yogurt",
+    "category": "food",
+    "names": {
+      "en": "Plain yogurt",
+      "uk": "Йогурт натуральний"
+    },
+    "synonyms": {
+      "en": ["yogurt", "yoghurt"],
+      "uk": ["йогурт", "йогурту"]
+    },
+    "pack": {
+      "qty": "400",
+      "unit": "g"
+    },
+    "densityGPerMl": "1.036",
+    "usdaFdcIds": [171284]
+  },
+  {
+    "seedKey": "cream_cheese",
+    "category": "food",
+    "names": {
+      "en": "Cream cheese",
+      "uk": "Вершковий сир"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["крем-сир", "вершкового сиру", "сир вершковий"]
+    },
+    "pack": {
+      "qty": "300",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.981",
+    "usdaFdcIds": [173418]
+  },
+  {
+    "seedKey": "cottage_cheese",
+    "category": "food",
+    "names": {
+      "en": "Cottage cheese",
+      "uk": "Кисломолочний сир"
+    },
+    "synonyms": {
+      "en": ["curd cheese", "quark"],
+      "uk": ["сир", "сиру", "творог"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.951",
+    "usdaFdcIds": [172179]
+  },
+  {
+    "seedKey": "ricotta",
+    "category": "food",
+    "names": {
+      "en": "Ricotta",
+      "uk": "Рікота"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["рікоти"]
+    },
+    "pack": {
+      "qty": "250",
+      "unit": "g"
+    },
+    "densityGPerMl": "1.04",
+    "usdaFdcIds": [170851]
+  },
+  {
+    "seedKey": "egg",
+    "category": "food",
+    "names": {
+      "en": "Egg",
+      "uk": "Яйце"
+    },
+    "synonyms": {
+      "en": ["eggs"],
+      "uk": ["яйця", "яєць", "яйце куряче"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "pcs"
+    },
+    "densityGPerMl": "1.027",
+    "gramsPerPiece": "50",
+    "usdaFdcIds": [171287]
+  },
+  {
+    "seedKey": "egg_yolk",
+    "category": "food",
+    "names": {
+      "en": "Egg yolk",
+      "uk": "Жовток"
+    },
+    "synonyms": {
+      "en": ["yolk", "yolks"],
+      "uk": ["жовтки", "жовтків"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "pcs"
+    },
+    "densityGPerMl": "1.027",
+    "gramsPerPiece": "17",
+    "usdaFdcIds": [172184]
+  },
+  {
+    "seedKey": "egg_white",
+    "category": "food",
+    "names": {
+      "en": "Egg white",
+      "uk": "Білок"
+    },
+    "synonyms": {
+      "en": ["egg whites"],
+      "uk": ["білки", "білків", "яєчний білок"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "pcs"
+    },
+    "densityGPerMl": "1.027",
+    "gramsPerPiece": "33",
+    "usdaFdcIds": [172183]
+  },
+  {
+    "seedKey": "sunflower_oil",
+    "category": "food",
+    "names": {
+      "en": "Sunflower oil",
+      "uk": "Олія соняшникова"
+    },
+    "synonyms": {
+      "en": ["vegetable oil"],
+      "uk": ["олія", "олії", "соняшникова олія"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "ml"
+    },
+    "densityGPerMl": "0.921",
+    "usdaFdcIds": [171017]
+  },
+  {
+    "seedKey": "canola_oil",
+    "category": "food",
+    "names": {
+      "en": "Rapeseed (canola) oil",
+      "uk": "Олія ріпакова"
+    },
+    "synonyms": {
+      "en": ["canola oil", "rapeseed oil"],
+      "uk": ["ріпакова олія"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "ml"
+    },
+    "densityGPerMl": "0.921",
+    "usdaFdcIds": [172336]
+  },
+  {
+    "seedKey": "olive_oil",
+    "category": "food",
+    "names": {
+      "en": "Olive oil",
+      "uk": "Олія оливкова"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["оливкова олія", "оливкової олії"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "ml"
+    },
+    "densityGPerMl": "0.913",
+    "usdaFdcIds": [171413]
+  },
+  {
+    "seedKey": "coconut_oil",
+    "category": "food",
+    "names": {
+      "en": "Coconut oil",
+      "uk": "Олія кокосова"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["кокосова олія", "кокосової олії"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "ml"
+    },
+    "densityGPerMl": "0.921",
+    "usdaFdcIds": [171412]
+  },
+  {
+    "seedKey": "cocoa_butter",
+    "category": "food",
+    "names": {
+      "en": "Cocoa butter",
+      "uk": "Какао-масло"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["какао масло"]
+    },
+    "pack": {
+      "qty": "250",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.921",
+    "usdaFdcIds": [171421]
+  },
+  {
+    "seedKey": "salt",
+    "category": "food",
+    "names": {
+      "en": "Salt",
+      "uk": "Сіль"
+    },
+    "synonyms": {
+      "en": ["table salt"],
+      "uk": ["солі"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    },
+    "densityGPerMl": "1.234",
+    "usdaFdcIds": [173468]
+  },
+  {
+    "seedKey": "baking_powder",
+    "category": "food",
+    "names": {
+      "en": "Baking powder",
+      "uk": "Розпушувач"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["розпушувача", "розпушувач тіста"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.933",
+    "usdaFdcIds": [172803]
+  },
+  {
+    "seedKey": "baking_soda",
+    "category": "food",
+    "names": {
+      "en": "Baking soda",
+      "uk": "Сода харчова"
+    },
+    "synonyms": {
+      "en": ["bicarbonate of soda", "bicarb"],
+      "uk": ["сода", "соди"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.933",
+    "usdaFdcIds": [175040]
+  },
+  {
+    "seedKey": "yeast_dry",
+    "category": "food",
+    "names": {
+      "en": "Dry yeast",
+      "uk": "Дріжджі сухі"
+    },
+    "synonyms": {
+      "en": ["yeast", "active dry yeast"],
+      "uk": ["дріжджі", "дріжджів", "сухі дріжджі"]
+    },
+    "pack": {
+      "qty": "11",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.812",
+    "usdaFdcIds": [175043]
+  },
+  {
+    "seedKey": "vanilla_extract",
+    "category": "food",
+    "names": {
+      "en": "Vanilla extract",
+      "uk": "Ванільний екстракт"
+    },
+    "synonyms": {
+      "en": ["vanilla"],
+      "uk": ["ваніль", "ванілі", "екстракт ванілі"]
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "ml"
+    },
+    "densityGPerMl": "0.879",
+    "usdaFdcIds": [173471]
+  },
+  {
+    "seedKey": "cinnamon",
+    "category": "food",
+    "names": {
+      "en": "Ground cinnamon",
+      "uk": "Кориця мелена"
+    },
+    "synonyms": {
+      "en": ["cinnamon"],
+      "uk": ["кориця", "кориці"]
+    },
+    "pack": {
+      "qty": "20",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.527",
+    "usdaFdcIds": [171320]
+  },
+  {
+    "seedKey": "cocoa",
+    "category": "food",
+    "names": {
+      "en": "Cocoa powder",
+      "uk": "Какао-порошок"
+    },
+    "synonyms": {
+      "en": ["cocoa"],
+      "uk": ["какао"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.364",
+    "usdaFdcIds": [169593]
+  },
+  {
+    "seedKey": "instant_coffee",
+    "category": "food",
+    "names": {
+      "en": "Instant coffee",
+      "uk": "Кава розчинна"
+    },
+    "synonyms": {
+      "en": ["coffee"],
+      "uk": ["кава", "кави", "розчинна кава"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.203",
+    "usdaFdcIds": [171893]
+  },
+  {
+    "seedKey": "gelatin",
+    "category": "food",
+    "names": {
+      "en": "Gelatin",
+      "uk": "Желатин"
+    },
+    "synonyms": {
+      "en": ["gelatine"],
+      "uk": ["желатину"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.473",
+    "usdaFdcIds": [169599]
+  },
+  {
+    "seedKey": "agar",
+    "category": "food",
+    "names": {
+      "en": "Agar-agar",
+      "uk": "Агар-агар"
+    },
+    "synonyms": {
+      "en": ["agar"],
+      "uk": ["агар"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "food_coloring",
+    "category": "food",
+    "names": {
+      "en": "Food colouring",
+      "uk": "Харчовий барвник"
+    },
+    "synonyms": {
+      "en": ["food coloring", "gel colour"],
+      "uk": ["барвник", "барвника"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "sprinkles",
+    "category": "food",
+    "names": {
+      "en": "Sprinkles",
+      "uk": "Посипка кондитерська"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["посипка", "посипки"]
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "fondant",
+    "category": "food",
+    "names": {
+      "en": "Fondant",
+      "uk": "Мастика цукрова"
+    },
+    "synonyms": {
+      "en": ["sugar paste"],
+      "uk": ["мастика", "мастики"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "marzipan",
+    "category": "food",
+    "names": {
+      "en": "Marzipan / almond paste",
+      "uk": "Марципан"
+    },
+    "synonyms": {
+      "en": ["almond paste", "marzipan"],
+      "uk": ["марципану", "мигдальна паста"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.959",
+    "usdaFdcIds": [170160]
+  },
+  {
+    "seedKey": "dark_chocolate",
+    "category": "food",
+    "names": {
+      "en": "Dark chocolate",
+      "uk": "Шоколад чорний"
+    },
+    "synonyms": {
+      "en": ["chocolate", "bittersweet chocolate"],
+      "uk": ["шоколад", "шоколаду", "чорний шоколад", "чорного шоколаду"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "milk_chocolate",
+    "category": "food",
+    "names": {
+      "en": "Milk chocolate",
+      "uk": "Шоколад молочний"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["молочний шоколад", "молочного шоколаду"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "white_chocolate",
+    "category": "food",
+    "names": {
+      "en": "White chocolate",
+      "uk": "Шоколад білий"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["білий шоколад", "білого шоколаду"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.719",
+    "usdaFdcIds": [167571]
+  },
+  {
+    "seedKey": "chocolate_chips",
+    "category": "food",
+    "names": {
+      "en": "Chocolate chips",
+      "uk": "Шоколадні краплі"
+    },
+    "synonyms": {
+      "en": ["choc chips"],
+      "uk": ["шоколадних крапель", "дропси"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.71",
+    "usdaFdcIds": [167976]
+  },
+  {
+    "seedKey": "almonds",
+    "category": "food",
+    "names": {
+      "en": "Almonds",
+      "uk": "Мигдаль"
+    },
+    "synonyms": {
+      "en": ["almond"],
+      "uk": ["мигдалю"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.604",
+    "gramsPerPiece": "1.2",
+    "usdaFdcIds": [170567]
+  },
+  {
+    "seedKey": "walnuts",
+    "category": "food",
+    "names": {
+      "en": "Walnuts",
+      "uk": "Волоські горіхи"
+    },
+    "synonyms": {
+      "en": ["walnut"],
+      "uk": ["горіхи", "горіхів", "волоських горіхів"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.495",
+    "usdaFdcIds": [170187]
+  },
+  {
+    "seedKey": "hazelnuts",
+    "category": "food",
+    "names": {
+      "en": "Hazelnuts",
+      "uk": "Фундук"
+    },
+    "synonyms": {
+      "en": ["hazelnut", "filberts"],
+      "uk": ["фундука", "лісові горіхи"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.571",
+    "usdaFdcIds": [170581]
+  },
+  {
+    "seedKey": "coconut_flakes",
+    "category": "food",
+    "names": {
+      "en": "Coconut flakes",
+      "uk": "Кокосова стружка"
+    },
+    "synonyms": {
+      "en": ["desiccated coconut", "shredded coconut"],
+      "uk": ["кокосової стружки", "кокос"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.359",
+    "usdaFdcIds": [170577]
+  },
+  {
+    "seedKey": "raisins",
+    "category": "food",
+    "names": {
+      "en": "Raisins",
+      "uk": "Родзинки"
+    },
+    "synonyms": {
+      "en": ["raisin"],
+      "uk": ["родзинок", "ізюм"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.613",
+    "usdaFdcIds": [168165]
+  },
+  {
+    "seedKey": "poppy_seeds",
+    "category": "food",
+    "names": {
+      "en": "Poppy seeds",
+      "uk": "Мак"
+    },
+    "synonyms": {
+      "en": ["poppy seed"],
+      "uk": ["маку"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.595",
+    "usdaFdcIds": [171330]
+  },
+  {
+    "seedKey": "sesame",
+    "category": "food",
+    "names": {
+      "en": "Sesame seeds",
+      "uk": "Кунжут"
+    },
+    "synonyms": {
+      "en": ["sesame"],
+      "uk": ["кунжуту"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.609",
+    "usdaFdcIds": [170150]
+  },
+  {
+    "seedKey": "lemon",
+    "category": "food",
+    "names": {
+      "en": "Lemon",
+      "uk": "Лимон"
+    },
+    "synonyms": {
+      "en": ["lemons"],
+      "uk": ["лимона", "лимони", "лимонів"]
+    },
+    "pack": {
+      "qty": "1",
+      "unit": "pcs"
+    },
+    "gramsPerPiece": "84",
+    "usdaFdcIds": [167746]
+  },
+  {
+    "seedKey": "lemon_juice",
+    "category": "food",
+    "names": {
+      "en": "Lemon juice",
+      "uk": "Лимонний сік"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["лимонного соку", "сік лимона"]
+    },
+    "pack": {
+      "qty": "250",
+      "unit": "ml"
+    },
+    "densityGPerMl": "1.031",
+    "usdaFdcIds": [167747]
+  },
+  {
+    "seedKey": "orange",
+    "category": "food",
+    "names": {
+      "en": "Orange",
+      "uk": "Апельсин"
+    },
+    "synonyms": {
+      "en": ["oranges"],
+      "uk": ["апельсина", "апельсини", "апельсинів"]
+    },
+    "pack": {
+      "qty": "1",
+      "unit": "pcs"
+    },
+    "gramsPerPiece": "131",
+    "usdaFdcIds": [169097]
+  },
+  {
+    "seedKey": "apple",
+    "category": "food",
+    "names": {
+      "en": "Apple",
+      "uk": "Яблуко"
+    },
+    "synonyms": {
+      "en": ["apples"],
+      "uk": ["яблука", "яблук"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    },
+    "gramsPerPiece": "182",
+    "usdaFdcIds": [171688]
+  },
+  {
+    "seedKey": "banana",
+    "category": "food",
+    "names": {
+      "en": "Banana",
+      "uk": "Банан"
+    },
+    "synonyms": {
+      "en": ["bananas"],
+      "uk": ["банана", "банани", "бананів"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.951",
+    "gramsPerPiece": "118",
+    "usdaFdcIds": [173944]
+  },
+  {
+    "seedKey": "strawberries",
+    "category": "food",
+    "names": {
+      "en": "Strawberries",
+      "uk": "Полуниця"
+    },
+    "synonyms": {
+      "en": ["strawberry"],
+      "uk": ["полуниці", "полуниць"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.609",
+    "gramsPerPiece": "12",
+    "usdaFdcIds": [167762]
+  },
+  {
+    "seedKey": "raspberries",
+    "category": "food",
+    "names": {
+      "en": "Raspberries",
+      "uk": "Малина"
+    },
+    "synonyms": {
+      "en": ["raspberry"],
+      "uk": ["малини"]
+    },
+    "pack": {
+      "qty": "250",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.52",
+    "usdaFdcIds": [167755]
+  },
+  {
+    "seedKey": "blueberries",
+    "category": "food",
+    "names": {
+      "en": "Blueberries",
+      "uk": "Лохина"
+    },
+    "synonyms": {
+      "en": ["blueberry"],
+      "uk": ["лохини", "чорниця", "чорниці"]
+    },
+    "pack": {
+      "qty": "250",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.626",
+    "usdaFdcIds": [171711]
+  },
+  {
+    "seedKey": "carrot",
+    "category": "food",
+    "names": {
+      "en": "Carrot",
+      "uk": "Морква"
+    },
+    "synonyms": {
+      "en": ["carrots"],
+      "uk": ["моркви", "морквина"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    },
+    "densityGPerMl": "0.465",
+    "gramsPerPiece": "61",
+    "usdaFdcIds": [170393]
+  },
+  {
+    "seedKey": "pumpkin_puree",
+    "category": "food",
+    "names": {
+      "en": "Pumpkin purée",
+      "uk": "Гарбузове пюре"
+    },
+    "synonyms": {
+      "en": ["pumpkin puree", "pumpkin"],
+      "uk": ["гарбуз", "гарбуза", "пюре з гарбуза"]
+    },
+    "pack": {
+      "qty": "425",
+      "unit": "g"
+    },
+    "densityGPerMl": "1.036",
+    "usdaFdcIds": [168450]
+  },
+  {
+    "seedKey": "water",
+    "category": "food",
+    "names": {
+      "en": "Water",
+      "uk": "Вода"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["води"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "ml"
+    },
+    "densityGPerMl": "1",
+    "usdaFdcIds": [173647]
+  },
+  {
+    "seedKey": "soy_wax",
+    "category": "candle",
+    "names": {
+      "en": "Soy wax",
+      "uk": "Соєвий віск"
+    },
+    "synonyms": {
+      "en": ["soy candle wax"],
+      "uk": ["віск соєвий", "соєвого воску"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "paraffin_wax",
+    "category": "candle",
+    "names": {
+      "en": "Paraffin wax",
+      "uk": "Парафін"
+    },
+    "synonyms": {
+      "en": ["paraffin"],
+      "uk": ["парафіну", "парафіновий віск"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "beeswax",
+    "category": "candle",
+    "names": {
+      "en": "Beeswax",
+      "uk": "Бджолиний віск"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["бджолиного воску", "віск бджолиний"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "coconut_wax",
+    "category": "candle",
+    "names": {
+      "en": "Coconut wax",
+      "uk": "Кокосовий віск"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["кокосового воску"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "rapeseed_wax",
+    "category": "candle",
+    "names": {
+      "en": "Rapeseed wax",
+      "uk": "Ріпаковий віск"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["ріпакового воску"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "wick_cotton",
+    "category": "candle",
+    "names": {
+      "en": "Cotton wick",
+      "uk": "Гніт бавовняний"
+    },
+    "synonyms": {
+      "en": ["wick", "wicks"],
+      "uk": ["гніт", "ґніт", "гноти", "гнотів"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "wick_wood",
+    "category": "candle",
+    "names": {
+      "en": "Wooden wick",
+      "uk": "Гніт дерев'яний"
+    },
+    "synonyms": {
+      "en": ["wood wick"],
+      "uk": ["дерев'яний гніт", "дерев'яні гноти"]
+    },
+    "pack": {
+      "qty": "20",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "wick_sticker",
+    "category": "candle",
+    "names": {
+      "en": "Wick sticker",
+      "uk": "Наклейка для гніту"
+    },
+    "synonyms": {
+      "en": ["wick stickers"],
+      "uk": ["наклейки для гнотів", "стікер для гніту"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "fragrance_oil",
+    "category": "candle",
+    "names": {
+      "en": "Fragrance oil",
+      "uk": "Аромаолія"
+    },
+    "synonyms": {
+      "en": ["fragrance", "scent"],
+      "uk": ["аромаолії", "віддушка", "віддушки", "аромат"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "ml"
+    }
+  },
+  {
+    "seedKey": "essential_oil",
+    "category": "candle",
+    "names": {
+      "en": "Essential oil",
+      "uk": "Ефірна олія"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["ефірної олії", "ефірна олія"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "ml"
+    }
+  },
+  {
+    "seedKey": "candle_dye",
+    "category": "candle",
+    "names": {
+      "en": "Candle dye",
+      "uk": "Барвник для свічок"
+    },
+    "synonyms": {
+      "en": ["wax dye"],
+      "uk": ["барвника для свічок", "барвник для воску"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "candle_jar",
+    "category": "packaging",
+    "names": {
+      "en": "Candle jar",
+      "uk": "Банка для свічки"
+    },
+    "synonyms": {
+      "en": ["candle tin", "candle vessel"],
+      "uk": ["банка", "банки для свічок", "тара для свічки"]
+    },
+    "pack": {
+      "qty": "12",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "soap_base_clear",
+    "category": "soap",
+    "names": {
+      "en": "Clear melt & pour soap base",
+      "uk": "Мильна основа прозора"
+    },
+    "synonyms": {
+      "en": ["clear soap base", "glycerin soap base"],
+      "uk": ["прозора мильна основа", "прозорої основи"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "soap_base_white",
+    "category": "soap",
+    "names": {
+      "en": "White melt & pour soap base",
+      "uk": "Мильна основа біла"
+    },
+    "synonyms": {
+      "en": ["white soap base", "soap base"],
+      "uk": ["мильна основа", "мильної основи", "біла основа"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "shea_butter",
+    "category": "soap",
+    "names": {
+      "en": "Shea butter",
+      "uk": "Масло ші"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["олія ші", "масла ші"]
+    },
+    "pack": {
+      "qty": "250",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "castor_oil",
+    "category": "soap",
+    "names": {
+      "en": "Castor oil",
+      "uk": "Рицинова олія"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["рицинової олії"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "ml"
+    }
+  },
+  {
+    "seedKey": "sodium_hydroxide",
+    "category": "soap",
+    "names": {
+      "en": "Sodium hydroxide (lye)",
+      "uk": "Гідроксид натрію (луг)"
+    },
+    "synonyms": {
+      "en": ["lye", "naoh", "caustic soda"],
+      "uk": ["луг", "лугу", "гідроксид натрію", "каустична сода"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "distilled_water",
+    "category": "soap",
+    "names": {
+      "en": "Distilled water",
+      "uk": "Дистильована вода"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["дистильованої води", "дистилят"]
+    },
+    "pack": {
+      "qty": "5000",
+      "unit": "ml"
+    },
+    "densityGPerMl": "1",
+    "usdaFdcIds": [173647]
+  },
+  {
+    "seedKey": "glycerin",
+    "category": "soap",
+    "names": {
+      "en": "Glycerin",
+      "uk": "Гліцерин"
+    },
+    "synonyms": {
+      "en": ["glycerine"],
+      "uk": ["гліцерину"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "ml"
+    }
+  },
+  {
+    "seedKey": "mica",
+    "category": "soap",
+    "names": {
+      "en": "Mica pigment",
+      "uk": "Слюда (пігмент)"
+    },
+    "synonyms": {
+      "en": ["mica", "pigment"],
+      "uk": ["слюда", "слюди", "пігмент", "пігменту"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "kaolin_clay",
+    "category": "soap",
+    "names": {
+      "en": "Kaolin clay",
+      "uk": "Глина біла (каолін)"
+    },
+    "synonyms": {
+      "en": ["clay", "kaolin"],
+      "uk": ["глина", "глини", "каолін"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "dried_flowers",
+    "category": "soap",
+    "names": {
+      "en": "Dried flowers",
+      "uk": "Сухоцвіти"
+    },
+    "synonyms": {
+      "en": ["dried petals"],
+      "uk": ["сухоцвітів", "сушені квіти"]
+    },
+    "pack": {
+      "qty": "20",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "diffuser_base",
+    "category": "other",
+    "names": {
+      "en": "Reed diffuser base",
+      "uk": "Основа для дифузора"
+    },
+    "synonyms": {
+      "en": ["diffuser base"],
+      "uk": ["основи для дифузора"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "ml"
+    }
+  },
+  {
+    "seedKey": "reed_sticks",
+    "category": "other",
+    "names": {
+      "en": "Reed sticks",
+      "uk": "Палички для дифузора"
+    },
+    "synonyms": {
+      "en": ["reeds", "diffuser sticks"],
+      "uk": ["палички", "паличок", "ротангові палички"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "diffuser_bottle",
+    "category": "packaging",
+    "names": {
+      "en": "Diffuser bottle",
+      "uk": "Флакон для дифузора"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["флакон", "флакона", "флаконів"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "cake_box",
+    "category": "packaging",
+    "names": {
+      "en": "Cake box",
+      "uk": "Коробка для торта"
+    },
+    "synonyms": {
+      "en": ["box"],
+      "uk": ["коробка", "коробки", "коробок"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "cake_board",
+    "category": "packaging",
+    "names": {
+      "en": "Cake board",
+      "uk": "Підложка для торта"
+    },
+    "synonyms": {
+      "en": ["cake drum"],
+      "uk": ["підложка", "підложки"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "cupcake_box",
+    "category": "packaging",
+    "names": {
+      "en": "Cupcake box",
+      "uk": "Коробка для капкейків"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["коробки для капкейків"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "cupcake_liners",
+    "category": "packaging",
+    "names": {
+      "en": "Cupcake liners",
+      "uk": "Паперові формочки"
+    },
+    "synonyms": {
+      "en": ["muffin cases", "baking cups"],
+      "uk": ["формочки", "капсули для кексів"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "cookie_bag",
+    "category": "packaging",
+    "names": {
+      "en": "Cookie bag",
+      "uk": "Пакет для печива"
+    },
+    "synonyms": {
+      "en": ["treat bag", "cellophane bag"],
+      "uk": ["пакет", "пакети", "пакетів", "пакетик"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "gift_box",
+    "category": "packaging",
+    "names": {
+      "en": "Gift box",
+      "uk": "Подарункова коробка"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["подарункової коробки"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "ribbon",
+    "category": "packaging",
+    "names": {
+      "en": "Ribbon",
+      "uk": "Стрічка"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["стрічки", "стрічок"]
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "twine",
+    "category": "packaging",
+    "names": {
+      "en": "Twine",
+      "uk": "Шпагат"
+    },
+    "synonyms": {
+      "en": ["string"],
+      "uk": ["шпагату", "мотузка"]
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "sticker_label",
+    "category": "packaging",
+    "names": {
+      "en": "Label sticker",
+      "uk": "Наліпка"
+    },
+    "synonyms": {
+      "en": ["label", "sticker"],
+      "uk": ["наліпки", "етикетка", "етикетки", "наклейка"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "tissue_paper",
+    "category": "packaging",
+    "names": {
+      "en": "Tissue paper",
+      "uk": "Пакувальний папір"
+    },
+    "synonyms": {
+      "en": ["wrapping paper"],
+      "uk": ["тішью", "папір"]
+    },
+    "pack": {
+      "qty": "20",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "jar_with_lid",
+    "category": "packaging",
+    "names": {
+      "en": "Jar with lid",
+      "uk": "Баночка з кришкою"
+    },
+    "synonyms": {
+      "en": ["jar"],
+      "uk": ["баночка", "баночки"]
+    },
+    "pack": {
+      "qty": "12",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "soap_wrap",
+    "category": "packaging",
+    "names": {
+      "en": "Soap wrap",
+      "uk": "Упаковка для мила"
+    },
+    "synonyms": {
+      "en": ["soap box", "soap sleeve"],
+      "uk": ["пакування для мила"]
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "business_card",
+    "category": "packaging",
+    "names": {
+      "en": "Business card",
+      "uk": "Візитка"
+    },
+    "synonyms": {
+      "en": ["card"],
+      "uk": ["візитки", "візиток"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "pcs"
+    }
+  }
+]

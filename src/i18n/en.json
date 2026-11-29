@@ -5,9 +5,11 @@
   "shell": {
     "home": {
       "title": "Know what your work is really worth",
-      "subtitle": "Skeleton build (M0). Calculations arrive in M1.",
+      "subtitle": "Skeleton build (M2): data is saved on this device. Screens arrive in M3.",
       "productCount_one": "{{count}} product",
-      "productCount_other": "{{count}} products"
+      "productCount_other": "{{count}} products",
+      "dataSummary": "Saved on this device: {{recipes}} products, {{ingredients}} ingredients.",
+      "addSample": "Add a sample product (test)"
     }
   },
   "settings": {
@@ -41,5 +43,32 @@
     "loss": "Losing money",
     "caution": "Careful",
     "good": "Good"
+  },
+  "channels": {
+    "preset": {
+      "direct": "Direct sales",
+      "marketplace": "Marketplace",
+      "delivery": "Delivery"
+    }
+  },
+  "backup": {
+    "title": "Backup",
+    "hint": "Your data lives only on this device. Save a copy to a file now and then.",
+    "export": "Save backup file",
+    "import": "Restore from file",
+    "exported": "Backup file saved.",
+    "restored": "Data restored from the file.",
+    "confirm": {
+      "title": "Replace all data with this file?",
+      "body": "The file has {{recipes}} products and {{ingredients}} ingredients. Everything on this device now will be replaced.",
+      "apply": "Replace my data",
+      "cancel": "Cancel"
+    },
+    "error": {
+      "invalid_json": "This is not an Assayla backup file. Nothing was changed.",
+      "invalid_format": "The file is damaged or incomplete. Nothing was changed.",
+      "newer_version": "This backup was made by a newer version of Assayla. Update the app and try again.",
+      "file_too_large": "The file is too large to be an Assayla backup. Nothing was changed."
+    }
   }
 }

@@ -23,6 +23,9 @@ export type IngredientKind = 'food' | 'candle' | 'soap' | 'packaging' | 'other';
 export interface PricePoint {
   date: string; // ISO date
   purchasePrice: Dec;
+  /** Package the price was for (lets charts compare per kg/l even if the package size changed). */
+  purchaseQty?: Dec | undefined;
+  purchaseUnit?: Unit | undefined;
 }
 
 export interface Ingredient {

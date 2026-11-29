@@ -1,7 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { FALLBACK_LANGUAGE, type Language } from '../config';
-import { detectLanguage, isLanguage } from './detect';
+import { detectLanguage } from './detect';
 import en from './en.json';
 import uk from './uk.json';
 
@@ -10,33 +10,11 @@ export const resources = {
   uk: { translation: uk },
 } as const;
 
-/**
- * Temporary persistence of the chosen language until the Settings record exists (M2).
- * Storage may be unavailable (private mode, WebView restrictions) — never fail because of it.
- */
-const STORAGE_KEY = 'assayla.language';
-
-function readStoredLanguage(): Language | undefined {
-  try {
-    const value = globalThis.localStorage?.getItem(STORAGE_KEY);
-    return isLanguage(value) ? value : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-export function storeLanguage(lng: Language): void {
-  try {
-    globalThis.localStorage?.setItem(STORAGE_KEY, lng);
-  } catch {
-    /* ignore */
-  }
-}
-
+/** Language from device preferences. The chosen language is persisted in Settings (data layer). */
 export function initialLanguage(): Language {
   const preferred =
     typeof navigator === 'undefined' ? [] : [...(navigator.languages ?? []), navigator.language];
-  return readStoredLanguage() ?? detectLanguage(preferred);
+  return detectLanguage(preferred);
 }
 
 export function initI18n(lng: Language = initialLanguage()) {
@@ -50,6 +28,8 @@ export function initI18n(lng: Language = initialLanguage()) {
       returnNull: false,
       initAsync: false,
     });
+  } else if (i18n.language !== lng) {
+    void i18n.changeLanguage(lng);
   }
   syncDocumentLanguage(lng);
   return i18n;
@@ -59,9 +39,9 @@ export function syncDocumentLanguage(lng: string): void {
   if (typeof document !== 'undefined') document.documentElement.lang = lng;
 }
 
+/** Switches the interface language without a restart (TZ §9). */
 export async function changeLanguage(lng: Language): Promise<void> {
   await i18n.changeLanguage(lng);
-  storeLanguage(lng);
   syncDocumentLanguage(lng);
 }
 

@@ -1,0 +1,161 @@
+import { z } from 'zod';
+import { UNITS } from '../domain';
+
+/**
+ * Storage/backup record schemas. Records are what IndexedDB and the backup file hold:
+ * all decimals are strings (exact), dates are ISO strings. Domain objects (with Decimal)
+ * are produced by `mappers.ts`. These schemas also validate imported backups (TZ §4).
+ */
+
+const decimalString = z.string().regex(/^-?\d+(\.\d+)?$/, 'decimal string');
+const isoDate = z.string().min(10);
+const id = z.string().min(1).max(64);
+
+export const unitSchema = z.enum(UNITS);
+export const ingredientKindSchema = z.enum(['food', 'candle', 'soap', 'packaging', 'other']);
+
+export const pricePointSchema = z.object({
+  date: isoDate,
+  purchasePrice: decimalString,
+  purchaseQty: decimalString.optional(),
+  purchaseUnit: unitSchema.optional(),
+});
+
+export const ingredientRecordSchema = z.object({
+  id,
+  name: z.string().max(200),
+  kind: ingredientKindSchema,
+  purchaseQty: decimalString,
+  purchaseUnit: unitSchema,
+  purchasePrice: decimalString.optional(),
+  densityGPerMl: decimalString.optional(),
+  gramsPerPiece: decimalString.optional(),
+  wastePct: z.number().min(0).max(90),
+  priceHistory: z.array(pricePointSchema),
+  seedKey: z.string().optional(),
+  createdAt: isoDate,
+  updatedAt: isoDate,
+});
+
+const ingredientLineSchema = z.object({
+  id,
+  kind: z.literal('ingredient'),
+  refId: id,
+  qty: decimalString,
+  unit: unitSchema,
+});
+const subrecipeLineSchema = z.object({
+  id,
+  kind: z.literal('subrecipe'),
+  refId: id,
+  qty: decimalString,
+  unit: unitSchema,
+});
+const customLineSchema = z.object({
+  id,
+  kind: z.literal('custom'),
+  label: z.string().max(200),
+  cost: decimalString,
+});
+
+export const recipeLineSchema = z.discriminatedUnion('kind', [
+  ingredientLineSchema,
+  subrecipeLineSchema,
+  customLineSchema,
+]);
+export const packagingLineSchema = z.discriminatedUnion('kind', [
+  ingredientLineSchema,
+  customLineSchema,
+]);
+
+export const recipeRecordSchema = z.object({
+  id,
+  name: z.string().max(200),
+  kind: ingredientKindSchema,
+  yieldQty: decimalString,
+  yieldUnit: unitSchema,
+  lines: z.array(recipeLineSchema),
+  packaging: z.array(packagingLineSchema),
+  activeMinutes: decimalString,
+  hiddenTimePct: z.number().min(0).max(500),
+  utilitiesPerBatch: decimalString,
+  overheadPct: z.number().min(0).max(500),
+  currentPrice: decimalString.optional(),
+  targetMarginPct: z.number().min(0).max(99).optional(),
+  hourlyRate: decimalString.optional(),
+  channelId: id.optional(),
+  templateKey: z.string().optional(),
+  notes: z.string().max(5000).optional(),
+  createdAt: isoDate,
+  updatedAt: isoDate,
+});
+
+export const channelPresetSchema = z.enum(['direct', 'marketplace', 'delivery']);
+
+export const channelRecordSchema = z.object({
+  id,
+  name: z.string().max(100),
+  presetKey: channelPresetSchema.optional(),
+  feePct: z.number().min(0).max(99),
+  feeFixed: decimalString,
+  createdAt: isoDate,
+  updatedAt: isoDate,
+});
+
+export const settingsRecordSchema = z.object({
+  id: z.literal('app'),
+  currency: z.string().regex(/^[A-Z]{3}$/),
+  locale: z.string().min(2).max(35),
+  language: z.enum(['en', 'uk']),
+  unitSystem: z.enum(['metric', 'us', 'uk']),
+  cupMl: decimalString,
+  hourlyRate: decimalString,
+  targetMarginPct: z.number().min(0).max(99),
+  defaultHiddenTimePct: z.number().min(0).max(500),
+  defaultUtilitiesPerBatch: decimalString,
+  taxEnabled: z.boolean(),
+  taxRatePct: z.number().min(0).max(100),
+  pricesIncludeTax: z.boolean(),
+  priceRounding: z.enum(['none', '0.5', '1', '.99']),
+  theme: z.enum(['system', 'light', 'dark']),
+  brand: z.object({
+    name: z.string().max(100).optional(),
+    logo: z.string().optional(), // data URL
+    contact: z.string().max(200).optional(),
+  }),
+  onboardingDone: z.boolean(),
+  analyticsConsent: z.enum(['unknown', 'granted', 'denied']),
+  proEntitlement: z.object({
+    active: z.boolean(),
+    checkedAt: isoDate.optional(),
+  }),
+  updatedAt: isoDate,
+});
+
+export const photoBackupSchema = z.object({
+  id,
+  dataUrl: z.string().startsWith('data:image/'),
+});
+
+export type IngredientRecord = z.infer<typeof ingredientRecordSchema>;
+export type RecipeRecord = z.infer<typeof recipeRecordSchema>;
+export type RecipeLineRecord = z.infer<typeof recipeLineSchema>;
+export type PackagingLineRecord = z.infer<typeof packagingLineSchema>;
+export type ChannelRecord = z.infer<typeof channelRecordSchema>;
+export type ChannelPreset = z.infer<typeof channelPresetSchema>;
+export type SettingsRecord = z.infer<typeof settingsRecordSchema>;
+export type PricePointRecord = z.infer<typeof pricePointSchema>;
+
+export interface PhotoRecord {
+  /** Same id as the recipe. */
+  id: string;
+  blob: Blob;
+}
+
+export interface SnapshotRecord {
+  seq?: number;
+  createdAt: string;
+  reason: 'migration' | 'import';
+  fromVersion: number;
+  data: Record<string, unknown[]>;
+}
