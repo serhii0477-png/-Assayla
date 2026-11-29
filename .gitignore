@@ -1,0 +1,36 @@
+# dependencies & build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# env & secrets — never commit keys or signing material
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+keystore.properties
+google-services.json
+
+# Android (Capacitor) build outputs
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+
+# editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# local Claude settings
+.claude/settings.local.json
+
+# owner's working files
+/*.docx
+/TZ_Assayla.md
