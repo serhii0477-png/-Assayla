@@ -8,17 +8,10 @@ import { Button } from './ui/Button';
 import { Card } from './ui/Card';
 import { SegmentedControl } from './ui/SegmentedControl';
 import { StatusChip } from './ui/StatusChip';
-import {
-  ACCENTS,
-  THEME_MODES,
-  applyAccent,
-  applyTheme,
-  type Accent,
-  type ThemeMode,
-} from './ui/theme';
+import { THEME_MODES, applyTheme, type ThemeMode } from './ui/theme';
 
 /**
- * M0 skeleton: language + theme switch and a design preview for owner approval.
+ * M0 skeleton: language + theme switch and a design preview (approved: Plum accent).
  * Numbers below are static demo strings from the reference example (TZ §5), formatted by Intl only.
  */
 const DEMO = { unitCost: '31.875', price: '45.54', hourly: '24.11' } as const;
@@ -36,10 +29,8 @@ export default function App() {
   const { t, i18n } = useTranslation();
   const lng = isLanguage(i18n.resolvedLanguage) ? i18n.resolvedLanguage : 'en';
   const [theme, setTheme] = useState<ThemeMode>('system');
-  const [accent, setAccent] = useState<Accent>('plum');
 
   useEffect(() => applyTheme(theme), [theme]);
-  useEffect(() => applyAccent(accent), [accent]);
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col gap-4 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-8">
@@ -76,12 +67,6 @@ export default function App() {
           </h2>
           <p className="text-sm text-muted">{t('design.preview.hint')}</p>
         </div>
-        <SegmentedControl<Accent>
-          label={t('design.preview.accentLabel')}
-          value={accent}
-          options={ACCENTS.map((value) => ({ value, label: t(`design.preview.accent.${value}`) }))}
-          onChange={setAccent}
-        />
 
         <div className="flex flex-col gap-4 rounded-card bg-surface-2 p-4">
           <BigNumber

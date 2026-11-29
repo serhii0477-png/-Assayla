@@ -29,15 +29,12 @@ describe('App skeleton', () => {
     expect(document.documentElement.lang).toBe('uk');
   });
 
-  it('applies theme and accent choices to the document root', async () => {
+  it('applies the theme choice to the document root', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     await user.click(screen.getByRole('radio', { name: 'Dark' }));
     expect(document.documentElement.dataset.theme).toBe('dark');
-
-    await user.click(screen.getByRole('radio', { name: 'Blueberry' }));
-    expect(document.documentElement.dataset.accent).toBe('blueberry');
 
     await user.click(screen.getByRole('radio', { name: 'System' }));
     expect(document.documentElement.dataset.theme).toBeUndefined();

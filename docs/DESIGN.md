@@ -1,13 +1,15 @@
-# Assayla — Design System (draft for owner approval, M0)
+# Assayla — Design System (approved by owner 2026-11-29)
 
 Mood: **warm, clean, trustworthy — a well-equipped kitchen, not a spreadsheet.**
-Live preview: `npm run dev` → "Design preview" card (switch accent, theme, language).
+Live preview: `npm run dev` → "Design preview" card (switch theme, language).
 
 ## 1. Colour
 
 Rules: one accent colour; **red, amber and green are reserved for margin statuses** and never used for anything else.
 
-### Accent — pick one (owner decision)
+### Accent — **Plum** (approved)
+
+Options B and C were the alternatives considered; only Plum exists in code.
 
 | Option                | Light (on white text) | Dark theme | Character                                         | Contrast of white text on light accent |
 | --------------------- | --------------------- | ---------- | ------------------------------------------------- | -------------------------------------- |
@@ -103,6 +105,6 @@ Recommendation: 1 — reads at small sizes, matches the name (assay = test of va
 
 ## 7. Approval checklist
 
-- [ ] Accent: A / B / C
-- [ ] Icon concept: 1 / 2 / 3
-- [ ] Neutrals & status colours OK
+- [x] Accent: **A. Plum**
+- [x] Icon concept: **1. Coin + balance beam** (final adaptive icon drawn in M8)
+- [x] Neutrals & status colours OK

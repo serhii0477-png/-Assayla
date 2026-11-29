@@ -2,7 +2,7 @@
 
 /*
  * Design tokens (see docs/DESIGN.md).
- * Raw values live in CSS variables so light/dark and the accent candidates swap without touching components.
+ * Raw values live in CSS variables so light/dark swap without touching components.
  * Red / amber / green are reserved for margin statuses and never used as the accent.
  */
 
@@ -17,7 +17,7 @@
   --text-muted: #6b625a;
   --border: #e7e0d8;
 
-  /* Accent — default candidate A "Plum" */
+  /* Accent — "Plum" (approved by owner 2026-11-29) */
   --accent: #7b3f8f;
   --accent-strong: #64307a;
   --accent-soft: #f3e9f6;
@@ -32,18 +32,6 @@
   --danger-soft: #fde7e5;
 
   --focus-ring: var(--accent);
-}
-
-/* Accent candidates for owner approval (M0). One of them becomes the only accent. */
-:root[data-accent='blueberry'] {
-  --accent: #4b55c8;
-  --accent-strong: #3a43a8;
-  --accent-soft: #eaebfb;
-}
-:root[data-accent='cocoa'] {
-  --accent: #7a4a2e;
-  --accent-strong: #613a23;
-  --accent-soft: #f5ebe4;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -66,18 +54,6 @@
     --danger: #ffb4ab;
     --danger-soft: #42201d;
   }
-  :root[data-accent='blueberry']:not([data-theme='light']) {
-    --accent: #a7aef5;
-    --accent-strong: #c3c8fa;
-    --accent-soft: #272b4d;
-    --on-accent: #12152e;
-  }
-  :root[data-accent='cocoa']:not([data-theme='light']) {
-    --accent: #d2a585;
-    --accent-strong: #e3c2aa;
-    --accent-soft: #3b2b21;
-    --on-accent: #22150d;
-  }
 }
 
 :root[data-theme='dark'] {
@@ -98,18 +74,6 @@
   --caution-soft: #3a2e14;
   --danger: #ffb4ab;
   --danger-soft: #42201d;
-}
-:root[data-theme='dark'][data-accent='blueberry'] {
-  --accent: #a7aef5;
-  --accent-strong: #c3c8fa;
-  --accent-soft: #272b4d;
-  --on-accent: #12152e;
-}
-:root[data-theme='dark'][data-accent='cocoa'] {
-  --accent: #d2a585;
-  --accent-strong: #e3c2aa;
-  --accent-soft: #3b2b21;
-  --on-accent: #22150d;
 }
 
 /* Expose tokens to Tailwind utilities: bg-surface, text-muted, border-border, bg-accent, text-good, … */

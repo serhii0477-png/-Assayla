@@ -26,13 +26,7 @@
   "design": {
     "preview": {
       "title": "Design preview",
-      "hint": "Pick the accent colour to approve. Status colours stay the same.",
-      "accentLabel": "Accent colour",
-      "accent": {
-        "plum": "Plum",
-        "blueberry": "Blueberry",
-        "cocoa": "Cocoa"
-      },
+      "hint": "Approved look: Plum accent. Status colours are reserved for margin.",
       "unitCost": "Cost per item",
       "unitCostHint": "Everything one item costs you: ingredients, packaging, energy and your time.",
       "recommendedPrice": "Recommended price",

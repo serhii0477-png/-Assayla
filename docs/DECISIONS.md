@@ -7,6 +7,7 @@ Format: date · decision · reason. Every dependency has an entry (TZ §3).
 - 2026-11-29 · One branch per milestone (`m0-skeleton`, `m1-engine`, …), merged to `main` after the owner accepts the milestone report. · Owner sees and accepts each stage.
 - 2026-11-29 · External accounts (Firebase, RevenueCat, Play Console) are stubbed (`NoopAnalytics`, `MockBilling`) until M7–M8. · Not needed to build and test the core.
 - 2026-11-29 · GitHub repository `serhii0477-png/-Assayla` (public) is the CI host. · Public repo → never commit secrets, keystores, `google-services.json`, `.env`.
+- 2026-11-29 · Owner approved design: accent **Plum** (`#7B3F8F` / dark `#C9A0DC`), icon concept **1 — coin + balance beam**. Other accent candidates removed from code. · M0 acceptance.
 - 2026-11-29 · Node.js 26 LTS (`.nvmrc`), npm. · Current LTS; npm ships with Node.
 
 ## Stack & dependencies (M0)
