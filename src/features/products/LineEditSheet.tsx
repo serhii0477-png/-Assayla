@@ -2,7 +2,13 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDb, useLanguage, useLocale, useRepos, useSettings } from '../../app/hooks';
-import { ingredientDisplayName, type RecipeLineRecord, type RecipeRecord } from '../../data';
+import {
+  clearPriceAlerts,
+  ingredientDisplayName,
+  updateIngredientsWithImpact,
+  type RecipeLineRecord,
+  type RecipeRecord,
+} from '../../data';
 import { UNITS, parseUserNumber, type Unit } from '../../domain';
 import { analytics } from '../../services/analytics';
 import { AutosaveNumber } from '../../ui/AutosaveFields';
@@ -103,7 +109,11 @@ export function LineEditSheet({
                 allowEmpty
                 suffix={symbol}
                 onSave={(v) => {
-                  void repos.ingredients.update(ingredient.id, { purchasePrice: v?.toString() });
+                  // Other products using this ingredient get a "prices changed" mark;
+                  // this one doesn't — the person is looking at it.
+                  void updateIngredientsWithImpact(db, [
+                    { id: ingredient.id, patch: { purchasePrice: v?.toString() } },
+                  ]).then(() => clearPriceAlerts(db, [recipe.id]));
                   analytics.track({ name: 'ingredient_price_updated' });
                 }}
               />

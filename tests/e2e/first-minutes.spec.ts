@@ -77,9 +77,16 @@ test('new user gets the first result and saves the product (uk)', async ({ page 
   await page.getByRole('link', { name: 'Інгредієнти', exact: true }).click();
   await page.getByRole('button', { name: /Борошно пшеничне/ }).click();
   await page.getByLabel('Ціна пачки').fill('148');
-  await page.getByRole('button', { name: 'Зберегти ціну' }).click();
+  await page.getByLabel('Ціна пачки').press('Enter');
+  // Price change impact (TZ §7 feature 2).
+  const impact = page.getByRole('dialog', { name: 'Вплив зміни цін' });
+  await expect(impact).toContainText('Собівартість 627,53 грн → 657,53 грн');
+  await expect(impact).toContainText('Маржа -4,6% → -9,6%');
+  await impact.getByRole('button', { name: 'Закрити', exact: true }).last().click();
   await page.getByRole('link', { name: 'Вироби', exact: true }).click();
-  await expect(page.getByRole('link', { name: /Шоколадний торт/ })).toContainText('657,53');
+  const card = page.getByRole('link', { name: /Шоколадний торт/ });
+  await expect(card).toContainText('657,53');
+  await expect(card).toContainText('Ціни змінилися');
 });
 
 test('skipping everything still shows an honest, not-final result @en', async ({ page }) => {

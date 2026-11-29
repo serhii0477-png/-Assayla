@@ -18,7 +18,7 @@ export interface AutosaveNumberProps {
   max?: number;
   /** Empty text saves `undefined` (e.g. "use the default"). */
   allowEmpty?: boolean;
-  placeholder?: string;
+  placeholder?: string | undefined;
 }
 
 export function AutosaveNumber({

@@ -73,7 +73,8 @@
     "done": "Done",
     "cancel": "Cancel",
     "gotIt": "Got it",
-    "undo": "Undo"
+    "undo": "Undo",
+    "close": "Close"
   },
   "nav": {
     "label": "Main sections",
@@ -175,7 +176,8 @@
       "cost": "Cost {{value}}",
       "price": "Price {{value}}",
       "recommended": "Recommended {{value}}",
-      "incomplete": "Not final"
+      "incomplete": "Not final",
+      "pricesChanged": "Prices changed"
     },
     "count_one": "{{count}} product",
     "count_other": "{{count}} products"
@@ -188,12 +190,48 @@
       "price": "Pack price",
       "priceHint": "The price of the whole pack, as on the receipt."
     },
-    "packPrice": "{{price}} / {{qty}} {{unit}}",
     "noPrice": "No price",
-    "savePrice": "Save price",
     "empty": {
       "title": "No ingredients yet",
       "body": "They appear here when you add a product."
+    },
+    "search": "Search ingredients",
+    "nothingFound": "Nothing found.",
+    "sort": {
+      "label": "Sort",
+      "name": "By name",
+      "stale": "Not updated for a while"
+    },
+    "updated": "updated {{when}}",
+    "perBasis": "= {{price}} per {{basis}}",
+    "perBasisShort": "{{price}} / {{basis}}",
+    "basis": {
+      "kg": "kg",
+      "l": "l",
+      "pcs": "pc"
+    },
+    "updatePrices": "Update prices",
+    "deleted": "“{{name}}” deleted",
+    "delete": "Delete ingredient",
+    "usedIn_one": "Used in {{count}} product: {{names}}.",
+    "usedIn_other": "Used in {{count}} products: {{names}}.",
+    "unused": "Not used in any product.",
+    "weights": {
+      "hint": "Needed only when a recipe uses cups, spoons or pieces while you buy by weight.",
+      "cup": "How much does a cup ({{ml}} ml) weigh?",
+      "piece": "How much does one piece weigh?",
+      "library": "Typical: {{value}} g (USDA) — approximate, change if yours differs."
+    },
+    "history": {
+      "title": "Price history (per {{basis}})",
+      "chart": "Price went from {{first}} to {{last}}"
+    },
+    "flow": {
+      "title": "Update prices",
+      "was": "Was {{price}} for {{qty}} {{unit}}, {{when}}",
+      "same": "Same price",
+      "finish": "Finish",
+      "done": "Prices saved."
     }
   },
   "units": {
@@ -336,6 +374,21 @@
       "delete": "Delete",
       "copyName": "{{name}} (copy)",
       "deleted": "“{{name}}” deleted"
+    },
+    "alert": {
+      "text": "Ingredient prices changed: cost {{before}} → {{now}}"
     }
+  },
+  "impact": {
+    "title": "Price change impact",
+    "hint_one": "This change affects {{count}} product.",
+    "hint_other": "This change affects {{count}} products.",
+    "cost": "Cost {{before}} → {{after}}",
+    "margin": "Margin {{before}} →",
+    "newPrice": "Price for a {{margin}}% margin: {{price}}",
+    "updatePrice": "Set price {{price}}",
+    "updated": "Price updated",
+    "apply_one": "Apply the new price",
+    "apply_other": "Apply new prices ({{count}})"
   }
 }

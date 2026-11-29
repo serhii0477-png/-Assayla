@@ -107,3 +107,35 @@ export function convert(
   if (!targetBase.ok) return targetBase;
   return { ok: true, value: fromBase(targetBase.value, target, cupMl) };
 }
+
+// ─── Price per kg / l / piece and "how much does a cup weigh?" ───────────────
+
+export type PriceBasis = 'kg' | 'l' | 'pcs';
+
+/**
+ * Price normalised to 1 kg, 1 l or 1 piece (for comparing packs of different sizes).
+ * Undefined when there is no price or the pack size is 0.
+ */
+export function pricePerBasis(
+  price: Dec | undefined,
+  qty: Dec,
+  unit: Unit,
+  cupMl: Dec,
+): { value: Dec; basis: PriceBasis } | undefined {
+  if (!price || !qty.gt(0)) return undefined;
+  const dim = dimensionOf(unit);
+  const base = toBase(qty, unit, cupMl); // g, ml or pcs
+  const perBase = price.div(base);
+  if (dim === 'mass') return { value: perBase.times(1000), basis: 'kg' };
+  if (dim === 'volume') return { value: perBase.times(1000), basis: 'l' };
+  return { value: perBase, basis: 'pcs' };
+}
+
+/** "A cup weighs 132 g" → density g/ml (TZ §5: the UI asks one question in cups). */
+export function densityFromCupGrams(grams: Dec, cupMl: Dec): Dec {
+  return grams.div(cupMl);
+}
+
+export function cupGramsFromDensity(density: Dec, cupMl: Dec): Dec {
+  return density.times(cupMl);
+}

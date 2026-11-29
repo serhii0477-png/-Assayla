@@ -85,3 +85,26 @@ describe('parseUserNumber', () => {
     expect(parseUserNumber(input)).toBeUndefined();
   });
 });
+
+describe('price per kg / l / piece', () => {
+  it('normalises packs', async () => {
+    const { pricePerBasis } = await import('./units');
+    expect(pricePerBasis(dec(48), dec(1000), 'g', CUP)).toMatchObject({ basis: 'kg' });
+    expect(pricePerBasis(dec(95), dec(200), 'g', CUP)?.value.toString()).toBe('475');
+    expect(pricePerBasis(dec(45), dec(1), 'l', CUP)?.value.toString()).toBe('45');
+    expect(pricePerBasis(dec(120), dec(500), 'ml', CUP)?.value.toString()).toBe('240');
+    expect(pricePerBasis(dec(65), dec(10), 'pcs', CUP)).toEqual({
+      value: dec('6.5'),
+      basis: 'pcs',
+    });
+    expect(pricePerBasis(dec(3), dec(1), 'lb', CUP)?.value.toFixed(2)).toBe('6.61');
+    expect(pricePerBasis(undefined, dec(1), 'g', CUP)).toBeUndefined();
+    expect(pricePerBasis(dec(1), dec(0), 'g', CUP)).toBeUndefined();
+  });
+
+  it('converts cup weight ↔ density', async () => {
+    const { densityFromCupGrams, cupGramsFromDensity } = await import('./units');
+    expect(densityFromCupGrams(dec(132), dec(250)).toString()).toBe('0.528');
+    expect(cupGramsFromDensity(dec('0.528'), dec(240)).toString()).toBe('126.72');
+  });
+});

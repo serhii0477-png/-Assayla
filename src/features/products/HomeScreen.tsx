@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Lightbulb, Plus } from 'lucide-react';
+import { Lightbulb, Plus, RefreshCw } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'wouter';
@@ -86,6 +86,12 @@ export function HomeScreen() {
                       <StatusChip status={analysis.current.status} />
                     ) : null}
                   </div>
+                  {recipe.priceAlert ? (
+                    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-sm font-semibold text-accent">
+                      <RefreshCw aria-hidden="true" size={14} />
+                      {t('home.card.pricesChanged')}
+                    </span>
+                  ) : null}
                   {analysis.ok ? (
                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted tabular-nums">
                       <span>
