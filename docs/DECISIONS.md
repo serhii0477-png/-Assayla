@@ -168,3 +168,20 @@ Dependencies:
 - 2026-11-29 · **Price list** (Pro): up to 12 products with their current (or recommended) prices, brand, PNG/PDF via the card exporter.
 - 2026-11-29 · Legal links point to `https://assayla.app/terms` and `/privacy` (`config.ts → LINKS`); the owner publishes the pages (M9).
 - 2026-11-29 · App version comes from `package.json` (`0.7.0`), injected by Vite.
+
+## M8 — Android
+
+Dependencies: `@capacitor/android`, `@capacitor/cli` (dev), `@capacitor/app` (back button), `@capacitor/share` + `@capacitor/filesystem` (share card / backup files), `@capacitor/haptics`, `@capacitor/splash-screen` — all v8, imported lazily.
+
+- 2026-11-29 · **Requirements from official docs** (see `docs/RELEASE.md §1`): targetSdk **36** (Play requirement since 31 Aug 2026), minSdk 24, compileSdk 36 (Capacitor 8 defaults), AGP 8.13 / Gradle 8.14.3. **JDK 21** is required — the build fails with JDK 17 (owner approved installing Temurin 21).
+- 2026-11-29 · **No `@capacitor/status-bar`.** On Android 15+/16 (edge-to-edge) `StatusBar.setBackgroundColor` no longer works (Capacitor docs). The core **SystemBars** API sets the icon style (light/dark with the theme); Capacitor injects `--safe-area-inset-*`, used through `--inset-*` CSS variables with an `env()` fallback for browsers. The window background matches the app background so bars blend in.
+- 2026-11-29 · **applicationId in one place**: `src/app-id.ts` → `capacitor.config.ts` → generated `capacitor.config.json` → Gradle reads it. `namespace` (Java package) stays `com.assayla.app` and doesn't need to change with it.
+- 2026-11-29 · **Version** from `package.json`; `versionCode = MAJOR*10000 + MINOR*100 + PATCH`.
+- 2026-11-29 · **Signing**: release signing only when `android/keystore.properties` (git-ignored) or `ASSAYLA_*` env vars exist; otherwise an unsigned AAB (CI). Keystores, `google-services.json`, `.env` are git-ignored.
+- 2026-11-29 · **Permissions**: INTERNET (+ ACCESS_NETWORK_STATE, BILLING from RevenueCat, VIBRATE from Haptics). No storage permission: files are shared through the system share sheet from the app cache.
+- 2026-11-29 · **Android back button**: closes an open sheet/paywall first (they close on Escape), then goes back in the app; on root screens (Products, Ingredients, Settings, Welcome) moves the app to the background.
+- 2026-11-29 · **Sharing**: card PNG/PDF and backup JSON → `Filesystem.writeFile` (cache) → `Share.share({ files })` → Android share sheet (Messages, Gmail, Drive, Photos, messengers…). Verified on the emulator.
+- 2026-11-29 · **Icons & splash**: adaptive icon = the approved mark (coin + balance beam) as a vector on Plum, with a **monochrome** layer for Android 13 themed icons; PNG fallbacks for Android 7–7.1 rendered by `scripts/android/icons.mjs`. Splash uses the Android SplashScreen API (mark on the app background, light/dark) — Capacitor's default splash PNGs were removed. The splash is hidden by the app when the first screen is ready.
+- 2026-11-29 · **Android Auto Backup stays on** (default). It backs up the app data to the person's own Google account, so a new phone restores products — not our cloud and not "cloud sync" (TZ v1 exclusion). Mention it in the privacy policy (M9).
+- 2026-11-29 · Global base styles moved into `@layer base` so utilities override them (fixed a double focus ring on fields, visible on Android).
+- 2026-11-29 · **Firebase Analytics/Crashlytics not added yet**: they need the owner's Firebase project (`google-services.json`) and the EU consent screen; `Analytics` stays a no-op until then (planned with M9 privacy work).

@@ -49,7 +49,7 @@ export function Sheet({ open, title, onClose, closeLabel, children }: SheetProps
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative z-10 flex max-h-[90dvh] w-full max-w-xl flex-col gap-4 overflow-y-auto rounded-t-3xl bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] outline-none"
+        className="relative z-10 flex max-h-[90dvh] w-full max-w-xl flex-col gap-4 overflow-y-auto rounded-t-3xl bg-surface p-4 pb-[max(1rem,var(--inset-bottom))] outline-none"
       >
         <div className="mx-auto h-1.5 w-10 rounded-full bg-border" aria-hidden="true" />
         <div className="flex items-center justify-between gap-2">

@@ -1,4 +1,5 @@
 import { CARD_H, CARD_W } from './card-layout';
+import { isNative, shareFileNative } from '../../services/native';
 import { jpegToPdf } from './pdf';
 
 export type CardFormat = 'png' | 'pdf';
@@ -45,14 +46,17 @@ export function cardFileName(productName: string, format: CardFormat): string {
 }
 
 /**
- * Android share sheet when the platform can share files (Chrome on Android, Capacitor WebView —
- * the native Share plugin replaces this in M8), otherwise a normal download.
+ * Android app: Filesystem + Share plugins (system share sheet). Browser: Web Share with the file
+ * when supported (Chrome on Android), otherwise a normal download.
  */
 export async function shareOrDownload(
   blob: Blob,
   fileName: string,
   title: string,
 ): Promise<'shared' | 'downloaded' | 'cancelled'> {
+  if (isNative()) {
+    return (await shareFileNative(blob, fileName, title)) ? 'shared' : 'cancelled';
+  }
   const file = new File([blob], fileName, { type: blob.type });
   if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
     try {

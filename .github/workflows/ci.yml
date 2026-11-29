@@ -60,3 +60,32 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  android:
+    runs-on: ubuntu-latest
+    needs: verify
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - run: npm ci
+      - name: Build web and sync Capacitor
+        run: npm run android:sync
+      - name: Debug APK + release AAB (unsigned in CI — the upload key stays with the owner)
+        run: node scripts/android/gradle.mjs assembleDebug bundleRelease
+      - name: AAB <= 20 MB
+        run: node scripts/android/check-aab.mjs
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: assayla-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14

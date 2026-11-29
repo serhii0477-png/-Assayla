@@ -159,3 +159,17 @@ Manual (5 minutes):
 4. Paywall → **Спробувати безкоштовно** (demo) → everything above works; the card has no mark.
 5. **Налаштування** → tap «Версія 0.7.0» five times → «Тест: Pro увімкнено» switch → turn Pro off/on.
 6. Offline cache is covered by unit tests (real 7-day expiry can only be checked on a device with the store — M8).
+
+## M8 — Android
+
+Automated (CI job `android`): `npm run android:sync` → `assembleDebug` + `bundleRelease` → **AAB ≤ 20 MB** (currently 6.9 MB); the debug APK is uploaded as a build artifact.
+
+Done on the emulator (Pixel 7 profile, Android 16 / API 36.1, 2026-11-29): APK installs; splash with the brand mark; Welcome; back button returns from "What do you make?"; quick prices with the numeric keyboard (comma and dot keys); result; save; card → **Share picture** opens the Android share sheet with the card image; insets correct under the status bar and above the gesture bar.
+
+On a real phone — see the checklist in `docs/RELEASE.md §6` (owner, 3 devices in M9).
+
+Install the debug build on your phone without Play: download `assayla-debug-apk` from the latest CI run (Actions → run → Artifacts), or `npm run android:apk` and
+
+```powershell
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+```
