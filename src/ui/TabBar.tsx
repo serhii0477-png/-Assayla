@@ -15,7 +15,7 @@ export function TabBar() {
   return (
     <nav
       aria-label={t('nav.label')}
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface pb-[var(--inset-bottom)]"
     >
       <ul className="mx-auto flex max-w-xl">
         {TABS.map(({ href, key, Icon }) => {

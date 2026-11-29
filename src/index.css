@@ -32,6 +32,15 @@
   --danger-soft: #fde7e5;
 
   --focus-ring: var(--accent);
+
+  /*
+   * System bar insets. On Android (edge-to-edge) Capacitor's SystemBars injects
+   * --safe-area-inset-* (works on old WebViews too); browsers use env().
+   */
+  --inset-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --inset-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --inset-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --inset-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -102,31 +111,34 @@
   --text-result--line-height: 1.1;
 }
 
-html {
-  font-size: 100%; /* respect system font scale; base 16 px */
-  -webkit-text-size-adjust: 100%;
-}
+/* In the base layer so Tailwind utilities (e.g. focus-visible:outline-none) can override it. */
+@layer base {
+  html {
+    font-size: 100%; /* respect system font scale; base 16 px */
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  line-height: 1.5;
-  -webkit-tap-highlight-color: transparent;
-}
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
-}
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

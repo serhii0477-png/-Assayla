@@ -5,6 +5,7 @@ import { closePaywall, usePaywallTrigger, type PaywallTrigger } from '../../app/
 import { useSettings } from '../../app/hooks';
 import { LINKS } from '../../config';
 import { analytics } from '../../services/analytics';
+import { haptic } from '../../services/native';
 import { getBilling, type Offer, type PlanId } from '../../services/billing';
 import { Button } from '../../ui/Button';
 import { showToast } from '../../ui/toast';
@@ -65,6 +66,7 @@ function Paywall({ trigger }: { trigger: PaywallTrigger }) {
     if (result.status === 'purchased') {
       if (selected.trialDays) analytics.track({ name: 'trial_started' });
       analytics.track({ name: 'purchase_completed', plan: selected.planId });
+      haptic();
       showToast({ message: t('paywall.welcome') });
       closePaywall();
     } else if (result.status === 'error') setError(true);
@@ -93,7 +95,7 @@ function Paywall({ trigger }: { trigger: PaywallTrigger }) {
       aria-labelledby={titleId}
       className="fixed inset-0 z-50 overflow-y-auto bg-bg"
     >
-      <div className="mx-auto flex min-h-dvh max-w-xl flex-col gap-5 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <div className="mx-auto flex min-h-dvh max-w-xl flex-col gap-5 px-4 pt-[max(1rem,var(--inset-top))] pb-[max(1.5rem,var(--inset-bottom))]">
         <div className="flex justify-end">
           <button
             ref={closeButton}

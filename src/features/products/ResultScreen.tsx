@@ -7,6 +7,7 @@ import { markOnboardingFinished } from '../../app/session';
 import { SOFT_OFFER_AFTER_RESULTS } from '../../config';
 import { isProActive } from '../../services/billing';
 import { analytics } from '../../services/analytics';
+import { haptic } from '../../services/native';
 import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
 import { ResultView } from './ResultView';
@@ -47,6 +48,7 @@ export function ResultScreen({ recipeId }: { recipeId: string }) {
       ...(softOffer ? { softOfferShown: true } : {}),
     });
     markOnboardingFinished();
+    haptic();
     navigate('/', { replace: true });
     if (softOffer) openPaywall('soft_offer');
   }

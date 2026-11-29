@@ -22,6 +22,7 @@ import {
   type Unit,
 } from '../../domain';
 import { analytics } from '../../services/analytics';
+import { haptic } from '../../services/native';
 import { Button } from '../../ui/Button';
 import { currencySymbol, formatMoney, formatQty } from '../../ui/format';
 import { NumberField } from '../../ui/NumberField';
@@ -243,6 +244,7 @@ export function AddLineSheet({
         await repos.recipes.update(recipe.id, {
           packaging: [...recipe.packaging, line],
         });
+      haptic();
       reset();
     } finally {
       setBusy(false);

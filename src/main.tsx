@@ -4,6 +4,7 @@ import App from './App';
 import { getDb, initDatabase } from './data';
 import { initI18n, initialLanguage } from './i18n';
 import { initBilling } from './services/billing';
+import { initNative } from './services/native';
 import { applyTheme } from './ui/theme';
 import './index.css';
 
@@ -27,6 +28,7 @@ async function start() {
       <App />
     </StrictMode>,
   );
+  void initNative(); // Android: back button, system bars, hide the splash screen
 }
 
 void start();

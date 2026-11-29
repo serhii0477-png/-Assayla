@@ -1,15 +1,11 @@
 /**
  * Single source of app-wide constants.
- * `APPLICATION_ID` cannot be changed after the first Google Play upload — keep it only here
- * (capacitor.config.ts will import it in M8).
+ * App name and applicationId live in `app-id.ts` (also read by capacitor.config.ts and Gradle).
  */
-export const APP_NAME = 'Assayla';
+export { APP_NAME, APPLICATION_ID } from './app-id';
 
 /** From package.json (injected by Vite). */
 export const APP_VERSION: string = __APP_VERSION__;
-
-/** Placeholder until the owner confirms it (see docs/DECISIONS.md). */
-export const APPLICATION_ID = 'com.assayla.app';
 
 export const SUPPORTED_LANGUAGES = ['en', 'uk'] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];

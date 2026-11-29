@@ -29,7 +29,7 @@ export function Screen({
   return (
     <div
       className={[
-        'mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-[max(0.75rem,env(safe-area-inset-top))]',
+        'mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-[max(0.75rem,var(--inset-top))]',
         withTabBar ? 'pb-24' : '',
       ].join(' ')}
     >
@@ -60,7 +60,7 @@ export function Screen({
       {footer ? (
         <div
           className={[
-            'sticky z-20 -mx-4 flex flex-col gap-2 border-t border-border bg-bg/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur',
+            'sticky z-20 -mx-4 flex flex-col gap-2 border-t border-border bg-bg/95 px-4 pt-3 pb-[max(0.75rem,var(--inset-bottom))] backdrop-blur',
             withTabBar ? 'bottom-20' : 'bottom-0',
           ].join(' ')}
         >

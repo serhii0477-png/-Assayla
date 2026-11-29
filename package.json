@@ -20,10 +20,20 @@
     "i18n:check": "node scripts/check-i18n.mjs",
     "size:check": "node scripts/check-size.mjs",
     "verify": "npm run typecheck && npm run lint && npm run format:check && npm run i18n:check && npm run test:coverage && npm run build && npm run size:check",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "android:sync": "npm run build && cap sync android",
+    "android:apk": "npm run android:sync && node scripts/android/gradle.mjs assembleDebug",
+    "android:aab": "npm run android:sync && node scripts/android/gradle.mjs bundleRelease && node scripts/android/check-aab.mjs",
+    "android:icons": "node scripts/android/icons.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.2",
     "@revenuecat/purchases-capacitor": "^15.0.0",
     "decimal.js": "^10.6.0",
     "dexie": "^4.4.7",
@@ -39,6 +49,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.3.5",

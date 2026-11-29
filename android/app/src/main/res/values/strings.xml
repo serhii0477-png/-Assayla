@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Assayla</string>
+    <string name="title_activity_main">Assayla</string>
+    <string name="package_name">com.assayla.app</string>
+    <string name="custom_url_scheme">com.assayla.app</string>
+</resources>

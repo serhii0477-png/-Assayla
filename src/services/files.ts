@@ -1,7 +1,21 @@
+import { isNative, shareFileNative } from './native';
+
 /**
- * File helpers for the web build. On Android (M8) saving goes through Capacitor Filesystem + Share;
- * this module is the single place to swap.
+ * Saves a text file: on Android through the share sheet (Drive, Files, messengers — the app has no
+ * storage permission), in the browser as a download.
  */
+export async function saveTextFile(
+  name: string,
+  text: string,
+  mime = 'application/json',
+): Promise<void> {
+  if (isNative()) {
+    await shareFileNative(new Blob([text], { type: mime }), name, name);
+    return;
+  }
+  downloadTextFile(name, text, mime);
+}
+
 export function downloadTextFile(name: string, text: string, mime = 'application/json'): void {
   const url = URL.createObjectURL(new Blob([text], { type: mime }));
   const a = document.createElement('a');

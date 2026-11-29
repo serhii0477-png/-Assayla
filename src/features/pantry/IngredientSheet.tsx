@@ -21,6 +21,7 @@ import {
   type Unit,
 } from '../../domain';
 import { analytics } from '../../services/analytics';
+import { haptic } from '../../services/native';
 import { AutosaveNumber, AutosaveText } from '../../ui/AutosaveFields';
 import { Button } from '../../ui/Button';
 import { currencySymbol, formatMoney, formatQty } from '../../ui/format';
@@ -64,7 +65,10 @@ export function IngredientSheet({
     const priceChange =
       'purchasePrice' in patch || 'purchaseQty' in patch || 'purchaseUnit' in patch;
     const rows = await updateIngredientsWithImpact(db, [{ id: ing.id, patch }]);
-    if (priceChange) analytics.track({ name: 'ingredient_price_updated' });
+    if (priceChange) {
+      analytics.track({ name: 'ingredient_price_updated' });
+      haptic();
+    }
     if (rows.length) onImpact(rows);
   }
 

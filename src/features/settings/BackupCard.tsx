@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getDb } from '../../data';
 import type { Backup, ParseBackupError } from '../../data/backup';
-import { downloadTextFile, readTextFile } from '../../services/files';
+import { readTextFile, saveTextFile } from '../../services/files';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 
@@ -20,7 +20,7 @@ export function BackupCard() {
 
   async function exportData() {
     const { exportBackup, serializeBackup, backupFileName } = await import('../../data/backup');
-    downloadTextFile(backupFileName(), serializeBackup(await exportBackup(getDb())));
+    await saveTextFile(backupFileName(), serializeBackup(await exportBackup(getDb())));
     setState({ step: 'done', message: 'exported' });
   }
 
