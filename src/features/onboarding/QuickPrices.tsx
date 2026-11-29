@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useState } from 'react';
+import { Plus } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { useDb, useLanguage, useLocale, useRepos, useSettings } from '../../app/hooks';
@@ -10,6 +11,7 @@ import { Button } from '../../ui/Button';
 import { currencySymbol } from '../../ui/format';
 import { Screen } from '../../ui/Screen';
 import { PackPriceFields, type PackPriceValue } from '../pantry/PackPriceFields';
+import { AddLineSheet } from '../products/AddLineSheet';
 
 /** Ingredient ids used by the product (lines + packaging), in order, without duplicates. */
 function usedIngredientIds(recipe: Pick<RecipeRecord, 'lines' | 'packaging'>): string[] {
@@ -38,10 +40,16 @@ export function QuickPrices({ recipeId }: { recipeId: string }) {
       .filter((i): i is IngredientRecord => !!i && i.purchasePrice === undefined)
       .map((i) => i.id);
   }, [db, recipeId]);
-  // Frozen at the first answer, so entering a price doesn't reshuffle the steps.
+  const recipe = useLiveQuery(() => db.recipes.get(recipeId), [db, recipeId]);
+  // Frozen at the first answer, so entering a price doesn't reshuffle the steps. Ingredients
+  // added later without a price ("+ Add ingredient") join at the end.
   const [frozen, setFrozen] = useState<string[]>();
-  const steps = frozen ?? queue;
+  const steps = useMemo(
+    () => (frozen ? [...frozen, ...(queue ?? []).filter((id) => !frozen.includes(id))] : queue),
+    [frozen, queue],
+  );
   const [index, setIndex] = useState(0);
+  const [adding, setAdding] = useState(false);
 
   const currentId = steps?.[index];
   const ingredient = useLiveQuery(
@@ -68,16 +76,30 @@ export function QuickPrices({ recipeId }: { recipeId: string }) {
     return <Screen>{null}</Screen>;
   }
   return (
-    <PriceStep
-      key={ingredient.id}
-      ingredient={ingredient}
-      currency={settings.currency}
-      step={index + 1}
-      total={steps.length}
-      onPriced={freeze}
-      onDone={advance}
-      onBack={() => (index > 0 ? setIndex(index - 1) : history.back())}
-    />
+    <>
+      <PriceStep
+        key={ingredient.id}
+        ingredient={ingredient}
+        currency={settings.currency}
+        step={index + 1}
+        total={steps.length}
+        onPriced={freeze}
+        onDone={advance}
+        onBack={() => (index > 0 ? setIndex(index - 1) : history.back())}
+        onAdd={() => {
+          freeze(); // the current step must not move when a line is inserted
+          setAdding(true);
+        }}
+      />
+      {recipe ? (
+        <AddLineSheet
+          recipe={recipe}
+          target="lines"
+          open={adding}
+          onClose={() => setAdding(false)}
+        />
+      ) : null}
+    </>
   );
 }
 
@@ -89,6 +111,7 @@ function PriceStep({
   onPriced,
   onDone,
   onBack,
+  onAdd,
 }: {
   ingredient: IngredientRecord;
   currency: string;
@@ -97,6 +120,7 @@ function PriceStep({
   onPriced: () => void;
   onDone: () => void;
   onBack: () => void;
+  onAdd: () => void;
 }) {
   const { t } = useTranslation();
   const repos = useRepos();
@@ -175,6 +199,18 @@ function PriceStep({
         <p className="text-sm text-muted">{t('onboarding.prices.skipHint')}</p>
         <button type="submit" hidden aria-hidden="true" tabIndex={-1} />
       </form>
+      <div className="mt-2 flex flex-col items-start gap-1 rounded-card bg-surface p-4 shadow-card">
+        <p className="text-sm text-muted">{t('onboarding.prices.addHint')}</p>
+        <button
+          type="button"
+          onClick={onAdd}
+          disabled={busy}
+          className="-ml-2 flex min-h-12 items-center gap-2 rounded-full px-2 font-bold text-accent"
+        >
+          <Plus aria-hidden="true" size={20} strokeWidth={2.5} />
+          {t('editor.addIngredient')}
+        </button>
+      </div>
     </Screen>
   );
 }

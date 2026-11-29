@@ -4,6 +4,54 @@
 
 /** @type {Record<string, Record<'ru'|'pl'|'de'|'es', string>>} */
 export const NAMES = {
+  mascarpone: {
+    ru: 'Маскарпоне',
+    pl: 'Mascarpone',
+    de: 'Mascarpone',
+    es: 'Mascarpone',
+  },
+  mozzarella: {
+    ru: 'Моцарелла|моцареллы|моцарела',
+    pl: 'Mozzarella|mozzarelli',
+    de: 'Mozzarella',
+    es: 'Mozzarella',
+  },
+  tomato_passata: {
+    ru: 'Томатное пюре (пассата)|пассата|томатный соус|томатного пюре',
+    pl: 'Passata pomidorowa|passata|przecier pomidorowy|przecieru pomidorowego',
+    de: 'Passierte Tomaten|passata|tomatenpassata|tomatensoße',
+    es: 'Tomate triturado|passata|salsa de tomate',
+  },
+  ladyfingers: {
+    ru: 'Печенье савоярди|савоярди|дамские пальчики',
+    pl: 'Biszkopty (savoiardi)|biszkopty|biszkoptów|savoiardi',
+    de: 'Löffelbiskuits|löffelbiskuit|savoiardi',
+    es: 'Bizcochos de soletilla|soletillas|savoiardi',
+  },
+  bento_box: {
+    ru: 'Коробка для бенто-торта|бенто бокс',
+    pl: 'Pudełko na tort bento|pudełko bento',
+    de: 'Bento-Tortenbox|bento-box',
+    es: 'Caja para tarta bento|caja bento',
+  },
+  pizza_box: {
+    ru: 'Коробка для пиццы',
+    pl: 'Karton na pizzę|pudełko na pizzę',
+    de: 'Pizzakarton',
+    es: 'Caja de pizza',
+  },
+  food_container: {
+    ru: 'Пищевой контейнер|контейнер|контейнеры',
+    pl: 'Pojemnik na żywność|pojemnik|pojemniki',
+    de: 'Lebensmittelbehälter|behälter|frischhaltedose',
+    es: 'Envase para alimentos|táper|tupper|envase',
+  },
+  paper_bag: {
+    ru: 'Бумажный пакет|крафт-пакет',
+    pl: 'Torba papierowa|torebka papierowa',
+    de: 'Papiertüte|bäckertüte',
+    es: 'Bolsa de papel|bolsa kraft',
+  },
   flour_all_purpose: {
     ru: 'Мука пшеничная|мука|муки|пшеничная мука',
     pl: 'Mąka pszenna|mąka|mąki|mąka pszenna typ 450',
@@ -646,38 +694,4 @@ export const NAMES = {
     de: 'Visitenkarte',
     es: 'Tarjeta de visita',
   },
-};
-
-/** Template names in ru, pl, de, es (en/uk live in src/data/seed/templates.json). */
-export const TEMPLATE_NAMES = {
-  cake: {
-    ru: 'Шоколадный торт',
-    pl: 'Tort czekoladowy',
-    de: 'Schokoladentorte',
-    es: 'Tarta de chocolate',
-  },
-  cupcakes: { ru: 'Капкейки', pl: 'Babeczki', de: 'Cupcakes', es: 'Cupcakes' },
-  cookies: { ru: 'Печенье', pl: 'Ciasteczka', de: 'Kekse', es: 'Galletas' },
-  cheesecake: { ru: 'Чизкейк', pl: 'Sernik', de: 'Käsekuchen', es: 'Tarta de queso' },
-  gingerbread: { ru: 'Пряники', pl: 'Pierniczki', de: 'Lebkuchen', es: 'Galletas de jengibre' },
-  candies: {
-    ru: 'Конфеты ручной работы (коробка 16 шт)',
-    pl: 'Ręcznie robione pralinki (pudełko 16 szt.)',
-    de: 'Handgemachte Pralinen (Schachtel mit 16)',
-    es: 'Bombones artesanales (caja de 16)',
-  },
-  soy_candle: { ru: 'Соевая свеча', pl: 'Świeca sojowa', de: 'Sojakerze', es: 'Vela de soja' },
-  soap: {
-    ru: 'Мыло из основы',
-    pl: 'Mydło z bazy',
-    de: 'Seife aus Seifenbasis',
-    es: 'Jabón de glicerina',
-  },
-  reed_diffuser: {
-    ru: 'Аромадиффузор',
-    pl: 'Dyfuzor zapachowy',
-    de: 'Raumduft-Diffusor',
-    es: 'Difusor de varillas',
-  },
-  blank: { ru: 'Новое изделие', pl: 'Nowy produkt', de: 'Neues Produkt', es: 'Producto nuevo' },
 };

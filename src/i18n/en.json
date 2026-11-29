@@ -104,18 +104,20 @@
     "pick": {
       "title": "What do you make?",
       "hint": "We’ll load typical ingredients and time. Quantities are examples — change them to yours later.",
-      "cakes": "Cakes & desserts",
-      "cookies": "Cookies",
-      "candles": "Candles",
-      "soap": "Soap",
-      "other": "Something else",
+      "groups": {
+        "desserts": "Cakes & desserts",
+        "baking": "Baking",
+        "kitchen": "Home kitchen",
+        "crafts": "Candles, soap & decor"
+      },
       "skip": "Skip — start with an empty product"
     },
     "prices": {
       "title": "Quick prices",
       "progress": "{{current}} of {{total}}",
       "question": "{{name}} — how much does a pack cost?",
-      "skipHint": "Don’t know right now? Skip — we’ll mark the result as not final."
+      "skipHint": "Don’t know right now? Skip — we’ll mark the result as not final.",
+      "addHint": "Something from your recipe missing? Add it — we’ll ask its price too."
     },
     "time": {
       "title": "Your time",

@@ -29,5 +29,29 @@ export function getTemplate(key: string): Template | undefined {
   return TEMPLATES.find((t) => t.key === key);
 }
 
-/** Onboarding cards "What do you make?" (TZ §6): each opens a template. */
-export const ONBOARDING_TEMPLATES = ['cake', 'cookies', 'soy_candle', 'soap', 'blank'] as const;
+/**
+ * "What do you make?" (TZ §6 step 2): every template except `blank` (the "skip" button), grouped
+ * so a cook finds theirs fast. Group titles: `onboarding.pick.groups.<key>`.
+ */
+export const TEMPLATE_GROUPS = [
+  {
+    key: 'desserts',
+    templates: ['cake', 'honey_cake', 'bento_cake', 'cheesecake', 'tiramisu', 'pavlova', 'candies'],
+  },
+  {
+    key: 'baking',
+    templates: [
+      'cupcakes',
+      'muffins',
+      'cookies',
+      'macarons',
+      'brownies',
+      'gingerbread',
+      'cinnamon_rolls',
+      'eclairs',
+      'bread',
+    ],
+  },
+  { key: 'kitchen', templates: ['varenyky', 'syrniki', 'pizza', 'granola'] },
+  { key: 'crafts', templates: ['soy_candle', 'soap', 'reed_diffuser'] },
+] as const;

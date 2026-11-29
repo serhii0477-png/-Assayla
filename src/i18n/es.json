@@ -104,18 +104,20 @@
     "pick": {
       "title": "¿Qué haces?",
       "hint": "Cargaremos ingredientes y tiempos típicos. Las cantidades son un ejemplo: cámbialas luego por las tuyas.",
-      "cakes": "Tartas y postres",
-      "cookies": "Galletas",
-      "candles": "Velas",
-      "soap": "Jabón",
-      "other": "Otra cosa",
+      "groups": {
+        "desserts": "Tartas y postres",
+        "baking": "Horneados",
+        "kitchen": "Cocina casera",
+        "crafts": "Velas, jabón y decoración"
+      },
       "skip": "Omitir: empezar con un producto vacío"
     },
     "prices": {
       "title": "Precios rápidos",
       "progress": "{{current}} de {{total}}",
       "question": "{{name}}: ¿cuánto cuesta el paquete?",
-      "skipHint": "¿No lo sabes ahora? Omítelo: marcaremos el resultado como provisional."
+      "skipHint": "¿No lo sabes ahora? Omítelo: marcaremos el resultado como provisional.",
+      "addHint": "¿Falta algo de tu receta? Añádelo y también te preguntaremos el precio."
     },
     "time": {
       "title": "Tu tiempo",

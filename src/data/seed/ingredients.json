@@ -1785,6 +1785,102 @@
     "usdaFdcIds": [173647]
   },
   {
+    "seedKey": "mascarpone",
+    "category": "food",
+    "names": {
+      "en": "Mascarpone",
+      "uk": "Маскарпоне",
+      "ru": "Маскарпоне",
+      "pl": "Mascarpone",
+      "de": "Mascarpone",
+      "es": "Mascarpone"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": [],
+      "ru": [],
+      "pl": [],
+      "de": [],
+      "es": []
+    },
+    "pack": {
+      "qty": "250",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "mozzarella",
+    "category": "food",
+    "names": {
+      "en": "Mozzarella",
+      "uk": "Моцарела",
+      "ru": "Моцарелла",
+      "pl": "Mozzarella",
+      "de": "Mozzarella",
+      "es": "Mozzarella"
+    },
+    "synonyms": {
+      "en": ["mozzarella cheese"],
+      "uk": ["моцарели", "моцарелла"],
+      "ru": ["моцареллы", "моцарела"],
+      "pl": ["mozzarelli"],
+      "de": [],
+      "es": []
+    },
+    "pack": {
+      "qty": "125",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "tomato_passata",
+    "category": "food",
+    "names": {
+      "en": "Tomato passata",
+      "uk": "Томатне пюре (пасата)",
+      "ru": "Томатное пюре (пассата)",
+      "pl": "Passata pomidorowa",
+      "de": "Passierte Tomaten",
+      "es": "Tomate triturado"
+    },
+    "synonyms": {
+      "en": ["passata", "tomato sauce", "crushed tomatoes", "tomato puree"],
+      "uk": ["пасата", "томатний соус", "томатне пюре", "томатного пюре"],
+      "ru": ["пассата", "томатный соус", "томатного пюре"],
+      "pl": ["passata", "przecier pomidorowy", "przecieru pomidorowego"],
+      "de": ["passata", "tomatenpassata", "tomatensoße"],
+      "es": ["passata", "salsa de tomate"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "ladyfingers",
+    "category": "food",
+    "names": {
+      "en": "Ladyfingers (savoiardi)",
+      "uk": "Печиво савоярді",
+      "ru": "Печенье савоярди",
+      "pl": "Biszkopty (savoiardi)",
+      "de": "Löffelbiskuits",
+      "es": "Bizcochos de soletilla"
+    },
+    "synonyms": {
+      "en": ["ladyfingers", "savoiardi", "sponge fingers"],
+      "uk": ["савоярді"],
+      "ru": ["савоярди", "дамские пальчики"],
+      "pl": ["biszkopty", "biszkoptów", "savoiardi"],
+      "de": ["löffelbiskuit", "savoiardi"],
+      "es": ["soletillas", "savoiardi"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    }
+  },
+  {
     "seedKey": "soy_wax",
     "category": "candle",
     "names": {
@@ -2692,6 +2788,102 @@
       "pl": ["wizytówki"],
       "de": [],
       "es": []
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "bento_box",
+    "category": "packaging",
+    "names": {
+      "en": "Bento cake box",
+      "uk": "Коробка для бенто-торта",
+      "ru": "Коробка для бенто-торта",
+      "pl": "Pudełko na tort bento",
+      "de": "Bento-Tortenbox",
+      "es": "Caja para tarta bento"
+    },
+    "synonyms": {
+      "en": ["bento box"],
+      "uk": ["бенто бокс", "бенто-бокс"],
+      "ru": ["бенто бокс"],
+      "pl": ["pudełko bento"],
+      "de": ["bento-box"],
+      "es": ["caja bento"]
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "pizza_box",
+    "category": "packaging",
+    "names": {
+      "en": "Pizza box",
+      "uk": "Коробка для піци",
+      "ru": "Коробка для пиццы",
+      "pl": "Karton na pizzę",
+      "de": "Pizzakarton",
+      "es": "Caja de pizza"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": [],
+      "ru": [],
+      "pl": ["pudełko na pizzę"],
+      "de": [],
+      "es": []
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "food_container",
+    "category": "packaging",
+    "names": {
+      "en": "Food container",
+      "uk": "Харчовий контейнер",
+      "ru": "Пищевой контейнер",
+      "pl": "Pojemnik na żywność",
+      "de": "Lebensmittelbehälter",
+      "es": "Envase para alimentos"
+    },
+    "synonyms": {
+      "en": ["container", "freezer container", "tub"],
+      "uk": ["контейнер", "контейнери"],
+      "ru": ["контейнер", "контейнеры"],
+      "pl": ["pojemnik", "pojemniki"],
+      "de": ["behälter", "frischhaltedose"],
+      "es": ["táper", "tupper", "envase"]
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "paper_bag",
+    "category": "packaging",
+    "names": {
+      "en": "Paper bag",
+      "uk": "Паперовий пакет",
+      "ru": "Бумажный пакет",
+      "pl": "Torba papierowa",
+      "de": "Papiertüte",
+      "es": "Bolsa de papel"
+    },
+    "synonyms": {
+      "en": ["bakery bag", "kraft bag"],
+      "uk": ["крафт-пакет", "пакет паперовий"],
+      "ru": ["крафт-пакет"],
+      "pl": ["torebka papierowa"],
+      "de": ["bäckertüte"],
+      "es": ["bolsa kraft"]
     },
     "pack": {
       "qty": "100",

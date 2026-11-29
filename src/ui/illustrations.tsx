@@ -7,6 +7,70 @@ import type { IllustrationName } from './look';
  * drawn in `currentColor` so they follow the theme. Decorative only (aria-hidden).
  */
 const PATHS: Record<IllustrationName, ReactNode> = {
+  macaron: (
+    <>
+      <path d="M11 27c0-8 9.5-13 21-13s21 5 21 13z" />
+      <path d="M14 27h36c2 0 3 2 3 4.5S52 36 50 36H14c-2 0-3-2-3-4.5S12 27 14 27Z" />
+      <path d="M11 36h42c0 8-9.5 13-21 13s-21-5-21-13Z" />
+      <path d="M20 20c2-1.5 4.5-2.3 7-2.6" />
+    </>
+  ),
+  bread: (
+    <>
+      <path d="M10 33c0-9 9.5-15 22-15s22 6 22 15c0 3-2 5-5 5v14H15V38c-3 0-5-2-5-5Z" />
+      <path d="M22 26l4 6M30 24l4 6M38 26l4 6" />
+    </>
+  ),
+  pizza: (
+    <>
+      <path d="M11 17c13.5-6.5 28.5-6.5 42 0L32 57Z" />
+      <path d="M14 23c11.5-5 24.5-5 36 0" />
+      <circle cx="27" cy="29" r="3" />
+      <circle cx="37" cy="31" r="3" />
+      <circle cx="31" cy="41" r="2.5" />
+    </>
+  ),
+  dumpling: (
+    <>
+      <path d="M6 50h52" />
+      <path d="M8 46a24 24 0 0 1 48 0Z" />
+      <path d="M14.1 39.5A19 19 0 0 1 49.9 39.5" />
+      <path d="M9.4 37.8l4.7 1.7M15 29l3.6 3.6M23.8 23.4l1.7 4.7M32 22v5M40.2 23.4l-1.7 4.7M49 29l-3.6 3.6M54.6 37.8l-4.7 1.7" />
+      <path d="M26 15c-2-2 2-4 0-6M38 15c-2-2 2-4 0-6" />
+    </>
+  ),
+  roll: (
+    <>
+      <circle cx="32" cy="33" r="21" />
+      <path d="M32 33c0-2.5 3.5-2.5 3.5 0 0 4.5-7 4.5-7 0 0-7 10.5-7 10.5 0 0 9.5-14 9.5-14 0 0-12 17.5-12 17.5 0 0 14-21 15-21 2" />
+    </>
+  ),
+  eclair: (
+    <>
+      <path d="M6 50h52" />
+      <path d="M8 37c0-5 4-8 9-8h30c5 0 9 3 9 8s-4 8-9 8H17c-5 0-9-3-9-8Z" />
+      <path d="M11 33c4-2 8 2 12 0s8 2 12 0 8 2 12 0 5 1 7 .5" />
+    </>
+  ),
+  brownie: (
+    <>
+      <path d="M13 28l10-9h28l-10 9z" />
+      <path d="M13 28h28v22H13z" />
+      <path d="M41 28l10-9v22l-10 9" />
+      <path d="M13 38h28" />
+      <path d="M22 23.5h.01M33 22h.01M44 23h.01" strokeWidth="3.5" />
+    </>
+  ),
+  pancakes: (
+    <>
+      <path d="M6 56h52" />
+      <ellipse cx="32" cy="24" rx="18" ry="5" />
+      <path d="M14 24v6c0 3 8 5 18 5s18-2 18-5v-6" />
+      <path d="M13 33.5v6c0 3 8.5 5 19 5s19-2 19-5v-6" />
+      <path d="M11 43v5c0 3 9.5 5.5 21 5.5s21-2.5 21-5.5v-5" />
+      <path d="M27 20c0-3 2.5-5 5-5s5 2 5 5" />
+    </>
+  ),
   cake: (
     <>
       <path d="M8 55h48" />

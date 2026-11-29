@@ -104,18 +104,20 @@
     "pick": {
       "title": "Co robisz?",
       "hint": "Wczytamy typowe składniki i czas. Ilości to przykład — później zmień je na swoje.",
-      "cakes": "Torty i desery",
-      "cookies": "Ciastka",
-      "candles": "Świece",
-      "soap": "Mydło",
-      "other": "Coś innego",
+      "groups": {
+        "desserts": "Torty i desery",
+        "baking": "Wypieki",
+        "kitchen": "Kuchnia domowa",
+        "crafts": "Świece, mydło, dekoracje"
+      },
       "skip": "Pomiń — zacznij od pustego produktu"
     },
     "prices": {
       "title": "Szybkie ceny",
       "progress": "{{current}} z {{total}}",
       "question": "{{name}} — ile kosztuje opakowanie?",
-      "skipHint": "Nie wiesz teraz? Pomiń — oznaczymy wynik jako nieostateczny."
+      "skipHint": "Nie wiesz teraz? Pomiń — oznaczymy wynik jako nieostateczny.",
+      "addHint": "Brakuje czegoś z twojego przepisu? Dodaj — o cenę też zapytamy."
     },
     "time": {
       "title": "Twój czas",

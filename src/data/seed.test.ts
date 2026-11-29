@@ -9,7 +9,7 @@ import {
   libraryItem,
   searchLibrary,
 } from './library';
-import { ONBOARDING_TEMPLATES, TEMPLATES, getTemplate } from './templates';
+import { TEMPLATE_GROUPS, TEMPLATES, getTemplate } from './templates';
 
 describe('ingredient library (TZ §9)', () => {
   it('has about 100 items with unique keys, en/uk names and no prices', () => {
@@ -95,19 +95,10 @@ describe('ingredient library (TZ §9)', () => {
 });
 
 describe('templates (TZ §7 feature 8)', () => {
-  it('has the 10 v1 templates', () => {
-    expect(TEMPLATES.map((t) => t.key)).toEqual([
-      'cake',
-      'cupcakes',
-      'cookies',
-      'cheesecake',
-      'gingerbread',
-      'candies',
-      'soy_candle',
-      'soap',
-      'reed_diffuser',
-      'blank',
-    ]);
+  it('has 23 product templates plus blank', () => {
+    expect(TEMPLATES).toHaveLength(24);
+    expect(TEMPLATES.at(-1)?.key).toBe('blank');
+    expect(new Set(TEMPLATES.map((t) => t.key)).size).toBe(TEMPLATES.length);
   });
 
   it('use only library ingredients, ≤ 8 items for quick price entry, no prices', () => {
@@ -123,8 +114,15 @@ describe('templates (TZ §7 feature 8)', () => {
     }
   });
 
-  it('onboarding cards point to existing templates', () => {
-    for (const key of ONBOARDING_TEMPLATES) expect(getTemplate(key)).toBeDefined();
+  it('"What do you make?" shows every template exactly once (blank is the skip button)', () => {
+    const shown = TEMPLATE_GROUPS.flatMap((g) => [...g.templates] as string[]);
+    expect(new Set(shown).size).toBe(shown.length);
+    for (const key of shown) expect(getTemplate(key), key).toBeDefined();
+    expect([...shown].sort()).toEqual(
+      TEMPLATES.map((t) => t.key)
+        .filter((k) => k !== 'blank')
+        .sort(),
+    );
     expect(getTemplate('missing')).toBeUndefined();
   });
 });

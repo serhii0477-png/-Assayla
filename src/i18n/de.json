@@ -104,18 +104,20 @@
     "pick": {
       "title": "Was stellst du her?",
       "hint": "Wir laden typische Zutaten und Zeiten. Die Mengen sind Beispiele — passe sie später an.",
-      "cakes": "Torten & Desserts",
-      "cookies": "Kekse",
-      "candles": "Kerzen",
-      "soap": "Seife",
-      "other": "Etwas anderes",
+      "groups": {
+        "desserts": "Torten & Desserts",
+        "baking": "Gebäck",
+        "kitchen": "Hausmannskost",
+        "crafts": "Kerzen, Seife & Deko"
+      },
       "skip": "Überspringen — mit leerem Produkt starten"
     },
     "prices": {
       "title": "Schnelle Preise",
       "progress": "{{current}} von {{total}}",
       "question": "{{name}} — was kostet eine Packung?",
-      "skipHint": "Gerade nicht zur Hand? Überspringen — wir markieren das Ergebnis als vorläufig."
+      "skipHint": "Gerade nicht zur Hand? Überspringen — wir markieren das Ergebnis als vorläufig.",
+      "addHint": "Fehlt etwas aus deinem Rezept? Füge es hinzu — wir fragen auch nach dem Preis."
     },
     "time": {
       "title": "Deine Zeit",

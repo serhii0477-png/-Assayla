@@ -180,7 +180,8 @@ Automated: `npm run verify` (incl. `i18n:check` for 6 locales), unit tests for p
 
 How to check by hand (`npm run dev`, phone size):
 
-1. Welcome → type a name → Start → pick a template: cards are pastel with pictures.
+1. Welcome → type a name → Start → "What do you make?" shows 4 groups with 23 pastel cards (e.g. Медовик, Бенто-торт, Вареники з сиром, Піца Маргарита).
+   1a. Pick «Домашній хліб» → "1 з 6" → «+ Додати складник» → type «50 г кунжуту» → Додати: the counter becomes "1 з 7", flour stays on screen; skip to the end — the last question is «Кунжут — скільки коштує пачка?».
 2. Finish the flow: the result shows the product picture over a peach price card, the "Where the money goes" bar with words and %, mint and lavender tiles.
 3. Save → Home: wordmark, «Привіт, {name}!», 2-column pastel cards with price and a heart with the margin.
 4. Settings → Appearance: switch Light / Dark / System — whole app changes at once; change the name — Home greeting changes.

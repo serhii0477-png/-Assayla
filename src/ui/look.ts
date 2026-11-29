@@ -10,7 +10,15 @@ export type IllustrationName =
   | 'candle'
   | 'soap'
   | 'diffuser'
-  | 'jar';
+  | 'jar'
+  | 'macaron'
+  | 'bread'
+  | 'pizza'
+  | 'dumpling'
+  | 'roll'
+  | 'eclair'
+  | 'brownie'
+  | 'pancakes';
 
 export type Tone = 'peach' | 'lavender' | 'mint' | 'butter' | 'rose' | 'sky';
 
@@ -33,6 +41,20 @@ const BY_TEMPLATE: Record<string, [IllustrationName, Tone]> = {
   soy_candle: ['candle', 'lavender'],
   soap: ['soap', 'mint'],
   reed_diffuser: ['diffuser', 'sky'],
+  honey_cake: ['cake', 'butter'],
+  bento_cake: ['cake', 'rose'],
+  tiramisu: ['slice', 'lavender'],
+  pavlova: ['cake', 'sky'],
+  macarons: ['macaron', 'rose'],
+  brownies: ['brownie', 'peach'],
+  muffins: ['cupcake', 'lavender'],
+  cinnamon_rolls: ['roll', 'butter'],
+  eclairs: ['eclair', 'lavender'],
+  bread: ['bread', 'butter'],
+  varenyky: ['dumpling', 'mint'],
+  syrniki: ['pancakes', 'peach'],
+  pizza: ['pizza', 'rose'],
+  granola: ['jar', 'mint'],
 };
 
 const BY_KIND: Record<string, [IllustrationName, Tone]> = {

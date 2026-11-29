@@ -486,6 +486,789 @@
     ]
   },
   {
+    "key": "honey_cake",
+    "names": {
+      "en": "Honey cake",
+      "uk": "Медовик",
+      "ru": "Медовик",
+      "pl": "Miodownik",
+      "de": "Honigtorte",
+      "es": "Tarta de miel"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "180",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "honey",
+        "qty": "120",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sour_cream",
+        "qty": "700",
+        "unit": "g"
+      },
+      {
+        "seedKey": "condensed_milk",
+        "qty": "380",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cake_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "bento_cake",
+    "names": {
+      "en": "Bento cake",
+      "uk": "Бенто-торт",
+      "ru": "Бенто-торт",
+      "pl": "Tort bento",
+      "de": "Bento-Torte",
+      "es": "Tarta bento"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "120",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "80",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "2",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "baking_powder",
+        "qty": "5",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cream_cheese",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "100",
+        "unit": "ml"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "bento_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "tiramisu",
+    "names": {
+      "en": "Tiramisu",
+      "uk": "Тірамісу",
+      "ru": "Тирамису",
+      "pl": "Tiramisu",
+      "de": "Tiramisu",
+      "es": "Tiramisú"
+    },
+    "kind": "food",
+    "yieldQty": "8",
+    "yieldUnit": "pcs",
+    "activeMinutes": "40",
+    "lines": [
+      {
+        "seedKey": "mascarpone",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "4",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "ladyfingers",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "instant_coffee",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cocoa",
+        "qty": "15",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "pavlova",
+    "names": {
+      "en": "Pavlova",
+      "uk": "Павлова",
+      "ru": "Павлова",
+      "pl": "Beza Pavlova",
+      "de": "Pavlova",
+      "es": "Pavlova"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "60",
+    "lines": [
+      {
+        "seedKey": "egg_white",
+        "qty": "4",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "220",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cornstarch",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "300",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "powdered_sugar",
+        "qty": "30",
+        "unit": "g"
+      },
+      {
+        "seedKey": "strawberries",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "blueberries",
+        "qty": "100",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cake_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "macarons",
+    "names": {
+      "en": "Macarons",
+      "uk": "Макаруни",
+      "ru": "Макаруны",
+      "pl": "Makaroniki",
+      "de": "Macarons",
+      "es": "Macarons"
+    },
+    "kind": "food",
+    "yieldQty": "24",
+    "yieldUnit": "pcs",
+    "activeMinutes": "150",
+    "lines": [
+      {
+        "seedKey": "flour_almond",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "powdered_sugar",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg_white",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "food_coloring",
+        "qty": "1",
+        "unit": "g"
+      },
+      {
+        "seedKey": "white_chocolate",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "60",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "gift_box",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ],
+    "packaging": []
+  },
+  {
+    "key": "brownies",
+    "names": {
+      "en": "Brownies",
+      "uk": "Брауні",
+      "ru": "Брауни",
+      "pl": "Brownie",
+      "de": "Brownies",
+      "es": "Brownies"
+    },
+    "kind": "food",
+    "yieldQty": "12",
+    "yieldUnit": "pcs",
+    "activeMinutes": "60",
+    "lines": [
+      {
+        "seedKey": "dark_chocolate",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "80",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cocoa",
+        "qty": "30",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cookie_bag",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "muffins",
+    "names": {
+      "en": "Blueberry muffins",
+      "uk": "Мафіни з лохиною",
+      "ru": "Маффины с голубикой",
+      "pl": "Muffiny z borówkami",
+      "de": "Heidelbeer-Muffins",
+      "es": "Muffins de arándanos"
+    },
+    "kind": "food",
+    "yieldQty": "12",
+    "yieldUnit": "pcs",
+    "activeMinutes": "60",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "250",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "200",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "2",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sunflower_oil",
+        "qty": "100",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "baking_powder",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "blueberries",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cupcake_liners",
+        "qty": "12",
+        "unit": "pcs"
+      }
+    ],
+    "packaging": []
+  },
+  {
+    "key": "cinnamon_rolls",
+    "names": {
+      "en": "Cinnamon rolls",
+      "uk": "Булочки з корицею",
+      "ru": "Булочки с корицей",
+      "pl": "Cynamonki",
+      "de": "Zimtschnecken",
+      "es": "Rollos de canela"
+    },
+    "kind": "food",
+    "yieldQty": "12",
+    "yieldUnit": "pcs",
+    "activeMinutes": "150",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "250",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "yeast_dry",
+        "qty": "11",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cinnamon",
+        "qty": "15",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cream_cheese",
+        "qty": "150",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "paper_bag",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "eclairs",
+    "names": {
+      "en": "Éclairs",
+      "uk": "Еклери",
+      "ru": "Эклеры",
+      "pl": "Eklery",
+      "de": "Eclairs",
+      "es": "Éclairs"
+    },
+    "kind": "food",
+    "yieldQty": "20",
+    "yieldUnit": "pcs",
+    "activeMinutes": "120",
+    "lines": [
+      {
+        "seedKey": "butter",
+        "qty": "120",
+        "unit": "g"
+      },
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "5",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "500",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cornstarch",
+        "qty": "40",
+        "unit": "g"
+      },
+      {
+        "seedKey": "dark_chocolate",
+        "qty": "100",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cookie_bag",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "bread",
+    "names": {
+      "en": "Homemade bread",
+      "uk": "Домашній хліб",
+      "ru": "Домашний хлеб",
+      "pl": "Domowy chleb",
+      "de": "Selbstgebackenes Brot",
+      "es": "Pan casero"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "40",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "yeast_dry",
+        "qty": "7",
+        "unit": "g"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sunflower_oil",
+        "qty": "20",
+        "unit": "ml"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "paper_bag",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "varenyky",
+    "names": {
+      "en": "Varenyky with cottage cheese",
+      "uk": "Вареники з сиром",
+      "ru": "Вареники с творогом",
+      "pl": "Pierogi z twarogiem",
+      "de": "Wareniki mit Quark",
+      "es": "Varenyky de requesón"
+    },
+    "kind": "food",
+    "yieldQty": "1.5",
+    "yieldUnit": "kg",
+    "activeMinutes": "120",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "2",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "5",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cottage_cheese",
+        "qty": "800",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "60",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "syrniki",
+    "names": {
+      "en": "Syrniki (cottage cheese pancakes)",
+      "uk": "Сирники",
+      "ru": "Сырники",
+      "pl": "Racuchy serowe (syrniki)",
+      "de": "Syrniki (Quarkpfannkuchen)",
+      "es": "Syrniki (tortitas de requesón)"
+    },
+    "kind": "food",
+    "yieldQty": "20",
+    "yieldUnit": "pcs",
+    "activeMinutes": "60",
+    "lines": [
+      {
+        "seedKey": "cottage_cheese",
+        "qty": "1000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "2",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "80",
+        "unit": "g"
+      },
+      {
+        "seedKey": "vanilla_sugar",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sunflower_oil",
+        "qty": "50",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "food_container",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ],
+    "packaging": []
+  },
+  {
+    "key": "pizza",
+    "names": {
+      "en": "Pizza Margherita",
+      "uk": "Піца Маргарита",
+      "ru": "Пицца Маргарита",
+      "pl": "Pizza Margherita",
+      "de": "Pizza Margherita",
+      "es": "Pizza margarita"
+    },
+    "kind": "food",
+    "yieldQty": "2",
+    "yieldUnit": "pcs",
+    "activeMinutes": "60",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "yeast_dry",
+        "qty": "7",
+        "unit": "g"
+      },
+      {
+        "seedKey": "olive_oil",
+        "qty": "30",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "tomato_passata",
+        "qty": "250",
+        "unit": "g"
+      },
+      {
+        "seedKey": "mozzarella",
+        "qty": "250",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "pizza_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "granola",
+    "names": {
+      "en": "Granola (jar)",
+      "uk": "Гранола (банка)",
+      "ru": "Гранола (банка)",
+      "pl": "Granola (słoik)",
+      "de": "Granola (Glas)",
+      "es": "Granola (tarro)"
+    },
+    "kind": "food",
+    "yieldQty": "4",
+    "yieldUnit": "pcs",
+    "activeMinutes": "40",
+    "lines": [
+      {
+        "seedKey": "oats",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "honey",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "coconut_oil",
+        "qty": "60",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "almonds",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "raisins",
+        "qty": "80",
+        "unit": "g"
+      },
+      {
+        "seedKey": "coconut_flakes",
+        "qty": "50",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "jar_with_lid",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sticker_label",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
     "key": "blank",
     "names": {
       "en": "New product",

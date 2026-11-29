@@ -34,3 +34,6 @@ Thumbs.db
 # owner's working files
 /*.docx
 /TZ_Assayla.md
+
+# Local APK copies for testing on a phone
+/builds/
