@@ -1,0 +1,45 @@
+{
+  "app": {
+    "tagline": "Price it right"
+  },
+  "shell": {
+    "home": {
+      "title": "Know what your work is really worth",
+      "subtitle": "Skeleton build (M0). Calculations arrive in M1.",
+      "productCount_one": "{{count}} product",
+      "productCount_other": "{{count}} products"
+    }
+  },
+  "settings": {
+    "language": {
+      "label": "Language",
+      "en": "English",
+      "uk": "Українська"
+    },
+    "theme": {
+      "label": "Theme",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "design": {
+    "preview": {
+      "title": "Design preview",
+      "hint": "Approved look: Plum accent. Status colours are reserved for margin.",
+      "unitCost": "Cost per item",
+      "unitCostHint": "Everything one item costs you: ingredients, packaging, energy and your time.",
+      "recommendedPrice": "Recommended price",
+      "recommendedPriceHint": "The price that keeps your target margin after paying for your work.",
+      "hourlyPay": "Your real hourly pay",
+      "hourlyPayHint": "What you actually earn per hour at your current price.",
+      "primaryAction": "Save product",
+      "secondaryAction": "Change"
+    }
+  },
+  "status": {
+    "loss": "Losing money",
+    "caution": "Careful",
+    "good": "Good"
+  }
+}

@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens (see docs/DESIGN.md).
+ * Raw values live in CSS variables so light/dark swap without touching components.
+ * Red / amber / green are reserved for margin statuses and never used as the accent.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Neutrals — warm "kitchen" palette */
+  --bg: #fbf8f4;
+  --surface: #ffffff;
+  --surface-2: #f4efe8;
+  --text: #2b2520;
+  --text-muted: #6b625a;
+  --border: #e7e0d8;
+
+  /* Accent — "Plum" (approved by owner 2026-11-29) */
+  --accent: #7b3f8f;
+  --accent-strong: #64307a;
+  --accent-soft: #f3e9f6;
+  --on-accent: #ffffff;
+
+  /* Statuses (reserved) */
+  --good: #1e6b3a;
+  --good-soft: #e3f3e8;
+  --caution: #8a5a00;
+  --caution-soft: #fff1d6;
+  --danger: #b3261e;
+  --danger-soft: #fde7e5;
+
+  --focus-ring: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #171411;
+    --surface: #221e1a;
+    --surface-2: #2c2722;
+    --text: #f3eee8;
+    --text-muted: #b5aaa0;
+    --border: #3a332d;
+    --accent: #c9a0dc;
+    --accent-strong: #dcbde9;
+    --accent-soft: #3a2a42;
+    --on-accent: #1d1220;
+    --good: #7fd69b;
+    --good-soft: #1d3325;
+    --caution: #f5c46b;
+    --caution-soft: #3a2e14;
+    --danger: #ffb4ab;
+    --danger-soft: #42201d;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #171411;
+  --surface: #221e1a;
+  --surface-2: #2c2722;
+  --text: #f3eee8;
+  --text-muted: #b5aaa0;
+  --border: #3a332d;
+  --accent: #c9a0dc;
+  --accent-strong: #dcbde9;
+  --accent-soft: #3a2a42;
+  --on-accent: #1d1220;
+  --good: #7fd69b;
+  --good-soft: #1d3325;
+  --caution: #f5c46b;
+  --caution-soft: #3a2e14;
+  --danger: #ffb4ab;
+  --danger-soft: #42201d;
+}
+
+/* Expose tokens to Tailwind utilities: bg-surface, text-muted, border-border, bg-accent, text-good, … */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-caution: var(--caution);
+  --color-caution-soft: var(--caution-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --radius-card: 1rem; /* 16 dp */
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+  --text-result: 2.75rem; /* 44 sp, ≥ 40 sp required for result numbers */
+  --text-result--line-height: 1.1;
+}
+
+html {
+  font-size: 100%; /* respect system font scale; base 16 px */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

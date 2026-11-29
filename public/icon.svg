@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Placeholder mark (M0): a coin with a scale beam. Final icon is chosen by the owner. -->
+  <circle cx="32" cy="32" r="30" fill="#7B3F8F"/>
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#F3E9F6" stroke-width="3"/>
+  <path d="M18 27h28M32 19v26M24 45h16" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M18 27l-5 9h10zM46 27l-5 9h10z" fill="#FFFFFF"/>
+</svg>
