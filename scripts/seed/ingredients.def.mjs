@@ -648,6 +648,42 @@ export const INGREDIENTS = [
     pack: [1000, 'ml'],
     density: C(173647, '1 liter'),
   },
+  // ── Food: savoury & dessert extras (bought by weight; no density needed) ──
+  {
+    key: 'mascarpone',
+    cat: 'food',
+    en: 'Mascarpone',
+    uk: 'Маскарпоне',
+    syn: { en: [], uk: [] },
+    pack: [250, 'g'],
+  },
+  {
+    key: 'mozzarella',
+    cat: 'food',
+    en: 'Mozzarella',
+    uk: 'Моцарела',
+    syn: { en: ['mozzarella cheese'], uk: ['моцарели', 'моцарелла'] },
+    pack: [125, 'g'],
+  },
+  {
+    key: 'tomato_passata',
+    cat: 'food',
+    en: 'Tomato passata',
+    uk: 'Томатне пюре (пасата)',
+    syn: {
+      en: ['passata', 'tomato sauce', 'crushed tomatoes', 'tomato puree'],
+      uk: ['пасата', 'томатний соус', 'томатне пюре', 'томатного пюре'],
+    },
+    pack: [500, 'g'],
+  },
+  {
+    key: 'ladyfingers',
+    cat: 'food',
+    en: 'Ladyfingers (savoiardi)',
+    uk: 'Печиво савоярді',
+    syn: { en: ['ladyfingers', 'savoiardi', 'sponge fingers'], uk: ['савоярді'] },
+    pack: [200, 'g'],
+  },
 
   // ── Candles ──
   {
@@ -971,6 +1007,38 @@ export const INGREDIENTS = [
     en: 'Business card',
     uk: 'Візитка',
     syn: { en: ['card'], uk: ['візитки', 'візиток'] },
+    pack: [100, 'pcs'],
+  },
+  {
+    key: 'bento_box',
+    cat: 'packaging',
+    en: 'Bento cake box',
+    uk: 'Коробка для бенто-торта',
+    syn: { en: ['bento box'], uk: ['бенто бокс', 'бенто-бокс'] },
+    pack: [50, 'pcs'],
+  },
+  {
+    key: 'pizza_box',
+    cat: 'packaging',
+    en: 'Pizza box',
+    uk: 'Коробка для піци',
+    syn: { en: [], uk: [] },
+    pack: [50, 'pcs'],
+  },
+  {
+    key: 'food_container',
+    cat: 'packaging',
+    en: 'Food container',
+    uk: 'Харчовий контейнер',
+    syn: { en: ['container', 'freezer container', 'tub'], uk: ['контейнер', 'контейнери'] },
+    pack: [50, 'pcs'],
+  },
+  {
+    key: 'paper_bag',
+    cat: 'packaging',
+    en: 'Paper bag',
+    uk: 'Паперовий пакет',
+    syn: { en: ['bakery bag', 'kraft bag'], uk: ['крафт-пакет', 'пакет паперовий'] },
     pack: [100, 'pcs'],
   },
 ];

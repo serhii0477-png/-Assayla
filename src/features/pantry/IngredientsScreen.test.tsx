@@ -110,7 +110,7 @@ describe('Ingredients & price impact (M5)', () => {
     await user.click(within(sheet).getByRole('button', { name: 'Close' }));
     // Home: the two products not updated still show "Prices changed".
     await user.click(screen.getByRole('link', { name: 'Products' }));
-    await screen.findByRole('heading', { name: 'Products' });
+    await screen.findByRole('heading', { name: 'Hi!' });
     await waitFor(() => expect(screen.getAllByText('Prices changed')).toHaveLength(2));
   });
 

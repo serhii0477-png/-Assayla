@@ -19,7 +19,7 @@ async function quickProduct(
 ) {
   await page.goto('/');
   await page.getByRole('button', { name: t.start }).click();
-  await page.getByRole('button', { name: t.pick }).click();
+  await page.getByRole('button', { name: t.pick, exact: true }).click();
   // Skip all prices; the card can still be made (with the recommended price).
   const timeHeading = page.getByRole('heading', { name: t.time });
   for (let i = 0; i < 10 && !(await timeHeading.isVisible()); i++) {
@@ -39,7 +39,7 @@ function pngSize(file: string): { width: number; height: number } {
 test('uk: share a card as PNG and PDF; long name is not cut', async ({ page }) => {
   await quickProduct(page, {
     start: 'Почати',
-    pick: 'Торти й десерти',
+    pick: 'Шоколадний торт',
     skip: 'Пропустити',
     time: 'Ваш час',
     show: 'Показати результат',

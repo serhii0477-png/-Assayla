@@ -1,0 +1,543 @@
+{
+  "app": {
+    "tagline": "Cena bez straty"
+  },
+  "settings": {
+    "language": {
+      "label": "Język",
+      "en": "English",
+      "uk": "Українська",
+      "ru": "Русский",
+      "pl": "Polski",
+      "de": "Deutsch",
+      "es": "Español"
+    },
+    "theme": {
+      "label": "Motyw",
+      "system": "Jak w systemie",
+      "light": "Jasny",
+      "dark": "Ciemny"
+    },
+    "currency": {
+      "label": "Waluta",
+      "popular": "Popularne",
+      "all": "Wszystkie waluty",
+      "hint": "Zmiana waluty zmienia tylko symbol — kwoty nie są przeliczane."
+    },
+    "units": {
+      "label": "System miar",
+      "metric": "Metryczny",
+      "us": "USA",
+      "uk": "Brytyjski"
+    },
+    "profile": {
+      "title": "Twoje liczby",
+      "targetMargin": "Docelowa marża",
+      "targetMarginHint": "Część ceny, która zostaje Ci jako zysk po wszystkich kosztach i zapłacie za Twoją pracę.",
+      "hiddenTime": "Ukryty czas",
+      "hiddenTimeHint": "Dodatkowy czas na zakupy, sprzątanie i wiadomości — dodawany do każdego nowego produktu.",
+      "name": "Twoje imię"
+    },
+    "appearance": {
+      "title": "Wygląd"
+    }
+  },
+  "status": {
+    "loss": "Na minusie",
+    "caution": "Uwaga",
+    "good": "Dobrze"
+  },
+  "channels": {
+    "preset": {
+      "direct": "Sprzedaż bezpośrednia",
+      "marketplace": "Marketplace",
+      "delivery": "Dostawa"
+    }
+  },
+  "backup": {
+    "title": "Kopia zapasowa",
+    "hint": "Twoje dane są tylko na tym urządzeniu. Co jakiś czas zapisz kopię do pliku.",
+    "export": "Zapisz kopię do pliku",
+    "import": "Przywróć z pliku",
+    "exported": "Plik kopii zapasowej zapisany.",
+    "restored": "Dane przywrócone z pliku.",
+    "confirm": {
+      "title": "Zastąpić wszystkie dane zawartością pliku?",
+      "body": "W pliku: produkty — {{recipes}}, składniki — {{ingredients}}. Wszystko, co jest teraz na urządzeniu, zostanie zastąpione.",
+      "apply": "Zastąp moje dane",
+      "cancel": "Anuluj"
+    },
+    "error": {
+      "invalid_json": "To nie jest plik kopii Assayla. Nic nie zmieniono.",
+      "invalid_format": "Plik jest uszkodzony lub niepełny. Nic nie zmieniono.",
+      "newer_version": "Ta kopia została zrobiona nowszą wersją Assayla. Zaktualizuj aplikację i spróbuj ponownie.",
+      "file_too_large": "Plik jest za duży jak na kopię Assayla. Nic nie zmieniono."
+    }
+  },
+  "common": {
+    "back": "Wstecz",
+    "next": "Dalej",
+    "skip": "Pomiń",
+    "done": "Gotowe",
+    "cancel": "Anuluj",
+    "gotIt": "Rozumiem",
+    "undo": "Cofnij",
+    "close": "Zamknij"
+  },
+  "nav": {
+    "label": "Główne sekcje",
+    "products": "Produkty",
+    "ingredients": "Składniki",
+    "settings": "Ustawienia"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Sprawdź, ile naprawdę jest warta Twoja praca",
+      "body": "W 3 minuty: prawdziwy koszt produktu, cena bez straty i ile naprawdę zarabiasz w godzinę. Bez rejestracji — dane zostają na tym urządzeniu.",
+      "detected": "{{language}} · {{currency}} · {{units}}",
+      "change": "Zmień",
+      "changeTitle": "Język, waluta, miary",
+      "start": "Zaczynamy",
+      "nameLabel": "Jak mamy się do Ciebie zwracać? (opcjonalnie)",
+      "nameHint": "Napisz tak, jak lubisz, by się do Ciebie zwracano."
+    },
+    "pick": {
+      "title": "Co robisz?",
+      "hint": "Wczytamy typowe składniki i czas. Ilości to przykład — później zmień je na swoje.",
+      "groups": {
+        "desserts": "Torty i desery",
+        "baking": "Wypieki",
+        "kitchen": "Kuchnia domowa",
+        "crafts": "Świece, mydło, dekoracje"
+      },
+      "skip": "Pomiń — zacznij od pustego produktu"
+    },
+    "prices": {
+      "title": "Szybkie ceny",
+      "progress": "{{current}} z {{total}}",
+      "question": "{{name}} — ile kosztuje opakowanie?",
+      "skipHint": "Nie wiesz teraz? Pomiń — oznaczymy wynik jako nieostateczny.",
+      "addHint": "Brakuje czegoś z twojego przepisu? Dodaj — o cenę też zapytamy."
+    },
+    "time": {
+      "title": "Twój czas",
+      "minutes": "Minuty pracy na partię",
+      "minutesHint": "Tylko aktywny czas: mieszanie, dekorowanie, pakowanie. Dodajemy {{pct}}% na zakupy, sprzątanie i wiadomości.",
+      "rate": "Ile chcesz zarabiać na godzinę",
+      "rateHint": "Ile powinna przynosić godzina Twojej pracy — co najmniej tyle, co w zwykłej pracy.",
+      "submit": "Pokaż wynik"
+    }
+  },
+  "result": {
+    "perUnit": "Liczby dotyczą jednej sztuki. Z partii wychodzi {{count}} {{unit}}.",
+    "unitCost": "Koszt jednej sztuki",
+    "unitCostHint": "Wszystko, ile kosztuje Cię jedna sztuka: składniki, opakowanie, energia i Twój czas.",
+    "recommendedPrice": "Zalecana cena",
+    "recommendedPriceDraft": "Zalecana cena (nieostateczna)",
+    "recommendedPriceHint": "Zachowuje marżę {{margin}}% po opłaceniu Twojej pracy. Marża = zysk ÷ cena.",
+    "hourlyPay": "Twoja prawdziwa stawka godzinowa",
+    "hourlyPayAtRecommended": "Stawka godzinowa przy zalecanej cenie",
+    "hourlyPayHint": "Ile naprawdę zarabiasz za godzinę pracy po wszystkich kosztach.",
+    "currentPrice": "Twoja obecna cena",
+    "currentPriceHint": "Ile klienci płacą Ci teraz za jedną sztukę.",
+    "margin": "Marża {{value}}",
+    "verdict": {
+      "loss": "Przy {{price}} pracujesz na minusie.",
+      "caution": "Przy {{price}} zarabiasz, ale mniej niż cel {{target}}%.",
+      "good": "Przy {{price}} cena jest zdrowa."
+    },
+    "hourlyBelowRate": "Twoja godzina kosztuje więcej, niż zarabiasz.",
+    "enterCurrentPrice": "Wpisz swoją obecną cenę — pokażemy, ile naprawdę zarabiasz na godzinę.",
+    "enterMissingPrices": "Uzupełnij brakujące ceny",
+    "save": "Zapisz produkt",
+    "incomplete": {
+      "title": "Cena nie jest jeszcze ostateczna",
+      "missing": "Brak ceny dla: {{names}}."
+    },
+    "breakdown": {
+      "title": "Na co idą pieniądze",
+      "ingredients": "Składniki",
+      "packaging": "Opakowanie",
+      "time": "Twój czas",
+      "extras": "Inne"
+    }
+  },
+  "issues": {
+    "missing_price": "{{name}}: brak ceny.",
+    "needs_density": "Nie wiem, ile waży szklanka lub łyżka „{{name}}” — uzupełnij w Składnikach.",
+    "needs_piece_weight": "Nie wiem, ile waży jedna sztuka „{{name}}” — uzupełnij w Składnikach.",
+    "missing_ingredient": "Jeden składnik został usunięty — usuń go z produktu.",
+    "missing_subrecipe": "Część tego produktu została usunięta.",
+    "subrecipe_unit_mismatch": "Część produktu ma jednostkę niezgodną z jej partią.",
+    "subrecipe_invalid": "Części tego produktu nie da się policzyć."
+  },
+  "errors": {
+    "number": "Wpisz liczbę, np. 12,50",
+    "positive": "Wpisz liczbę większą od 0",
+    "calc": {
+      "invalid_yield": "Wielkość partii musi być większa od 0.",
+      "cycle": "Produkt nie może zawierać samego siebie.",
+      "recipe_not_found": "Tego produktu już nie ma.",
+      "margin_fee_too_high": "Marża plus prowizja nie może wynosić 100% lub więcej — zmniejsz jedno z nich."
+    },
+    "range": "Wpisz liczbę od {{min}} do {{max}}"
+  },
+  "home": {
+    "title": "Produkty",
+    "newProduct": "Nowy produkt",
+    "hint": "Zmień cenę składnika — i zobacz, jak zmieni się zysk.",
+    "hintAction": "Otwórz składniki",
+    "empty": {
+      "title": "Nie ma jeszcze produktów",
+      "body": "Dodaj pierwszy produkt — to zajmie około 3 minut."
+    },
+    "card": {
+      "cost": "Koszt {{value}}",
+      "price": "Cena {{value}}",
+      "recommended": "Zalecana {{value}}",
+      "incomplete": "Nieostateczne",
+      "pricesChanged": "Ceny się zmieniły",
+      "margin": "Marża {{value}}"
+    },
+    "count_one": "{{count}} produkt",
+    "count_other": "{{count}} produktu",
+    "greeting": "Cześć, {{name}}!",
+    "greetingNoName": "Cześć!",
+    "count_few": "{{count}} produkty",
+    "count_many": "{{count}} produktów"
+  },
+  "pantry": {
+    "title": "Składniki",
+    "pack": {
+      "qty": "Ile w opakowaniu",
+      "unit": "Jednostka",
+      "price": "Cena opakowania",
+      "priceHint": "Cena całego opakowania, jak na paragonie."
+    },
+    "noPrice": "Brak ceny",
+    "empty": {
+      "title": "Nie ma jeszcze składników",
+      "body": "Pojawią się tutaj, gdy dodasz produkt."
+    },
+    "search": "Szukaj składników",
+    "nothingFound": "Nic nie znaleziono.",
+    "sort": {
+      "label": "Sortowanie",
+      "name": "Według nazwy",
+      "stale": "Dawno nieaktualizowane"
+    },
+    "updated": "zaktualizowano {{when}}",
+    "perBasis": "= {{price}} za {{basis}}",
+    "perBasisShort": "{{price}} / {{basis}}",
+    "basis": {
+      "kg": "kg",
+      "l": "l",
+      "pcs": "szt."
+    },
+    "updatePrices": "Zaktualizuj ceny",
+    "deleted": "Usunięto „{{name}}”",
+    "delete": "Usuń składnik",
+    "usedIn_one": "Używany w {{count}} produkcie: {{names}}.",
+    "usedIn_other": "Używany w {{count}} produktu: {{names}}.",
+    "unused": "Nieużywany w żadnym produkcie.",
+    "weights": {
+      "hint": "Potrzebne tylko, gdy przepis podaje szklanki, łyżki lub sztuki, a kupujesz na wagę.",
+      "cup": "Ile waży szklanka ({{ml}} ml)?",
+      "piece": "Ile waży jedna sztuka?",
+      "library": "Zwykle: {{value}} g (USDA) — w przybliżeniu, zmień, jeśli u Ciebie jest inaczej."
+    },
+    "history": {
+      "title": "Historia cen (za {{basis}})",
+      "chart": "Cena zmieniła się z {{first}} na {{last}}",
+      "pro": "Historia cen (Pro)"
+    },
+    "flow": {
+      "title": "Aktualizacja cen",
+      "was": "Było {{price}} za {{qty}} {{unit}}, {{when}}",
+      "same": "Ta sama cena",
+      "finish": "Zakończ",
+      "done": "Ceny zapisane."
+    },
+    "usedIn_few": "Używany w {{count}} produktach: {{names}}.",
+    "usedIn_many": "Używany w {{count}} produktach: {{names}}."
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "l": "l",
+    "oz": "oz",
+    "lb": "lb",
+    "fl_oz": "fl oz",
+    "cup": "szklanka",
+    "tbsp": "łyżka",
+    "tsp": "łyżeczka",
+    "pcs": "szt.",
+    "min": "min",
+    "hour": "godz."
+  },
+  "editor": {
+    "sections": {
+      "lines": "Skład",
+      "packaging": "Opakowanie",
+      "time": "Praca i czas",
+      "costs": "Koszty",
+      "channel": "Kanał sprzedaży",
+      "whatIf": "Co, jeśli?"
+    },
+    "packagingHint": "Opakowanie liczone na jedną sztukę: pudełko, wstążka, naklejka.",
+    "emptyLines": "Na razie nic tu nie ma.",
+    "addIngredient": "Dodaj składnik",
+    "addPackaging": "Dodaj opakowanie",
+    "addCustom": "Dodaj własną pozycję",
+    "add": {
+      "title": "Dodaj składnik",
+      "packagingTitle": "Dodaj opakowanie",
+      "label": "Napisz tak, jak byś powiedział(a)",
+      "placeholder": "300 g mąki",
+      "packagingPlaceholder": "1 pudełko na tort",
+      "hint": "Ilość, jednostka i nazwa, np. „2 szklanki cukru” albo „3 jajka”.",
+      "suggestions": "Podpowiedzi",
+      "manual": "Nie udało się odczytać — uzupełnij tutaj:",
+      "qty": "Ilość",
+      "name": "Nazwa",
+      "newIngredient": "Nowy składnik — wpisz cenę opakowania teraz albo później.",
+      "submit": "Dodaj"
+    },
+    "line": {
+      "missing": "Usunięty składnik",
+      "noPrice": "brak ceny",
+      "remove": "Usuń z produktu",
+      "removed": "Pozycja usunięta",
+      "ingredientNote": "To sam składnik — zmiany dotyczą wszystkich produktów, w których występuje.",
+      "packPrice": "Cena opakowania ({{qty}} {{unit}})",
+      "waste": "Straty",
+      "wasteHint": "Skórka, resztki na ściankach, ścinki — część, za którą płacisz, a której nie używasz."
+    },
+    "custom": {
+      "label": "Nazwa",
+      "placeholder": "Dekoracja, paliwo na dowóz…",
+      "costPerBatch": "Koszt na partię",
+      "costPerUnit": "Koszt na sztukę"
+    },
+    "time": {
+      "name": "Nazwa produktu",
+      "yield": "Z partii wychodzi",
+      "yieldHint": "Ile sztuk daje jedna partia.",
+      "rate": "Stawka godzinowa dla tego produktu",
+      "rateHint": "Zostaw puste, by obowiązywała Twoja zwykła stawka ({{rate}})."
+    },
+    "costs": {
+      "hiddenShort": "ukryte {{value}}",
+      "hiddenShare": "Ukryte koszty = {{value}} kosztu ({{sum}} na partię)",
+      "checklist": "O czym zapomniałeś/aś?",
+      "packaging": "Opakowanie",
+      "packagingHint": "Pudełka, torebki, wstążki, naklejki.",
+      "packagingRemoved": "Opakowanie usunięte",
+      "utilities": "Energia, gaz, woda",
+      "utilitiesField": "Energia, gaz, woda na partię",
+      "utilitiesHint": "Piekarnik, kuchenka, ciepła woda na jedną partię.",
+      "delivery": "Dostawa",
+      "deliveryField": "Koszt dostawy na sztukę",
+      "fees": "Prowizja platformy",
+      "feesHint": "Wybierz kanał sprzedaży i wpisz jego prowizję.",
+      "losses": "Straty i inne koszty ogólne",
+      "lossesField": "Straty i koszty ogólne, % składników",
+      "lossesHint": "Zepsute partie, próbne wypieki, drobne materiały.",
+      "hiddenTime": "Zakupy i sprzątanie (+{{pct}}% czasu)",
+      "hiddenTimeHint": "Czas poza kuchnią to też praca."
+    },
+    "channel": {
+      "none": "Bez prowizji (sprzedaż bezpośrednia)",
+      "hint": "Gdzie głównie sprzedajesz ten produkt. Prowizja jest wliczona w zalecaną cenę.",
+      "fee": "{{pct}}% + {{fixed}}",
+      "editFees": "Prowizja",
+      "feePct": "Prowizja, %",
+      "feePctHint": "Część ceny, którą zatrzymuje platforma.",
+      "feeFixed": "Stała opłata za zamówienie",
+      "feeFixedHint": "Kwota od każdej sprzedaży, jeśli jest.",
+      "compare": "Porównaj kanały (Pro)",
+      "compareTitle": "Kanały obok siebie",
+      "compareAtCurrent": "Zysk i marża przy Twojej obecnej cenie {{price}}.",
+      "compareAtRecommended": "Zysk i marża przy zalecanej cenie każdego kanału.",
+      "colPrice": "Zalecana",
+      "colProfit": "Zysk",
+      "colMargin": "Marża"
+    },
+    "whatIf": {
+      "hint": "Wypróbuj zmiany — nic się nie zapisuje.",
+      "discount": "Rabat dla klienta",
+      "ingredientPrices": "Ceny składników",
+      "batch": "Wielkość partii",
+      "now": "Teraz",
+      "then": "Wtedy",
+      "price": "Cena",
+      "profit": "Zysk na sztuce",
+      "margin": "Marża",
+      "hourly": "Stawka godzinowa",
+      "batchProfit": "Zysk na partii",
+      "noPrice": "Najpierw wpisz obecną cenę lub popraw obliczenia.",
+      "reset": "Resetuj"
+    },
+    "scale": {
+      "title": "Zrób więcej",
+      "factor": "Ile partii",
+      "factorHint": "To {{units}} {{unit}}.",
+      "packs_one": "{{count}} opakowanie",
+      "packs_other": "{{count}} opakowania",
+      "total": "Razem: {{value}}",
+      "incomplete": "Brakuje niektórych cen — suma nie jest ostateczna.",
+      "copy": "Kopiuj listę zakupów",
+      "copied": "Lista zakupów skopiowana",
+      "textTitle": "{{name}} × {{factor}} ({{units}} {{unit}}):",
+      "packs_few": "{{count}} opakowania",
+      "packs_many": "{{count}} opakowań"
+    },
+    "margin": {
+      "label": "Docelowa marża",
+      "fromSettings": "Jak w ustawieniach. Przesuń, by ustawić tylko dla tego produktu.",
+      "custom": "Tylko dla tego produktu (w ustawieniach: {{value}}%)."
+    },
+    "summary": {
+      "price": "Zalecana",
+      "hourly": "Za godzinę",
+      "hourlyAtRecommended": "Za godzinę*"
+    },
+    "menu": {
+      "open": "Więcej działań",
+      "duplicate": "Duplikuj",
+      "scale": "Zrób więcej i lista zakupów",
+      "delete": "Usuń",
+      "copyName": "{{name}} (kopia)",
+      "deleted": "Usunięto „{{name}}”"
+    },
+    "alert": {
+      "text": "Ceny składników się zmieniły: koszt {{before}} → {{now}}"
+    },
+    "sub": {
+      "add": "Dodaj część (Pro)",
+      "title": "Dodaj część",
+      "hint": "Inny produkt użyty w tym — np. krem w torcie. Jego koszt i praca są liczone.",
+      "none": "Brak innych produktów. Najpierw utwórz część (np. „Krem”) jako osobny produkt.",
+      "batch": "Partia: {{qty}} {{unit}}",
+      "lineName": "{{name}} (część)"
+    }
+  },
+  "impact": {
+    "title": "Wpływ zmiany cen",
+    "hint_one": "Zmiana dotyczy {{count}} produktu.",
+    "hint_other": "Zmiana dotyczy {{count}} produktu.",
+    "cost": "Koszt {{before}} → {{after}}",
+    "margin": "Marża {{before}} →",
+    "newPrice": "Cena dla marży {{margin}}%: {{price}}",
+    "updatePrice": "Ustaw cenę {{price}}",
+    "updated": "Cena zaktualizowana",
+    "apply_one": "Zastosuj nową cenę",
+    "apply_other": "Zastosuj nowe ceny ({{count}})",
+    "hint_few": "Zmiana dotyczy {{count}} produktów.",
+    "hint_many": "Zmiana dotyczy {{count}} produktów.",
+    "apply_few": "Zastosuj nowe ceny ({{count}})",
+    "apply_many": "Zastosuj nowe ceny ({{count}})"
+  },
+  "card": {
+    "open": "Udostępnij kartę",
+    "title": "Karta dla klienta",
+    "sharePng": "Udostępnij obrazek",
+    "pdf": "PDF",
+    "working": "Przygotowujemy…",
+    "saved": "Karta zapisana w „Pobranych”",
+    "error": "Nie udało się utworzyć karty. Spróbuj ponownie.",
+    "photoError": "Nie udało się odczytać tego obrazu. Spróbuj innego.",
+    "priceDraft": "Brakuje niektórych cen składników — cena na karcie nie jest ostateczna.",
+    "template": "Styl",
+    "templates": {
+      "classic": "Klasyczny",
+      "minimal": "Minimalistyczny",
+      "bold": "Wyrazisty"
+    },
+    "show": "Co pokazać",
+    "showPrice": "Cenę",
+    "showIngredients": "Skład",
+    "showWeight": "Wagę lub rozmiar",
+    "weightText": "Waga lub rozmiar, np. „1,2 kg” albo „pudełko 12 szt.”",
+    "description": "Krótki opis (opcjonalnie)",
+    "addPhoto": "Dodaj zdjęcie",
+    "replacePhoto": "Zmień zdjęcie",
+    "removePhoto": "Usuń zdjęcie",
+    "labels": {
+      "ingredients": "Skład",
+      "weight": "Waga",
+      "watermark": "zrobione w Assayla"
+    },
+    "brand": {
+      "title": "Twoja marka",
+      "hint": "Widoczne na każdej karcie: Twoja nazwa, kontakt i logo.",
+      "name": "Nazwa marki lub Twoje imię",
+      "contact": "Kontakt (telefon, @konto, strona)",
+      "addLogo": "Dodaj logo",
+      "replaceLogo": "Zmień logo",
+      "removeLogo": "Usuń logo"
+    },
+    "removeMark": "Usuń znak Assayla"
+  },
+  "paywall": {
+    "title": "Znaj swoją cenę dla każdego produktu",
+    "reason": {
+      "product_limit": "Za darmo — do 3 produktów",
+      "card_no_mark": "Karty bez znaku Assayla są w Pro",
+      "card_pdf": "Karty w PDF są w Pro",
+      "card_logo": "Własne logo na kartach jest w Pro",
+      "price_list": "Cenniki są w Pro",
+      "subrecipes": "Części takie jak krem czy nadzienie są w Pro",
+      "channel_compare": "Porównanie kanałów jest w Pro",
+      "price_history": "Historia cen jest w Pro",
+      "soft_offer": "Masz już wycenione 3 produkty — super!",
+      "settings": "Assayla Pro"
+    },
+    "benefits": {
+      "products": "Nieograniczona liczba produktów i części w nich (krem, nadzienie, ciasto)",
+      "insights": "Porównanie kanałów sprzedaży obok siebie i historia cen składników",
+      "cards": "Karty bez znaku, z Twoim logo, w PDF — oraz cenniki"
+    },
+    "demo": "Tryb demo: płatność nie jest pobierana. Prawdziwe zakupy działają w aplikacji na Androida.",
+    "loading": "Wczytujemy plany…",
+    "offline": "Brak połączenia ze sklepem. Sprawdź internet i spróbuj ponownie.",
+    "plans": "Plany",
+    "period": {
+      "month": "Miesięcznie",
+      "year": "Rocznie",
+      "lifetime": "Na zawsze"
+    },
+    "best": "Najkorzystniej",
+    "trial_one": "{{count}} dzień za darmo, potem cena obok",
+    "trial_other": "{{count}} dnia za darmo, potem cena obok",
+    "tryFree": "Wypróbuj za darmo",
+    "subscribe": "Kup Pro",
+    "freeForever": "Podstawowe obliczenia zawsze są darmowe.",
+    "restore": "Przywróć zakupy",
+    "terms": "Regulamin",
+    "privacy": "Prywatność",
+    "welcome": "Pro jest włączone. Dziękujemy!",
+    "restored": "Zakupy przywrócone — Pro jest włączone.",
+    "nothingToRestore": "Nie znaleziono zakupów dla tego konta.",
+    "error": "Zakup się nie udał. Nic nie zostało pobrane. Spróbuj ponownie.",
+    "trial_few": "{{count}} dni za darmo, potem cena obok",
+    "trial_many": "{{count}} dni za darmo, potem cena obok"
+  },
+  "pro": {
+    "free": "Plan darmowy",
+    "active": "Pro jest włączone",
+    "freeHint": "Do 3 produktów; pełne obliczenia zawsze za darmo.",
+    "activeHint": "Ostatnie sprawdzenie w sklepie: {{date}}. Bez sieci działa 7 dni.",
+    "upgrade": "Zobacz Pro",
+    "version": "Wersja {{version}}",
+    "debug": "Test: Pro włączone",
+    "debugHint": "Widoczne tylko w wersji demo (bez prawdziwych płatności)."
+  },
+  "priceList": {
+    "open": "Cennik",
+    "title": "Cennik",
+    "titleBrand": "{{name}} — ceny",
+    "hint": "Do {{max}} produktów. Odznacz te, których nie chcesz pokazywać."
+  }
+}

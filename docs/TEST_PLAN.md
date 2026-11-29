@@ -173,3 +173,17 @@ Install the debug build on your phone without Play: download `assayla-debug-apk`
 ```powershell
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
+
+## Design v3 "Pastel" + languages
+
+Automated: `npm run verify` (incl. `i18n:check` for 6 locales), unit tests for parser in all 6 languages with the real library (`src/data/parser-languages.test.ts`), plurals for ru/pl/de/es, `costShares`, greeting by name, language select; e2e first-minutes now enters a name and expects «Привіт, Оксано!».
+
+How to check by hand (`npm run dev`, phone size):
+
+1. Welcome → type a name → Start → "What do you make?" shows 4 groups with 23 pastel cards (e.g. Медовик, Бенто-торт, Вареники з сиром, Піца Маргарита).
+   1a. Pick «Домашній хліб» → "1 з 6" → «+ Додати складник» → type «50 г кунжуту» → Додати: the counter becomes "1 з 7", flour stays on screen; skip to the end — the last question is «Кунжут — скільки коштує пачка?».
+2. Finish the flow: the result shows the product picture over a peach price card, the "Where the money goes" bar with words and %, mint and lavender tiles.
+3. Save → Home: wordmark, «Привіт, {name}!», 2-column pastel cards with price and a heart with the margin.
+4. Settings → Appearance: switch Light / Dark / System — whole app changes at once; change the name — Home greeting changes.
+5. Settings → Language: try each of the 6 languages; texts, number format and ingredient names change; type an ingredient line in that language in the product editor ("2 EL Zucker", "300 g de harina", "200 g mąki", "300 г муки").
+6. Android: new launcher icon (price tag), themed icon on Android 13+ (long-press home → Wallpaper & style → Themed icons), splash shows the tag.

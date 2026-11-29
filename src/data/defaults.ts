@@ -1,4 +1,4 @@
-import type { Language } from '../config';
+import { FALLBACK_LANGUAGE, isLanguage, type Language } from '../config';
 import type { ChannelPreset, ChannelRecord, SettingsRecord } from './schema';
 
 const EURO_REGIONS = new Set([
@@ -39,9 +39,18 @@ const REGION_CURRENCY: Record<string, string> = {
   NO: 'NOK',
   CH: 'CHF',
   MD: 'MDL',
+  MX: 'MXN',
+  AR: 'ARS',
+  CO: 'COP',
+  CL: 'CLP',
+  PE: 'PEN',
+  KZ: 'KZT',
+  GE: 'GEL',
+  RU: 'RUB',
+  BY: 'BYN',
 };
 
-const LANGUAGE_CURRENCY: Record<string, string> = { uk: 'UAH', pl: 'PLN' };
+const LANGUAGE_CURRENCY: Record<string, string> = { uk: 'UAH', pl: 'PLN', de: 'EUR', es: 'EUR' };
 
 function parseLocale(locale: string): { language: string; region: string | undefined } {
   try {
@@ -69,7 +78,7 @@ export function localeDefaults(locale: string): {
     currency,
     unitSystem,
     cupMl: unitSystem === 'us' ? '240' : '250', // TZ §4: 250 metric, 240 US
-    language: language === 'uk' ? 'uk' : 'en',
+    language: isLanguage(language) ? language : FALLBACK_LANGUAGE,
   };
 }
 

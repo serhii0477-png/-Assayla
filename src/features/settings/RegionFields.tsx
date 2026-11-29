@@ -1,7 +1,7 @@
 import { useId, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage, useLocale, useRepos, useSettings } from '../../app/hooks';
-import { SUPPORTED_LANGUAGES, type Language } from '../../config';
+import { isLanguage, SUPPORTED_LANGUAGES, type Language } from '../../config';
 import type { SettingsRecord } from '../../data';
 import { changeLanguage } from '../../i18n';
 import { currencyOptions } from '../../ui/format';
@@ -18,6 +18,7 @@ export function RegionFields() {
   const settings = useSettings();
   const repos = useRepos();
   const currencyId = useId();
+  const languageId = useId();
   const options = useMemo(() => {
     const all = currencyOptions(locale);
     const popular = POPULAR.map((c) => all.find((o) => o.code === c)).filter(
@@ -42,15 +43,25 @@ export function RegionFields() {
 
   return (
     <div className="flex flex-col gap-4">
-      <SegmentedControl<Language>
-        label={t('settings.language.label')}
-        value={lang}
-        options={SUPPORTED_LANGUAGES.map((value) => ({
-          value,
-          label: t(`settings.language.${value}`),
-        }))}
-        onChange={setLanguage}
-      />
+      <div className="flex flex-col gap-1">
+        <label htmlFor={languageId} className="text-sm font-medium text-muted">
+          {t('settings.language.label')}
+        </label>
+        <select
+          id={languageId}
+          value={lang}
+          onChange={(e) => {
+            if (isLanguage(e.target.value)) setLanguage(e.target.value);
+          }}
+          className="min-h-12 rounded-xl border border-border bg-surface px-3 text-base"
+        >
+          {SUPPORTED_LANGUAGES.map((value) => (
+            <option key={value} value={value} lang={value}>
+              {t(`settings.language.${value}`)}
+            </option>
+          ))}
+        </select>
+      </div>
 
       <div className="flex flex-col gap-1">
         <label htmlFor={currencyId} className="text-sm font-medium text-muted">

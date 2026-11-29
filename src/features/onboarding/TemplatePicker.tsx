@@ -1,64 +1,38 @@
-import {
-  Cake,
-  Cookie,
-  Droplets,
-  Flame,
-  Gift,
-  type LucideIcon,
-  MoreHorizontal,
-  Sparkles,
-} from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { useLanguage, useRepos, useSettings } from '../../app/hooks';
 import { useProGate } from '../../app/pro';
 import { FREE_LIMITS } from '../../config';
-import { getTemplate } from '../../data';
+import { getTemplate, TEMPLATE_GROUPS } from '../../data';
 import { analytics } from '../../services/analytics';
 import { Button } from '../../ui/Button';
+import { Illustration } from '../../ui/illustrations';
+import { productLook, TONE_BG } from '../../ui/look';
 import { Screen } from '../../ui/Screen';
 
-interface Choice {
-  key: string; // template key
-  /** Category label; without it the template's own name is shown. */
-  labelKey?: string;
-  Icon: LucideIcon;
-}
-
-/** "What do you make?" cards (TZ §6 step 2). */
-const MAIN: Choice[] = [
-  { key: 'cake', labelKey: 'onboarding.pick.cakes', Icon: Cake },
-  { key: 'cookies', labelKey: 'onboarding.pick.cookies', Icon: Cookie },
-  { key: 'soy_candle', labelKey: 'onboarding.pick.candles', Icon: Flame },
-  { key: 'soap', labelKey: 'onboarding.pick.soap', Icon: Droplets },
-];
-
-const MORE: Choice[] = [
-  { key: 'cupcakes', Icon: Cake },
-  { key: 'cheesecake', Icon: Cake },
-  { key: 'gingerbread', Icon: Cookie },
-  { key: 'candies', Icon: Gift },
-  { key: 'reed_diffuser', Icon: Sparkles },
-];
-
-function ChoiceCard({ choice, onPick }: { choice: Choice; onPick: (key: string) => void }) {
-  const { t } = useTranslation();
+function ChoiceCard({ templateKey, onPick }: { templateKey: string; onPick: () => void }) {
   const lang = useLanguage();
-  const label = choice.labelKey ? t(choice.labelKey) : getTemplate(choice.key)?.names[lang];
-  const { Icon } = choice;
+  const template = getTemplate(templateKey);
+  if (!template) return null;
+  const look = productLook({ templateKey, kind: template.kind });
   return (
     <button
       type="button"
-      onClick={() => onPick(choice.key)}
-      className="flex min-h-24 flex-col items-start justify-between gap-2 rounded-card border border-border bg-surface p-4 text-left text-base font-semibold hover:border-accent"
+      onClick={onPick}
+      className={[
+        'flex min-h-28 flex-col items-center justify-center gap-1.5 rounded-card p-3 text-center text-base leading-snug font-extrabold shadow-card',
+        'transition-transform hover:-translate-y-0.5',
+        TONE_BG[look.tone],
+      ].join(' ')}
     >
-      <Icon aria-hidden="true" className="text-accent" size={28} />
-      {label}
+      <Illustration name={look.illustration} size={48} className="text-text" />
+      {template.names[lang]}
     </button>
   );
 }
 
+/** "What do you make?" (TZ §6 step 2): one tap creates a product from a template. */
 export function TemplatePicker() {
   const { t } = useTranslation();
   const [, navigate] = useLocation();
@@ -66,7 +40,6 @@ export function TemplatePicker() {
   const repos = useRepos();
   const settings = useSettings();
   const gate = useProGate();
-  const [more, setMore] = useState(false);
   const [busy, setBusy] = useState(false);
 
   async function pick(templateKey: string) {
@@ -101,24 +74,22 @@ export function TemplatePicker() {
       }
     >
       <p className="text-muted">{t('onboarding.pick.hint')}</p>
-      <div className="grid grid-cols-2 gap-3">
-        {MAIN.map((c) => (
-          <ChoiceCard key={c.key} choice={c} onPick={(k) => void pick(k)} />
-        ))}
-        {more ? null : (
-          <button
-            type="button"
-            onClick={() => setMore(true)}
-            className="flex min-h-24 flex-col items-start justify-between gap-2 rounded-card border border-dashed border-border p-4 text-left text-base font-semibold"
-          >
-            <MoreHorizontal aria-hidden="true" className="text-accent" size={28} />
-            {t('onboarding.pick.other')}
-          </button>
-        )}
-        {more
-          ? MORE.map((c) => <ChoiceCard key={c.key} choice={c} onPick={(k) => void pick(k)} />)
-          : null}
-      </div>
+      {TEMPLATE_GROUPS.map((group) => (
+        <section
+          key={group.key}
+          aria-labelledby={`pick-${group.key}`}
+          className="flex flex-col gap-2"
+        >
+          <h2 id={`pick-${group.key}`} className="pt-1 text-lg font-extrabold">
+            {t(`onboarding.pick.groups.${group.key}`)}
+          </h2>
+          <div className="grid grid-cols-2 gap-3">
+            {group.templates.map((key) => (
+              <ChoiceCard key={key} templateKey={key} onPick={() => void pick(key)} />
+            ))}
+          </div>
+        </section>
+      ))}
     </Screen>
   );
 }

@@ -212,6 +212,15 @@ describe('channels & settings', () => {
     const s = await repo.settings.update({ hourlyRate: '200', targetMarginPct: 35 });
     expect(s).toMatchObject({ hourlyRate: '200', targetMarginPct: 35, currency: 'UAH' });
   });
+
+  it('settings update with undefined clears an optional field (draft after saving)', async () => {
+    await repo.settings.update({ draftRecipeId: 'abc', userName: 'Anna' });
+    const s = await repo.settings.update({ draftRecipeId: undefined });
+    expect(s.draftRecipeId).toBeUndefined();
+    expect('draftRecipeId' in s).toBe(false);
+    expect((await repo.settings.get())?.draftRecipeId).toBeUndefined();
+    expect(s.userName).toBe('Anna');
+  });
 });
 
 describe('end to end with the engine', () => {

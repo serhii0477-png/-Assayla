@@ -9,6 +9,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INGREDIENTS } from './ingredients.def.mjs';
+import { NAMES } from './ingredients.i18n.mjs';
+
+const EXTRA_LANGS = ['ru', 'pl', 'de', 'es'];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const csvDir = process.argv[2];
@@ -111,6 +114,14 @@ for (const def of INGREDIENTS) {
     synonyms: { en: def.syn.en, uk: def.syn.uk },
     pack: { qty: String(def.pack[0]), unit: def.pack[1] },
   };
+  const tr = NAMES[def.key];
+  if (!tr) throw new Error(`no ru/pl/de/es names for ${def.key}`);
+  for (const lng of EXTRA_LANGS) {
+    const [name, ...syn] = (tr[lng] ?? '').split('|').map((x) => x.trim());
+    if (!name) throw new Error(`no ${lng} name for ${def.key}`);
+    item.names[lng] = name;
+    item.synonyms[lng] = syn;
+  }
   const sources = [];
   if (def.density) {
     const p = findPortion(def.density, def.key);

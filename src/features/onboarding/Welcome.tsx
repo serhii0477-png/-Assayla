@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
-import { useLocale, useSettings } from '../../app/hooks';
+import { useLocale, useRepos, useSettings } from '../../app/hooks';
 import { APP_NAME } from '../../config';
+import { AutosaveText } from '../../ui/AutosaveFields';
 import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
 import { Sheet } from '../../ui/Sheet';
@@ -14,6 +15,7 @@ export function Welcome() {
   const [, navigate] = useLocation();
   const settings = useSettings();
   const locale = useLocale();
+  const repos = useRepos();
   const [sheet, setSheet] = useState(false);
 
   return (
@@ -27,10 +29,22 @@ export function Welcome() {
       <div className="flex flex-1 flex-col justify-center gap-6 py-8">
         <img src="/icon.svg" alt="" width={72} height={72} className="h-18 w-18" />
         <div className="flex flex-col gap-2">
-          <p className="text-sm font-semibold text-accent">{APP_NAME}</p>
-          <h1 className="text-3xl leading-tight font-bold">{t('onboarding.welcome.title')}</h1>
+          <p className="text-base font-black text-accent">{APP_NAME}</p>
+          <h1 className="text-3xl leading-tight font-extrabold">{t('onboarding.welcome.title')}</h1>
           <p className="text-lg text-muted">{t('onboarding.welcome.body')}</p>
         </div>
+
+        {settings ? (
+          <AutosaveText
+            key={`name-${settings.userName ?? ''}`}
+            label={t('onboarding.welcome.nameLabel')}
+            initial={settings.userName ?? ''}
+            maxLength={40}
+            allowEmpty
+            autoComplete="given-name"
+            onSave={(v) => void repos.settings.update({ userName: v })}
+          />
+        ) : null}
 
         {settings ? (
           <div className="flex flex-wrap items-center gap-x-2 rounded-card bg-surface-2 p-4">

@@ -192,7 +192,7 @@ describe('Product editor (M4)', () => {
 
     await user.click(screen.getByRole('button', { name: 'More actions' }));
     await user.click(screen.getByRole('button', { name: 'Delete' }));
-    expect(await screen.findByRole('heading', { name: 'Products' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Hi!' })).toBeInTheDocument();
     expect(await getDb().recipes.count()).toBe(1);
     await user.click(await screen.findByRole('button', { name: 'Undo' }));
     await waitFor(async () => expect(await getDb().recipes.count()).toBe(2));

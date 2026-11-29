@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Rounded, friendly type with Cyrillic and Latin Extended (pl, de, es); self-hosted, works offline. */
+@import '@fontsource-variable/nunito/wght.css';
 
 /*
  * Design tokens (see docs/DESIGN.md).
@@ -9,21 +11,34 @@
 :root {
   color-scheme: light;
 
-  /* Neutrals — warm "kitchen" palette */
-  --bg: #fbf8f4;
-  --surface: #ffffff;
-  --surface-2: #f4efe8;
-  --text: #2b2520;
-  --text-muted: #6b625a;
-  --border: #e7e0d8;
+  /* Neutrals — "Pastel" (variant 3, approved by owner 2026-11-29): peach cream + deep plum */
+  --bg: #fcefe7;
+  --surface: #fff9f5;
+  --surface-2: #f8e4d9;
+  --text: #3f1f37;
+  --text-muted: #765a6c;
+  --border: #edd5c9;
 
-  /* Accent — "Plum" (approved by owner 2026-11-29) */
+  /* Primary — deep plum pill buttons (one per screen) */
+  --primary: #4a2342;
+  --primary-strong: #36182f;
+  --on-primary: #ffffff;
+  /* Accent — plum for links, selection and small highlights */
   --accent: #7b3f8f;
   --accent-strong: #64307a;
-  --accent-soft: #f3e9f6;
+  --accent-soft: #f4e2ec;
   --on-accent: #ffffff;
 
-  /* Statuses (reserved) */
+  /* Pastel tones for product cards and result tiles (never carry status meaning) */
+  --peach: #ffd8c4;
+  --lavender: #e4ddf6;
+  --mint: #d5ecdc;
+  --butter: #f9eecb;
+  --rose: #f9d9e2;
+  --sky: #d7e9f4;
+  --sparkle: #ee9f7c;
+
+  /* Statuses (reserved; always shown with a word and an icon) */
   --good: #1e6b3a;
   --good-soft: #e3f3e8;
   --caution: #8a5a00;
@@ -31,7 +46,8 @@
   --danger: #b3261e;
   --danger-soft: #fde7e5;
 
-  --focus-ring: var(--accent);
+  --focus-ring: #7b3f8f;
+  --card-shadow: 0 6px 18px -8px rgb(74 35 66 / 0.22);
 
   /*
    * System bar insets. On Android (edge-to-edge) Capacitor's SystemBars injects
@@ -46,43 +62,68 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #171411;
-    --surface: #221e1a;
-    --surface-2: #2c2722;
-    --text: #f3eee8;
-    --text-muted: #b5aaa0;
-    --border: #3a332d;
-    --accent: #c9a0dc;
-    --accent-strong: #dcbde9;
-    --accent-soft: #3a2a42;
-    --on-accent: #1d1220;
+    --bg: #1d1419;
+    --surface: #281d23;
+    --surface-2: #33262d;
+    --text: #f8ebf1;
+    --text-muted: #c6afbd;
+    --border: #46353e;
+    --primary: #ffc9b0;
+    --primary-strong: #ffdccb;
+    --on-primary: #2b1424;
+    --accent: #f4b9d6;
+    --accent-strong: #fad3e6;
+    --accent-soft: #3d2a35;
+    --on-accent: #2b1424;
+    --peach: #4b2f28;
+    --lavender: #352f4c;
+    --mint: #243c2f;
+    --butter: #3e3624;
+    --rose: #48283a;
+    --sky: #233846;
+    --sparkle: #ffc9b0;
+    --sparkle: #ffc9b0;
     --good: #7fd69b;
     --good-soft: #1d3325;
     --caution: #f5c46b;
     --caution-soft: #3a2e14;
     --danger: #ffb4ab;
     --danger-soft: #42201d;
+    --focus-ring: #f4b9d6;
+    --card-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.6);
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #171411;
-  --surface: #221e1a;
-  --surface-2: #2c2722;
-  --text: #f3eee8;
-  --text-muted: #b5aaa0;
-  --border: #3a332d;
-  --accent: #c9a0dc;
-  --accent-strong: #dcbde9;
-  --accent-soft: #3a2a42;
-  --on-accent: #1d1220;
+  --bg: #1d1419;
+  --surface: #281d23;
+  --surface-2: #33262d;
+  --text: #f8ebf1;
+  --text-muted: #c6afbd;
+  --border: #46353e;
+  --primary: #ffc9b0;
+  --primary-strong: #ffdccb;
+  --on-primary: #2b1424;
+  --accent: #f4b9d6;
+  --accent-strong: #fad3e6;
+  --accent-soft: #3d2a35;
+  --on-accent: #2b1424;
+  --peach: #4b2f28;
+  --lavender: #352f4c;
+  --mint: #243c2f;
+  --butter: #3e3624;
+  --rose: #48283a;
+  --sky: #233846;
+  --sparkle: #ffc9b0;
   --good: #7fd69b;
   --good-soft: #1d3325;
   --caution: #f5c46b;
   --caution-soft: #3a2e14;
   --danger: #ffb4ab;
   --danger-soft: #42201d;
+  --focus-ring: #f4b9d6;
+  --card-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.6);
 }
 
 /* Expose tokens to Tailwind utilities: bg-surface, text-muted, border-border, bg-accent, text-good, … */
@@ -96,6 +137,16 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-on-primary: var(--on-primary);
+  --color-peach: var(--peach);
+  --color-lavender: var(--lavender);
+  --color-mint: var(--mint);
+  --color-butter: var(--butter);
+  --color-rose: var(--rose);
+  --color-sky: var(--sky);
+  --color-sparkle: var(--sparkle);
   --color-on-accent: var(--on-accent);
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);
@@ -104,9 +155,10 @@
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
 
-  --radius-card: 1rem; /* 16 dp */
+  --radius-card: 1.25rem; /* 20 dp */
+  --shadow-card: var(--card-shadow);
   --font-sans:
-    system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+    'Nunito Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
   --text-result: 2.75rem; /* 44 sp, ≥ 40 sp required for result numbers */
   --text-result--line-height: 1.1;
 }

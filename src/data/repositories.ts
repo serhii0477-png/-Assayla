@@ -67,6 +67,10 @@ export function settingsRepo(db: AssaylaDB) {
         const current = await db.settings.get('app');
         if (!current) throw new RecordNotFoundError('settings', 'app');
         const next: SettingsRecord = { ...current, ...compact(patch), updatedAt: now() };
+        // `undefined` in the patch clears an optional field (e.g. draftRecipeId after saving).
+        for (const [k, v] of Object.entries(patch)) {
+          if (v === undefined) delete (next as Record<string, unknown>)[k];
+        }
         await db.settings.put(next);
         return next;
       });

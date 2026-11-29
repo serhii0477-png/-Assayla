@@ -106,7 +106,7 @@ describe('Free limits and paywall (M7)', () => {
     await user.click(await screen.findByRole('button', { name: 'New product' }));
     await user.click(await screen.findByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog', { name: /Know your price/ })).toBeNull();
-    expect(screen.getByRole('heading', { name: 'Products' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Hi!' })).toBeInTheDocument();
     expect(await screen.findAllByRole('link', { name: /cake|Cookies/i })).toHaveLength(3);
   });
 

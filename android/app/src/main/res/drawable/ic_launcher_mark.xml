@@ -1,25 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Assayla mark (owner-approved concept 1): coin + balance beam. 108dp adaptive canvas. -->
+<!--
+  Assayla mark (owner-approved variant 3, 2026-11-29): peach price tag with a heart and sparkles.
+  108dp adaptive canvas; everything stays inside the 66dp safe circle.
+  Same geometry: public/icon.svg and scripts/android/icons.mjs.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- coin ring -->
+    <!-- sparkles -->
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="3.5"
-        android:pathData="M54,27a27,27 0,1 1,0 54a27,27 0,1 1,0 -54z" />
-    <!-- beam, post and base -->
+        android:fillColor="#A9D4B5"
+        android:pathData="M77,31Q77,37 83,37Q77,37 77,43Q77,37 71,37Q77,37 77,31Z" />
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="4.5"
-        android:strokeLineCap="round"
-        android:pathData="M37,48L71,48M54,40L54,69M45,69L63,69" />
-    <!-- pans -->
+        android:fillColor="#C9BFF0"
+        android:pathData="M84,44Q84,47 87,47Q84,47 84,50Q84,47 81,47Q84,47 84,44Z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M37,48L31,59L43,59ZM71,48L65,59L77,59Z" />
+        android:fillColor="#A9D4B5"
+        android:pathData="M30,68Q30,73 35,73Q30,73 30,78Q30,73 25,73Q30,73 30,68Z" />
+    <path
+        android:fillColor="#C9BFF0"
+        android:pathData="M39,77Q39,80 42,80Q39,80 39,83Q39,80 36,80Q39,80 39,77Z" />
+    <group
+        android:pivotX="54"
+        android:pivotY="57"
+        android:rotation="-32">
+        <!-- string loop -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#4A2342"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round"
+            android:pathData="M54,42C54,33 50,27 46,27C42,27 41,32 44,35C46,37 50,38 53,39" />
+        <!-- tag -->
+        <path
+            android:fillColor="#FFD3BA"
+            android:strokeColor="#4A2342"
+            android:strokeWidth="3"
+            android:strokeLineJoin="round"
+            android:pathData="M46,34L62,34L70,44L70,77Q70,80 67,80L41,80Q38,80 38,77L38,44Z" />
+        <!-- eyelet -->
+        <path
+            android:fillColor="#FFF9F5"
+            android:strokeColor="#4A2342"
+            android:strokeWidth="2.4"
+            android:pathData="M54,39.5a3.5,3.5 0,1 1,0 7a3.5,3.5 0,1 1,0 -7z" />
+        <!-- heart -->
+        <path
+            android:fillColor="#4A2342"
+            android:pathData="M54,70C47,65.5 46,62 46,60C46,57.6 47.9,56 50,56C51.7,56 53.2,57 54,58.4C54.8,57 56.3,56 58,56C60.1,56 62,57.6 62,60C62,62 61,65.5 54,70Z" />
+    </group>
 </vector>

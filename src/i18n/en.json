@@ -6,7 +6,11 @@
     "language": {
       "label": "Language",
       "en": "English",
-      "uk": "Українська"
+      "uk": "Українська",
+      "ru": "Русский",
+      "pl": "Polski",
+      "de": "Deutsch",
+      "es": "Español"
     },
     "theme": {
       "label": "Theme",
@@ -31,7 +35,11 @@
       "targetMargin": "Target margin",
       "targetMarginHint": "Share of the price that stays with you as profit after all costs and your pay.",
       "hiddenTime": "Hidden time",
-      "hiddenTimeHint": "Extra time for shopping, cleaning and messages, added to every new product."
+      "hiddenTimeHint": "Extra time for shopping, cleaning and messages, added to every new product.",
+      "name": "Your name"
+    },
+    "appearance": {
+      "title": "Appearance"
     }
   },
   "status": {
@@ -89,23 +97,27 @@
       "detected": "{{language}} · {{currency}} · {{units}}",
       "change": "Change",
       "changeTitle": "Language, currency, units",
-      "start": "Start"
+      "start": "Start",
+      "nameLabel": "What should we call you? (optional)",
+      "nameHint": "Write it the way you like to be greeted."
     },
     "pick": {
       "title": "What do you make?",
       "hint": "We’ll load typical ingredients and time. Quantities are examples — change them to yours later.",
-      "cakes": "Cakes & desserts",
-      "cookies": "Cookies",
-      "candles": "Candles",
-      "soap": "Soap",
-      "other": "Something else",
+      "groups": {
+        "desserts": "Cakes & desserts",
+        "baking": "Baking",
+        "kitchen": "Home kitchen",
+        "crafts": "Candles, soap & decor"
+      },
       "skip": "Skip — start with an empty product"
     },
     "prices": {
       "title": "Quick prices",
       "progress": "{{current}} of {{total}}",
       "question": "{{name}} — how much does a pack cost?",
-      "skipHint": "Don’t know right now? Skip — we’ll mark the result as not final."
+      "skipHint": "Don’t know right now? Skip — we’ll mark the result as not final.",
+      "addHint": "Something from your recipe missing? Add it — we’ll ask its price too."
     },
     "time": {
       "title": "Your time",
@@ -141,6 +153,13 @@
     "incomplete": {
       "title": "The price is not final yet",
       "missing": "No price for: {{names}}."
+    },
+    "breakdown": {
+      "title": "Where the money goes",
+      "ingredients": "Ingredients",
+      "packaging": "Packaging",
+      "time": "Your time",
+      "extras": "Extras"
     }
   },
   "issues": {
@@ -177,10 +196,13 @@
       "price": "Price {{value}}",
       "recommended": "Recommended {{value}}",
       "incomplete": "Not final",
-      "pricesChanged": "Prices changed"
+      "pricesChanged": "Prices changed",
+      "margin": "Margin {{value}}"
     },
     "count_one": "{{count}} product",
-    "count_other": "{{count}} products"
+    "count_other": "{{count}} products",
+    "greeting": "Hi, {{name}}!",
+    "greetingNoName": "Hi!"
   },
   "pantry": {
     "title": "Ingredients",

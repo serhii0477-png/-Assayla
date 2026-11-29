@@ -17,7 +17,7 @@ const config: CapacitorConfig = {
   plugins: {
     SplashScreen: {
       launchAutoHide: false, // hidden by the app once the first screen is ready
-      backgroundColor: '#FBF8F4',
+      backgroundColor: '#FCEFE7',
       showSpinner: false,
     },
   },

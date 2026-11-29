@@ -23,10 +23,11 @@ test('new user gets the first result and saves the product (uk)', async ({ page 
   // 1. Welcome: detected language, currency and units; no sign-up.
   await expect(page.getByRole('heading', { name: /скільки реально коштує/ })).toBeVisible();
   await expect(page.getByText('Українська · UAH · Метрична')).toBeVisible();
+  await page.getByLabel('Як до вас звертатися? (необов’язково)').fill('Оксано');
   await page.getByRole('button', { name: 'Почати' }).click();
 
   // 2. What do you make?
-  await page.getByRole('button', { name: 'Торти й десерти' }).click();
+  await page.getByRole('button', { name: 'Шоколадний торт' }).click();
 
   // 3. Quick prices: 8 items, one per screen. Comma decimals are accepted.
   await expect(page.getByText('1 з 8')).toBeVisible();
@@ -63,7 +64,7 @@ test('new user gets the first result and saves the product (uk)', async ({ page 
 
   // 6. Save → home with the hint and the product card.
   await page.getByRole('button', { name: 'Зберегти виріб' }).click();
-  await expect(page.getByRole('heading', { name: 'Вироби' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Привіт, Оксано!' })).toBeVisible();
   await expect(
     page.getByText('Змініть ціну інгредієнта — і побачите, як зміниться прибуток.'),
   ).toBeVisible();
@@ -93,7 +94,7 @@ test('skipping everything still shows an honest, not-final result @en', async ({
   await page.goto('/');
   await expect(page.getByText('English · USD · US')).toBeVisible();
   await page.getByRole('button', { name: 'Start' }).click();
-  await page.getByRole('button', { name: 'Soap' }).click();
+  await page.getByRole('button', { name: 'Melt & pour soap' }).click();
   for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Skip', exact: true }).click();
   await page.getByRole('button', { name: 'Show my result' }).click();
   await expect(page.getByText('The price is not final yet')).toBeVisible();
@@ -105,10 +106,10 @@ test('skipping everything still shows an honest, not-final result @en', async ({
 test('restarting onboarding does not pile up draft products', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Почати' }).click();
-  await page.getByRole('button', { name: 'Печиво' }).click();
+  await page.getByRole('button', { name: 'Печиво', exact: true }).click();
   await expect(page.getByText('1 з 7')).toBeVisible();
   await page.goto('/#/start');
-  await page.getByRole('button', { name: 'Мило' }).click();
+  await page.getByRole('button', { name: 'Мило з основи' }).click();
   await expect(page.getByText(/з 6/)).toBeVisible();
   const count = await page.evaluate(
     () =>
@@ -122,4 +123,45 @@ test('restarting onboarding does not pile up draft products', async ({ page }) =
       }),
   );
   expect(count).toBe(1);
+});
+
+test('grouped templates; quick prices accept an extra ingredient at the end', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Почати' }).click();
+  for (const group of ['Торти й десерти', 'Випічка', 'Домашня кухня', 'Свічки, мило, декор']) {
+    await expect(page.getByRole('heading', { name: group })).toBeVisible();
+  }
+  for (const name of [
+    'Медовик',
+    'Бенто-торт',
+    'Тірамісу',
+    'Макаруни',
+    'Вареники з сиром',
+    'Піца Маргарита',
+  ]) {
+    await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
+  }
+  await page.getByRole('button', { name: 'Домашній хліб', exact: true }).click();
+  await expect(page.getByText('1 з 6')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Додати складник' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Додати складник' });
+  await sheet.getByLabel('Напишіть, як сказали б уголос').fill('50 г кунжуту');
+  await sheet.getByRole('button', { name: 'Додати', exact: true }).click();
+  // The sheet stays open for more lines; the field is cleared after adding.
+  await expect(sheet.getByLabel('Напишіть, як сказали б уголос')).toHaveValue('');
+  await sheet.getByRole('button', { name: 'Готово' }).click();
+  await expect(sheet).toBeHidden();
+
+  // The current step stays; the new ingredient (no price yet) is asked last.
+  await expect(page.getByText('1 з 7')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Борошно пшеничне — скільки коштує пачка?' }),
+  ).toBeVisible();
+  for (let i = 1; i < 7; i++) {
+    await expect(page.getByText(`${i} з 7`)).toBeVisible();
+    await page.getByRole('button', { name: 'Пропустити', exact: true }).click();
+  }
+  await expect(page.getByText('7 з 7')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Кунжут — скільки коштує пачка?' })).toBeVisible();
 });

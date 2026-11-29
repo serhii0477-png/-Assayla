@@ -6,7 +6,7 @@ test('edit a product: type an ingredient, add hidden costs, try what-if, make ×
 }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Почати' }).click();
-  await page.getByRole('button', { name: 'Печиво' }).click();
+  await page.getByRole('button', { name: 'Печиво', exact: true }).click();
   // Quick prices: flour 40 per 1 kg, rest skipped.
   await page.getByLabel('Ціна пачки').fill('40');
   await page.getByRole('button', { name: 'Далі' }).click();

@@ -75,11 +75,18 @@ export function AutosaveText({
   initial,
   onSave,
   maxLength = 200,
+  allowEmpty = false,
+  hint,
+  autoComplete,
 }: {
   label: string;
   initial: string;
   onSave: (value: string) => void;
   maxLength?: number;
+  /** Optional fields may be cleared; otherwise an empty value restores the saved one. */
+  allowEmpty?: boolean;
+  hint?: string | undefined;
+  autoComplete?: string | undefined;
 }) {
   const id = useId();
   const [text, setText] = useState(initial);
@@ -95,14 +102,21 @@ export function AutosaveText({
         onChange={(e) => setText(e.target.value)}
         onBlur={() => {
           const v = text.trim();
-          if (v && v !== initial) onSave(v);
-          else if (!v) setText(initial);
+          if ((v || allowEmpty) && v !== initial) onSave(v);
+          else if (!v && !allowEmpty) setText(initial);
         }}
         onKeyDown={(e) => {
           if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
         }}
+        autoComplete={autoComplete}
+        aria-describedby={hint ? `${id}-hint` : undefined}
         className="min-h-12 rounded-xl border border-border bg-surface px-3 text-base"
       />
+      {hint ? (
+        <p id={`${id}-hint`} className="text-sm text-muted">
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
 }

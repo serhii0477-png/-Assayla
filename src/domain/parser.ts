@@ -72,22 +72,36 @@ function parseQty(text: string): { qty: Dec; rest: string } | null {
   return { qty, rest: text.slice(m[0].length) };
 }
 
-/** Unit aliases, en + uk. Checked in order; each must not be followed by a letter. */
+/**
+ * Unit aliases in en, uk, ru, pl, de, es. Checked in order; each must not be followed by a letter
+ * (so "cucharadita" is never read as "cucharada", nor "łyżeczka" as "łyżka").
+ */
 const UNIT_PATTERNS: readonly [Unit, string][] = [
   ['fl_oz', String.raw`fl\.?\s*oz\.?|fluid\s+ounces?`],
   [
     'tbsp',
-    String.raw`tablespoons?|tbsps?\.?|tbs\.?|ст\.?\s*л\.?|столов\p{L}*\s+ложк\p{L}*|ст\.\s*ложк\p{L}*`,
+    String.raw`tablespoons?|tbsps?\.?|tbs\.?|ст\.?\s*л\.?|столов\p{L}*\s+ложк\p{L}*|ст\.\s*ложк\p{L}*` +
+      String.raw`|łyżk\p{L}*|essl[öo]ffel\p{L}*|el\.?|cucharadas?|cdas?\.?`,
   ],
-  ['tsp', String.raw`teaspoons?|tsps?\.?|ч\.?\s*л\.?|чайн\p{L}*\s+ложк\p{L}*|ч\.\s*ложк\p{L}*`],
-  ['kg', String.raw`kilograms?|kilogrammes?|kilos?|kgs?\.?|кілограм\p{L}*|кг\.?`],
-  ['ml', String.raw`millilit(?:er|re)s?|ml\.?|мілілітр\p{L}*|мл\.?`],
-  ['cup', String.raw`cups?|склянк\p{L}*|склянок`],
+  [
+    'tsp',
+    String.raw`teaspoons?|tsps?\.?|ч\.?\s*л\.?|чайн\p{L}*\s+ложк\p{L}*|ч\.\s*ложк\p{L}*` +
+      String.raw`|łyżeczk\p{L}*|teel[öo]ffel\p{L}*|tl\.?|cucharaditas?|cdtas?\.?|cditas?\.?`,
+  ],
+  [
+    'kg',
+    String.raw`kilograms?|kilogrammes?|kilogram\p{L}*|kilos?|kgs?\.?|кілограм\p{L}*|килограмм\p{L}*|кг\.?`,
+  ],
+  ['ml', String.raw`millilit(?:er|re)s?|mililitr\p{L}*|ml\.?|мілілітр\p{L}*|миллилитр\p{L}*|мл\.?`],
+  ['cup', String.raw`cups?|склянк\p{L}*|склянок|стакан\p{L}*|szklank\p{L}*|tassen?|tazas?`],
   ['lb', String.raw`pounds?|lbs?\.?|фунт\p{L}*`],
-  ['oz', String.raw`ounces?|oz\.?|унці\p{L}*`],
-  ['pcs', String.raw`pieces?|pcs\.?|pc\.?|штук\p{L}*|шт\.?`],
-  ['g', String.raw`grams?|grammes?|gr\.?|g\.?|грам\p{L}*|гр\.?|г\.?`],
-  ['l', String.raw`lit(?:er|re)s?|l\.?|літр\p{L}*|л\.?`],
+  ['oz', String.raw`ounces?|oz\.?|унці\p{L}*|унци\p{L}*`],
+  [
+    'pcs',
+    String.raw`pieces?|pcs\.?|pc\.?|штук\p{L}*|шт\.?|sztuk\p{L}*|szt\.?|stück|stk\.?|unidad(?:es)?|uds?\.?`,
+  ],
+  ['g', String.raw`grams?|grammes?|gram\p{L}*|gr\.?|g\.?|грам\p{L}*|гр\.?|г\.?`],
+  ['l', String.raw`lit(?:er|re)s?|litr\p{L}*|l\.?|літр\p{L}*|литр\p{L}*|л\.?`],
 ];
 
 const UNIT_RES = UNIT_PATTERNS.map(
@@ -107,7 +121,7 @@ function cleanName(raw: string): string {
   return raw
     .toLowerCase()
     .replace(/[’`ʼ']/g, '’')
-    .replace(/^\s*(?:of|x)\s+/i, '')
+    .replace(/^\s*(?:of|x|de)\s+/i, '') // "2 cups of sugar", "300 g de harina"
     .replace(/[,;:.!?()]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -160,15 +174,26 @@ export function parseIngredientLine(
 // ─── Name matching ───────────────────────────────────────────────────────────
 
 const UK_ENDINGS = [
-  // adjectives ("вершкового масла", "соєвий віск")
+  // adjectives ("вершкового масла", "соєвий віск"; ru "сливочного", "соевая")
   'ого',
   'ому',
   'ими',
+  'ыми',
   'ій',
   'ої',
   'ий',
+  'ый',
+  'ая',
+  'яя',
+  'ое',
+  'ее',
+  'ые',
+  'ие',
+  'ой',
   'им',
+  'ым',
   'их',
+  'ых',
   // nouns
   'ями',
   'ами',
@@ -190,6 +215,7 @@ const UK_ENDINGS = [
   'ю',
   'і',
   'и',
+  'ы',
   'е',
   'є',
   'о',
@@ -197,7 +223,7 @@ const UK_ENDINGS = [
   'й',
 ];
 
-/** Very small stemmer: Ukrainian case/number endings and English plurals. */
+/** Very small stemmer: Ukrainian/Russian case/number endings and English plurals. */
 export function stem(word: string): string {
   const w = word.toLowerCase();
   if (/^[a-z]+$/.test(w)) {
