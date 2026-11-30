@@ -286,6 +286,43 @@ export function recipesRepo(db: AssaylaDB) {
       });
     },
     /**
+     * Adds library ingredients to a product (the "Suggest ingredients" sheet): reuses the person's
+     * ingredient with the same library key, creates missing ones WITHOUT prices. One transaction.
+     */
+    async addLibraryLines(
+      recipeId: string,
+      target: 'lines' | 'packaging',
+      items: readonly { seedKey: string; qty: string; unit: Unit }[],
+      lang: Language,
+    ): Promise<RecipeRecord> {
+      const ingredients = ingredientsRepo(db);
+      return db.transaction('rw', db.recipes, db.ingredients, async () => {
+        const recipe = await db.recipes.get(recipeId);
+        if (!recipe) throw new RecordNotFoundError('recipe', recipeId);
+        const existing = await db.ingredients.toArray();
+        const bySeed = new Map(existing.filter((i) => i.seedKey).map((i) => [i.seedKey, i.id]));
+        const added: RecipeLineRecord[] = [];
+        for (const item of items) {
+          let refId = bySeed.get(item.seedKey);
+          if (!refId) {
+            refId = (await ingredients.createFromLibrary(item.seedKey, lang)).id;
+            bySeed.set(item.seedKey, refId);
+          }
+          added.push({ id: newId(), kind: 'ingredient', refId, qty: item.qty, unit: item.unit });
+        }
+        const next: RecipeRecord =
+          target === 'lines'
+            ? { ...recipe, lines: [...recipe.lines, ...added], updatedAt: now() }
+            : {
+                ...recipe,
+                packaging: [...recipe.packaging, ...(added as RecipeRecord['packaging'])],
+                updatedAt: now(),
+              };
+        await db.recipes.put(next);
+        return next;
+      });
+    },
+    /**
      * Creates a product from a template: reuses the user's ingredients with the same library key,
      * creates missing ones from the library WITHOUT prices. One transaction — all or nothing.
      */

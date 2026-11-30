@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Plus } from 'lucide-react';
+import { Lightbulb, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -41,6 +41,7 @@ import { PortionFields } from './PortionFields';
 import { ChannelCompareSheet } from './ChannelCompareSheet';
 import { LineEditSheet } from './LineEditSheet';
 import { SubrecipeSheet } from './SubrecipeSheet';
+import { SuggestSheet } from './SuggestSheet';
 import { useProGate } from '../../app/pro';
 
 const DELIVERY_LINE_ID = 'delivery';
@@ -74,6 +75,7 @@ export function LinesSection({
   const [adding, setAdding] = useState(false);
   const [customOpen, setCustomOpen] = useState(false);
   const [subOpen, setSubOpen] = useState(false);
+  const [suggestOpen, setSuggestOpen] = useState(false);
   const gate = useProGate();
   const recipes = useLiveQuery(() => db.recipes.toArray(), [db]) ?? [];
   const [editingId, setEditingId] = useState<string>();
@@ -149,6 +151,10 @@ export function LinesSection({
           <Plus aria-hidden="true" size={18} />
           {target === 'lines' ? t('editor.addIngredient') : t('editor.addPackaging')}
         </Button>
+        <Button variant="ghost" onClick={() => setSuggestOpen(true)}>
+          <Lightbulb aria-hidden="true" size={18} />
+          {target === 'lines' ? t('editor.suggest.open') : t('editor.suggest.openPackaging')}
+        </Button>
         <Button variant="ghost" onClick={() => setCustomOpen(true)}>
           {t('editor.addCustom')}
         </Button>
@@ -162,6 +168,9 @@ export function LinesSection({
         <SubrecipeSheet recipe={recipe} open={subOpen} onClose={() => setSubOpen(false)} />
       ) : null}
 
+      {suggestOpen ? (
+        <SuggestSheet recipe={recipe} target={target} open onClose={() => setSuggestOpen(false)} />
+      ) : null}
       <AddLineSheet
         recipe={recipe}
         target={target}

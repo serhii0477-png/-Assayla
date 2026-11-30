@@ -526,6 +526,18 @@
       "none": "No hay otros productos. Crea primero la parte (p. ej. «Crema») como producto.",
       "batch": "Tanda: {{qty}} {{unit}}",
       "lineName": "{{name}} (parte)"
+    },
+    "suggest": {
+      "open": "Sugerir ingredientes",
+      "openPackaging": "Sugerir envase",
+      "title": "¿Qué más añadir?",
+      "hint": "Ingredientes típicos de productos parecidos (funciona sin internet). Marca lo que necesites: las cantidades se pueden cambiar luego.",
+      "from": "como en «{{name}}»",
+      "selectAll": "Seleccionar todo",
+      "clearAll": "Quitar todo",
+      "add": "Añadir lo seleccionado: {{count}}",
+      "none": "No hay sugerencias: el producto ya tiene todo lo típico.",
+      "added": "Añadidos: {{count}}. Indica los precios de los ingredientes nuevos."
     }
   },
   "impact": {

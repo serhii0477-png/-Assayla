@@ -517,6 +517,18 @@
       "none": "Keine anderen Produkte. Lege den Teil (z. B. „Creme“) zuerst als eigenes Produkt an.",
       "batch": "Charge: {{qty}} {{unit}}",
       "lineName": "{{name}} (Teil)"
+    },
+    "suggest": {
+      "open": "Zutaten vorschlagen",
+      "openPackaging": "Verpackung vorschlagen",
+      "title": "Was noch hinzufügen?",
+      "hint": "Typische Zutaten ähnlicher Produkte (funktioniert ohne Internet). Hake an, was du brauchst — Mengen kannst du später ändern.",
+      "from": "wie bei „{{name}}“",
+      "selectAll": "Alle auswählen",
+      "clearAll": "Auswahl aufheben",
+      "add": "Auswahl hinzufügen: {{count}}",
+      "none": "Keine Vorschläge: Das Produkt hat schon alles Typische.",
+      "added": "Hinzugefügt: {{count}}. Gib die Preise der neuen Zutaten ein."
     }
   },
   "impact": {

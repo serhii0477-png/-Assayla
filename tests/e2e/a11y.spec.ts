@@ -102,6 +102,13 @@ async function walk(page: Page, check: (screen: string) => Promise<void>) {
   await page.getByRole('link', { name: /Печиво/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Печиво' })).toBeVisible();
   await check('product editor');
+  const suggest = page.getByRole('button', { name: 'Підказати складники' });
+  // "Ingredients" is open by default in the editor.
+  if (!(await suggest.isVisible())) await page.locator('#section-lines summary').click();
+  await suggest.dispatchEvent('click'); // at 200% font the sticky bars may cover it
+  await expect(page.getByRole('dialog', { name: 'Що ще додати?' })).toBeVisible();
+  await check('suggest ingredients');
+  await page.getByRole('dialog').getByRole('button', { name: 'Закрити' }).first().click();
   await page.goto('/#/ingredients'); // the editor has no tab bar
   await expect(page.getByRole('heading', { level: 1, name: 'Інгредієнти' })).toBeVisible();
   await check('ingredients');

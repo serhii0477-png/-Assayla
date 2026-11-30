@@ -13,7 +13,8 @@ export type AnalyticsEvent =
   | { name: 'paywall_viewed'; trigger: string }
   | { name: 'trial_started' }
   | { name: 'purchase_completed'; plan: string }
-  | { name: 'restore_completed' };
+  | { name: 'restore_completed' }
+  | { name: 'suggestions_added'; count: number };
 
 export interface Analytics {
   track(event: AnalyticsEvent): void;

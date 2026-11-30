@@ -240,3 +240,9 @@ On a phone (`builds/Assayla-1.0.5-debug.apk`): card with a photo, description, i
 Automated: `picker.test.ts` (12 sections, every template once with a picture, edits, own items, search incl. phrases), `TemplatePicker.test.tsx` (folded → open → create; search → create «…»; own tile from your product → copy; rename/picture/hide/show; Home tiles S/M/L, list, table remembered), `seed.test.ts` (78 templates, ≤ 8 items, library only), e2e: every flow opens a section first; `first-minutes` checks the 12 sections and search; a11y covers an open section, the own-tile sheet, list and table.
 
 On a phone (`builds/Assayla-1.0.6-debug.apk`): Home → switch tiles / list / table, −/+ and pinch on tiles; New product → open/close sections, search by typing and by the microphone, «+ Свій виріб» based on your product, «Змінити плитки» → rename, picture, hide, show again.
+
+## 1.0.7 — suggestions, bigger library
+
+Automated: `suggest.test.ts` (removed template lines first with template amounts; never what is already there; name in any language; similar ingredients; packaging; candles; fallback basics), `SuggestSheet.test.tsx` (nothing pre-ticked, add two → lines added without prices), seed (292 items, USDA references resolve), a11y on the suggestions sheet.
+
+On a phone (`builds/Assayla-1.0.7-debug.apk`): product → «Склад» → «Підказати складники» → tick 2–3 → «Додати вибране» → they appear, prices asked; «Упаковка» → «Підказати упаковку»; a new empty product named e.g. «Пельмені» → suggestions make sense. Add an ingredient by typing a new library item (e.g. «200 г кураги», «1 ст. л. паприки») → recognised.

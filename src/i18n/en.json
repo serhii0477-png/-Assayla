@@ -517,6 +517,18 @@
       "none": "No other products to add. Create the part (e.g. “Cream”) as a product first.",
       "batch": "Batch: {{qty}} {{unit}}",
       "lineName": "{{name}} (part)"
+    },
+    "suggest": {
+      "open": "Suggest ingredients",
+      "openPackaging": "Suggest packaging",
+      "title": "What else to add?",
+      "hint": "Typical ingredients of similar products (works without internet). Tick what you need — you can change amounts later.",
+      "from": "as in “{{name}}”",
+      "selectAll": "Select all",
+      "clearAll": "Clear all",
+      "add": "Add selected: {{count}}",
+      "none": "No suggestions: the product already has everything typical.",
+      "added": "Added: {{count}}. Enter the prices of the new ingredients."
     }
   },
   "impact": {

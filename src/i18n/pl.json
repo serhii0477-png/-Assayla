@@ -535,6 +535,18 @@
       "none": "Brak innych produktów. Najpierw utwórz część (np. „Krem”) jako osobny produkt.",
       "batch": "Partia: {{qty}} {{unit}}",
       "lineName": "{{name}} (część)"
+    },
+    "suggest": {
+      "open": "Podpowiedz składniki",
+      "openPackaging": "Podpowiedz opakowanie",
+      "title": "Co jeszcze dodać?",
+      "hint": "Typowe składniki podobnych produktów (działa bez internetu). Zaznacz, czego potrzebujesz — ilości zmienisz później.",
+      "from": "jak w „{{name}}”",
+      "selectAll": "Zaznacz wszystko",
+      "clearAll": "Odznacz wszystko",
+      "add": "Dodaj zaznaczone: {{count}}",
+      "none": "Brak podpowiedzi: produkt ma już wszystko, co typowe.",
+      "added": "Dodano: {{count}}. Wpisz ceny nowych składników."
     }
   },
   "impact": {

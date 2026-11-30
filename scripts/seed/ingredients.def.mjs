@@ -8,6 +8,7 @@
 // price entry), density {fdc, portion} and/or piece {fdc, portion}.
 
 import { MORE_INGREDIENTS } from './ingredients.more.mjs';
+import { MORE2_INGREDIENTS, MORE_DENSITY } from './ingredients.more2.mjs';
 
 const C = (fdc, portion) => ({ fdc, portion });
 
@@ -1044,5 +1045,9 @@ export const INGREDIENTS = [
     pack: [100, 'pcs'],
   },
   // 1.0.6 sections (holiday, frozen, catering, salads, preserves, healthy, gifts, hot dishes).
-  ...MORE_INGREDIENTS,
+  ...MORE_INGREDIENTS.map((d) =>
+    MORE_DENSITY[d.key] ? { ...d, density: MORE_DENSITY[d.key] } : d,
+  ),
+  // 1.0.7: the bigger library (USDA densities where available).
+  ...MORE2_INGREDIENTS,
 ];

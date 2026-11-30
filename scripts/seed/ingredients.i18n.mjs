@@ -3,10 +3,12 @@
 // common inflected forms ("300 г муки", "200 g mąki") so the text parser recognises them.
 
 import { MORE_NAMES } from './ingredients.more.mjs';
+import { MORE2_NAMES } from './ingredients.more2.mjs';
 
 /** @type {Record<string, Record<'ru'|'pl'|'de'|'es', string>>} */
 export const NAMES = {
   ...MORE_NAMES,
+  ...MORE2_NAMES,
   mascarpone: {
     ru: 'Маскарпоне',
     pl: 'Mascarpone',
