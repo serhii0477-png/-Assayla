@@ -61,7 +61,8 @@ describe('price-check reminders', () => {
         '2w',
         expect.objectContaining({
           title: 'Time to check prices',
-          body: expect.stringContaining('All-purpose flour') as unknown,
+          // Flour, sugar, butter and eggs are each in both products: ties go alphabetically.
+          body: 'All-purpose flour, Butter, Egg — have prices changed? Updating takes a minute.',
         }),
         expect.any(Date),
       ),

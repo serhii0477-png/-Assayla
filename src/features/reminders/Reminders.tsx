@@ -37,11 +37,15 @@ function topIngredientNames(
     const ids = new Set(r.lines.flatMap((l) => (l.kind === 'ingredient' ? [l.refId] : [])));
     for (const id of ids) uses.set(id, (uses.get(id) ?? 0) + 1);
   }
-  return ingredients
-    .filter((i) => uses.has(i.id) && i.purchasePrice !== undefined && i.kind !== 'packaging')
-    .sort((a, b) => (uses.get(b.id) ?? 0) - (uses.get(a.id) ?? 0))
-    .slice(0, 3)
-    .map((i) => ingredientDisplayName(i, lang));
+  return (
+    ingredients
+      .filter((i) => uses.has(i.id) && i.purchasePrice !== undefined && i.kind !== 'packaging')
+      .map((i) => ({ name: ingredientDisplayName(i, lang), uses: uses.get(i.id) ?? 0 }))
+      // Most used first; ties alphabetically, so the reminder text doesn't change at random.
+      .sort((a, b) => b.uses - a.uses || a.name.localeCompare(b.name, lang))
+      .slice(0, 3)
+      .map((i) => i.name)
+  );
 }
 
 function lastPriceUpdate(ingredients: readonly IngredientRecord[]): Date | undefined {
