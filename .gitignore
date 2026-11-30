@@ -37,3 +37,6 @@ Thumbs.db
 
 # Local APK copies for testing on a phone
 /builds/
+
+# Owner's working screenshots (feedback), kept local
+/Робочі моменти/
