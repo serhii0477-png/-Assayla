@@ -2889,5 +2889,1373 @@
       "qty": "100",
       "unit": "pcs"
     }
+  },
+  {
+    "seedKey": "minced_meat",
+    "category": "food",
+    "names": {
+      "en": "Minced meat",
+      "uk": "Фарш",
+      "ru": "Фарш",
+      "pl": "Mięso mielone",
+      "de": "Hackfleisch",
+      "es": "Carne picada"
+    },
+    "synonyms": {
+      "en": ["ground meat", "mince", "ground beef", "ground pork"],
+      "uk": ["фаршу", "м’ясний фарш", "мясний фарш"],
+      "ru": ["фарша", "мясной фарш"],
+      "pl": ["mielone", "mięsa mielonego"],
+      "de": ["hack", "gehacktes"],
+      "es": ["carne molida"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "pork",
+    "category": "food",
+    "names": {
+      "en": "Pork",
+      "uk": "Свинина",
+      "ru": "Свинина",
+      "pl": "Wieprzowina",
+      "de": "Schweinefleisch",
+      "es": "Carne de cerdo"
+    },
+    "synonyms": {
+      "en": ["pork shoulder", "pork neck"],
+      "uk": ["свинини", "свиняча шия"],
+      "ru": ["свинины", "свиная шея"],
+      "pl": ["wieprzowiny", "karkówka"],
+      "de": ["schweinenacken"],
+      "es": ["cerdo", "aguja de cerdo"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "chicken_fillet",
+    "category": "food",
+    "names": {
+      "en": "Chicken fillet",
+      "uk": "Куряче філе",
+      "ru": "Куриное филе",
+      "pl": "Filet z kurczaka",
+      "de": "Hähnchenbrustfilet",
+      "es": "Pechuga de pollo"
+    },
+    "synonyms": {
+      "en": ["chicken breast", "chicken breasts"],
+      "uk": ["філе куряче", "курячого філе", "куряча грудка"],
+      "ru": ["филе куриное", "куриного филе", "куриная грудка"],
+      "pl": ["pierś z kurczaka", "piersi z kurczaka"],
+      "de": ["hähnchenbrust", "hühnerbrust"],
+      "es": ["filete de pollo"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "chicken_whole",
+    "category": "food",
+    "names": {
+      "en": "Whole chicken",
+      "uk": "Курка ціла",
+      "ru": "Курица целая",
+      "pl": "Kurczak cały",
+      "de": "Ganzes Hähnchen",
+      "es": "Pollo entero"
+    },
+    "synonyms": {
+      "en": ["chicken", "roasting chicken"],
+      "uk": ["курка", "курки", "тушка курки"],
+      "ru": ["курица", "курицы"],
+      "pl": ["kurczak", "kurczaka"],
+      "de": ["hähnchen", "brathähnchen"],
+      "es": ["pollo"]
+    },
+    "pack": {
+      "qty": "1800",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "chicken_liver",
+    "category": "food",
+    "names": {
+      "en": "Chicken liver",
+      "uk": "Куряча печінка",
+      "ru": "Куриная печень",
+      "pl": "Wątróbka drobiowa",
+      "de": "Hühnerleber",
+      "es": "Hígado de pollo"
+    },
+    "synonyms": {
+      "en": ["chicken livers", "liver"],
+      "uk": ["печінка", "печінки", "курячої печінки"],
+      "ru": ["печень", "куриной печени"],
+      "pl": ["wątróbka", "wątróbki"],
+      "de": ["leber"],
+      "es": ["higaditos"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "ham",
+    "category": "food",
+    "names": {
+      "en": "Ham",
+      "uk": "Шинка",
+      "ru": "Ветчина",
+      "pl": "Szynka",
+      "de": "Kochschinken",
+      "es": "Jamón cocido"
+    },
+    "synonyms": {
+      "en": ["cooked ham", "boiled sausage"],
+      "uk": ["шинки", "ковбаса варена", "варена ковбаса"],
+      "ru": ["ветчины", "вареная колбаса"],
+      "pl": ["szynki", "szynka gotowana"],
+      "de": ["schinken"],
+      "es": ["jamón york"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "salami",
+    "category": "food",
+    "names": {
+      "en": "Salami",
+      "uk": "Салямі",
+      "ru": "Салями",
+      "pl": "Salami",
+      "de": "Salami",
+      "es": "Salami"
+    },
+    "synonyms": {
+      "en": ["dry sausage", "smoked sausage"],
+      "uk": ["сирокопчена ковбаса", "ковбаса копчена"],
+      "ru": ["сырокопченая колбаса"],
+      "pl": ["kiełbasa suszona"],
+      "de": [],
+      "es": ["salchichón"]
+    },
+    "pack": {
+      "qty": "300",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "herring",
+    "category": "food",
+    "names": {
+      "en": "Salted herring",
+      "uk": "Оселедець",
+      "ru": "Сельдь",
+      "pl": "Śledź",
+      "de": "Hering",
+      "es": "Arenque"
+    },
+    "synonyms": {
+      "en": ["herring", "herring fillet"],
+      "uk": ["оселедця", "філе оселедця", "оселедець солоний"],
+      "ru": ["селедка", "селёдки", "филе сельди"],
+      "pl": ["śledzia", "filety śledziowe"],
+      "de": ["matjes", "heringsfilet"],
+      "es": ["arenque salado"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "salmon",
+    "category": "food",
+    "names": {
+      "en": "Lightly salted salmon",
+      "uk": "Лосось слабосолений",
+      "ru": "Лосось слабосолёный",
+      "pl": "Łosoś wędzony",
+      "de": "Räucherlachs",
+      "es": "Salmón ahumado"
+    },
+    "synonyms": {
+      "en": ["salmon", "smoked salmon", "red fish"],
+      "uk": ["лосось", "лосося", "сьомга", "червона риба"],
+      "ru": ["лосось", "лосося", "сёмга", "красная рыба"],
+      "pl": ["łosoś", "łososia"],
+      "de": ["lachs"],
+      "es": ["salmón"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "hard_cheese",
+    "category": "food",
+    "names": {
+      "en": "Hard cheese",
+      "uk": "Сир твердий",
+      "ru": "Сыр твёрдый",
+      "pl": "Ser żółty",
+      "de": "Hartkäse",
+      "es": "Queso curado"
+    },
+    "synonyms": {
+      "en": ["cheese", "cheddar", "gouda"],
+      "uk": ["твердий сир", "твердого сиру", "сир голландський"],
+      "ru": ["твердый сыр", "сыра", "сыр"],
+      "pl": ["ser", "sera", "ser twardy"],
+      "de": ["käse", "gouda"],
+      "es": ["queso", "queso semicurado"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "feta",
+    "category": "food",
+    "names": {
+      "en": "Feta",
+      "uk": "Фета",
+      "ru": "Фета",
+      "pl": "Feta",
+      "de": "Feta",
+      "es": "Queso feta"
+    },
+    "synonyms": {
+      "en": ["feta cheese", "brine cheese"],
+      "uk": ["бринза", "бринзи", "сир фета"],
+      "ru": ["брынза", "брынзы"],
+      "pl": ["ser feta", "bryndza"],
+      "de": ["schafskäse", "hirtenkäse"],
+      "es": ["feta"]
+    },
+    "pack": {
+      "qty": "250",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "parmesan",
+    "category": "food",
+    "names": {
+      "en": "Parmesan",
+      "uk": "Пармезан",
+      "ru": "Пармезан",
+      "pl": "Parmezan",
+      "de": "Parmesan",
+      "es": "Parmesano"
+    },
+    "synonyms": {
+      "en": ["parmigiano", "grana padano"],
+      "uk": ["пармезану"],
+      "ru": ["пармезана"],
+      "pl": ["parmezanu"],
+      "de": [],
+      "es": ["queso parmesano"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "brie",
+    "category": "food",
+    "names": {
+      "en": "Brie",
+      "uk": "Брі",
+      "ru": "Бри",
+      "pl": "Brie",
+      "de": "Brie",
+      "es": "Brie"
+    },
+    "synonyms": {
+      "en": ["camembert", "soft cheese"],
+      "uk": ["камамбер", "м’який сир"],
+      "ru": ["камамбер"],
+      "pl": ["camembert"],
+      "de": ["camembert", "weichkäse"],
+      "es": ["camembert"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "plant_milk",
+    "category": "food",
+    "names": {
+      "en": "Plant milk",
+      "uk": "Рослинне молоко",
+      "ru": "Растительное молоко",
+      "pl": "Napój roślinny",
+      "de": "Pflanzendrink",
+      "es": "Bebida vegetal"
+    },
+    "synonyms": {
+      "en": ["oat milk", "almond milk", "soy milk"],
+      "uk": ["вівсяне молоко", "мигдальне молоко", "соєве молоко"],
+      "ru": ["овсяное молоко", "миндальное молоко"],
+      "pl": ["mleko owsiane", "mleko migdałowe"],
+      "de": ["haferdrink", "hafermilch", "mandelmilch"],
+      "es": ["leche de avena", "leche de almendras"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "ml"
+    }
+  },
+  {
+    "seedKey": "mayonnaise",
+    "category": "food",
+    "names": {
+      "en": "Mayonnaise",
+      "uk": "Майонез",
+      "ru": "Майонез",
+      "pl": "Majonez",
+      "de": "Mayonnaise",
+      "es": "Mayonesa"
+    },
+    "synonyms": {
+      "en": ["mayo"],
+      "uk": ["майонезу"],
+      "ru": ["майонеза"],
+      "pl": ["majonezu"],
+      "de": ["mayo"],
+      "es": []
+    },
+    "pack": {
+      "qty": "400",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "potato",
+    "category": "food",
+    "names": {
+      "en": "Potatoes",
+      "uk": "Картопля",
+      "ru": "Картофель",
+      "pl": "Ziemniaki",
+      "de": "Kartoffeln",
+      "es": "Patatas"
+    },
+    "synonyms": {
+      "en": ["potato"],
+      "uk": ["картоплі", "картопля"],
+      "ru": ["картошка", "картофеля"],
+      "pl": ["ziemniaków", "kartofle"],
+      "de": ["kartoffel"],
+      "es": ["patata", "papas"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "onion",
+    "category": "food",
+    "names": {
+      "en": "Onions",
+      "uk": "Цибуля",
+      "ru": "Лук репчатый",
+      "pl": "Cebula",
+      "de": "Zwiebeln",
+      "es": "Cebolla"
+    },
+    "synonyms": {
+      "en": ["onion", "yellow onion"],
+      "uk": ["цибулі", "цибуля ріпчаста"],
+      "ru": ["лук", "лука"],
+      "pl": ["cebuli"],
+      "de": ["zwiebel"],
+      "es": ["cebollas"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "garlic",
+    "category": "food",
+    "names": {
+      "en": "Garlic",
+      "uk": "Часник",
+      "ru": "Чеснок",
+      "pl": "Czosnek",
+      "de": "Knoblauch",
+      "es": "Ajo"
+    },
+    "synonyms": {
+      "en": ["garlic cloves"],
+      "uk": ["часнику", "зубчик часнику"],
+      "ru": ["чеснока"],
+      "pl": ["czosnku"],
+      "de": [],
+      "es": ["ajos"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "cabbage",
+    "category": "food",
+    "names": {
+      "en": "White cabbage",
+      "uk": "Капуста білокачанна",
+      "ru": "Капуста белокочанная",
+      "pl": "Kapusta biała",
+      "de": "Weißkohl",
+      "es": "Repollo"
+    },
+    "synonyms": {
+      "en": ["cabbage"],
+      "uk": ["капуста", "капусти"],
+      "ru": ["капуста", "капусты"],
+      "pl": ["kapusta", "kapusty"],
+      "de": ["kohl"],
+      "es": ["col"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "beet",
+    "category": "food",
+    "names": {
+      "en": "Beetroot",
+      "uk": "Буряк",
+      "ru": "Свёкла",
+      "pl": "Buraki",
+      "de": "Rote Bete",
+      "es": "Remolacha"
+    },
+    "synonyms": {
+      "en": ["beets", "beetroots"],
+      "uk": ["буряка", "буряки", "бурячок"],
+      "ru": ["свекла", "свеклы"],
+      "pl": ["burak", "buraków"],
+      "de": ["rote rüben"],
+      "es": []
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "cucumber",
+    "category": "food",
+    "names": {
+      "en": "Cucumbers",
+      "uk": "Огірки свіжі",
+      "ru": "Огурцы свежие",
+      "pl": "Ogórki",
+      "de": "Gurken",
+      "es": "Pepinos"
+    },
+    "synonyms": {
+      "en": ["cucumber"],
+      "uk": ["огірок", "огірки", "огірків"],
+      "ru": ["огурец", "огурцы", "огурцов"],
+      "pl": ["ogórek", "ogórków"],
+      "de": ["gurke", "salatgurke"],
+      "es": ["pepino"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "tomato",
+    "category": "food",
+    "names": {
+      "en": "Tomatoes",
+      "uk": "Помідори",
+      "ru": "Помидоры",
+      "pl": "Pomidory",
+      "de": "Tomaten",
+      "es": "Tomates"
+    },
+    "synonyms": {
+      "en": ["tomato", "cherry tomatoes"],
+      "uk": ["помідор", "помідорів", "томати", "черрі"],
+      "ru": ["помидор", "томаты", "черри"],
+      "pl": ["pomidor", "pomidorów", "pomidorki koktajlowe"],
+      "de": ["tomate", "kirschtomaten"],
+      "es": ["tomate", "tomates cherry"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "bell_pepper",
+    "category": "food",
+    "names": {
+      "en": "Bell peppers",
+      "uk": "Перець болгарський",
+      "ru": "Перец болгарский",
+      "pl": "Papryka",
+      "de": "Paprika",
+      "es": "Pimientos"
+    },
+    "synonyms": {
+      "en": ["bell pepper", "sweet pepper", "paprika"],
+      "uk": ["перець солодкий", "болгарського перцю", "паприка"],
+      "ru": ["болгарский перец", "сладкий перец"],
+      "pl": ["papryki", "papryka słodka"],
+      "de": ["paprikaschoten"],
+      "es": ["pimiento", "pimiento morrón"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "lettuce",
+    "category": "food",
+    "names": {
+      "en": "Lettuce",
+      "uk": "Салат листовий",
+      "ru": "Салат листовой",
+      "pl": "Sałata",
+      "de": "Blattsalat",
+      "es": "Lechuga"
+    },
+    "synonyms": {
+      "en": ["romaine", "salad leaves", "iceberg"],
+      "uk": ["салат", "листя салату", "айсберг", "ромен"],
+      "ru": ["листья салата", "айсберг", "романо"],
+      "pl": ["sałaty", "sałata rzymska"],
+      "de": ["salat", "römersalat", "eisbergsalat"],
+      "es": ["lechuga romana"]
+    },
+    "pack": {
+      "qty": "200",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "dill",
+    "category": "food",
+    "names": {
+      "en": "Dill",
+      "uk": "Кріп",
+      "ru": "Укроп",
+      "pl": "Koperek",
+      "de": "Dill",
+      "es": "Eneldo"
+    },
+    "synonyms": {
+      "en": ["fresh dill", "herbs"],
+      "uk": ["кропу", "зелень"],
+      "ru": ["укропа", "зелень"],
+      "pl": ["koperku", "zielenina"],
+      "de": [],
+      "es": []
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "basil",
+    "category": "food",
+    "names": {
+      "en": "Basil",
+      "uk": "Базилік",
+      "ru": "Базилик",
+      "pl": "Bazylia",
+      "de": "Basilikum",
+      "es": "Albahaca"
+    },
+    "synonyms": {
+      "en": ["fresh basil"],
+      "uk": ["базиліку"],
+      "ru": ["базилика"],
+      "pl": ["bazylii"],
+      "de": [],
+      "es": []
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "cilantro",
+    "category": "food",
+    "names": {
+      "en": "Cilantro",
+      "uk": "Кінза",
+      "ru": "Кинза",
+      "pl": "Kolendra",
+      "de": "Koriandergrün",
+      "es": "Cilantro"
+    },
+    "synonyms": {
+      "en": ["coriander leaves", "fresh coriander"],
+      "uk": ["кінзи", "коріандр свіжий"],
+      "ru": ["кинзы", "кориандр"],
+      "pl": ["kolendry"],
+      "de": ["koriander"],
+      "es": []
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "avocado",
+    "category": "food",
+    "names": {
+      "en": "Avocado",
+      "uk": "Авокадо",
+      "ru": "Авокадо",
+      "pl": "Awokado",
+      "de": "Avocado",
+      "es": "Aguacate"
+    },
+    "synonyms": {
+      "en": ["avocados"],
+      "uk": [],
+      "ru": [],
+      "pl": [],
+      "de": ["avocados"],
+      "es": ["aguacates", "palta"]
+    },
+    "pack": {
+      "qty": "1",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "grapes",
+    "category": "food",
+    "names": {
+      "en": "Grapes",
+      "uk": "Виноград",
+      "ru": "Виноград",
+      "pl": "Winogrona",
+      "de": "Weintrauben",
+      "es": "Uvas"
+    },
+    "synonyms": {
+      "en": ["grape"],
+      "uk": ["винограду"],
+      "ru": ["винограда"],
+      "pl": ["winogron"],
+      "de": ["trauben"],
+      "es": ["uva"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "plums",
+    "category": "food",
+    "names": {
+      "en": "Plums",
+      "uk": "Сливи",
+      "ru": "Сливы",
+      "pl": "Śliwki",
+      "de": "Pflaumen",
+      "es": "Ciruelas"
+    },
+    "synonyms": {
+      "en": ["plum", "cherry plum"],
+      "uk": ["слива", "слив", "алича", "аличі"],
+      "ru": ["слива", "алыча", "алычи"],
+      "pl": ["śliwek", "mirabelki"],
+      "de": ["pflaume", "zwetschgen"],
+      "es": ["ciruela"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "apricots",
+    "category": "food",
+    "names": {
+      "en": "Apricots",
+      "uk": "Абрикоси",
+      "ru": "Абрикосы",
+      "pl": "Morele",
+      "de": "Aprikosen",
+      "es": "Albaricoques"
+    },
+    "synonyms": {
+      "en": ["apricot"],
+      "uk": ["абрикос", "абрикосів"],
+      "ru": ["абрикос", "абрикосов"],
+      "pl": ["moreli"],
+      "de": ["aprikose", "marillen"],
+      "es": ["albaricoque", "damascos"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "dates",
+    "category": "food",
+    "names": {
+      "en": "Dates",
+      "uk": "Фініки",
+      "ru": "Финики",
+      "pl": "Daktyle",
+      "de": "Datteln",
+      "es": "Dátiles"
+    },
+    "synonyms": {
+      "en": ["medjool dates"],
+      "uk": ["фініків"],
+      "ru": ["фиников"],
+      "pl": ["daktyli"],
+      "de": [],
+      "es": []
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "pickles",
+    "category": "food",
+    "names": {
+      "en": "Pickled cucumbers",
+      "uk": "Огірки солоні",
+      "ru": "Огурцы солёные",
+      "pl": "Ogórki kiszone",
+      "de": "Gewürzgurken",
+      "es": "Pepinillos"
+    },
+    "synonyms": {
+      "en": ["pickles", "gherkins"],
+      "uk": ["солоні огірки", "мариновані огірки", "корнішони"],
+      "ru": ["соленые огурцы", "маринованные огурцы", "корнишоны"],
+      "pl": ["ogórki konserwowe", "korniszony"],
+      "de": ["essiggurken", "cornichons"],
+      "es": ["pepinillos en vinagre"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "sauerkraut",
+    "category": "food",
+    "names": {
+      "en": "Sauerkraut",
+      "uk": "Капуста квашена",
+      "ru": "Квашеная капуста",
+      "pl": "Kapusta kiszona",
+      "de": "Sauerkraut",
+      "es": "Chucrut"
+    },
+    "synonyms": {
+      "en": ["pickled cabbage"],
+      "uk": ["квашена капуста", "квашеної капусти"],
+      "ru": ["капуста квашеная"],
+      "pl": ["kiszona kapusta"],
+      "de": [],
+      "es": ["col fermentada"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "green_peas",
+    "category": "food",
+    "names": {
+      "en": "Canned green peas",
+      "uk": "Горошок консервований",
+      "ru": "Горошек консервированный",
+      "pl": "Groszek konserwowy",
+      "de": "Erbsen aus der Dose",
+      "es": "Guisantes en conserva"
+    },
+    "synonyms": {
+      "en": ["green peas", "peas"],
+      "uk": ["горошок", "горошку", "зелений горошок"],
+      "ru": ["горошек", "зелёный горошек"],
+      "pl": ["groszek", "groszku"],
+      "de": ["erbsen"],
+      "es": ["guisantes", "arvejas"]
+    },
+    "pack": {
+      "qty": "400",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "olives",
+    "category": "food",
+    "names": {
+      "en": "Olives",
+      "uk": "Оливки",
+      "ru": "Оливки",
+      "pl": "Oliwki",
+      "de": "Oliven",
+      "es": "Aceitunas"
+    },
+    "synonyms": {
+      "en": ["black olives", "green olives"],
+      "uk": ["маслини", "оливок", "маслин"],
+      "ru": ["маслины", "оливок"],
+      "pl": ["oliwek"],
+      "de": [],
+      "es": []
+    },
+    "pack": {
+      "qty": "300",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "rice",
+    "category": "food",
+    "names": {
+      "en": "Rice",
+      "uk": "Рис",
+      "ru": "Рис",
+      "pl": "Ryż",
+      "de": "Reis",
+      "es": "Arroz"
+    },
+    "synonyms": {
+      "en": ["long grain rice", "round rice"],
+      "uk": ["рису", "рис довгозернистий"],
+      "ru": ["риса"],
+      "pl": ["ryżu"],
+      "de": [],
+      "es": []
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "buckwheat",
+    "category": "food",
+    "names": {
+      "en": "Buckwheat",
+      "uk": "Гречка",
+      "ru": "Гречка",
+      "pl": "Kasza gryczana",
+      "de": "Buchweizen",
+      "es": "Trigo sarraceno"
+    },
+    "synonyms": {
+      "en": ["buckwheat groats"],
+      "uk": ["гречки", "гречана крупа"],
+      "ru": ["гречки", "гречневая крупа"],
+      "pl": ["gryka"],
+      "de": [],
+      "es": ["alforfón"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "quinoa",
+    "category": "food",
+    "names": {
+      "en": "Quinoa",
+      "uk": "Кіноа",
+      "ru": "Киноа",
+      "pl": "Komosa ryżowa",
+      "de": "Quinoa",
+      "es": "Quinoa"
+    },
+    "synonyms": {
+      "en": [],
+      "uk": ["кіноа"],
+      "ru": [],
+      "pl": ["quinoa"],
+      "de": [],
+      "es": ["quinua"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "wheat_grain",
+    "category": "food",
+    "names": {
+      "en": "Wheat berries",
+      "uk": "Пшениця для куті",
+      "ru": "Пшеница для кутьи",
+      "pl": "Pszenica na kutię",
+      "de": "Weizenkörner",
+      "es": "Trigo en grano"
+    },
+    "synonyms": {
+      "en": ["wheat", "whole wheat grain"],
+      "uk": ["пшениця", "пшениці", "пшенична крупа"],
+      "ru": ["пшеница", "пшеницы"],
+      "pl": ["pszenica", "pszenicy"],
+      "de": ["weizen"],
+      "es": ["trigo"]
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "chickpeas",
+    "category": "food",
+    "names": {
+      "en": "Dried chickpeas",
+      "uk": "Нут",
+      "ru": "Нут",
+      "pl": "Ciecierzyca",
+      "de": "Kichererbsen",
+      "es": "Garbanzos"
+    },
+    "synonyms": {
+      "en": ["chickpeas", "garbanzo beans"],
+      "uk": ["нуту"],
+      "ru": ["нута"],
+      "pl": ["ciecierzycy"],
+      "de": [],
+      "es": []
+    },
+    "pack": {
+      "qty": "1000",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "tahini",
+    "category": "food",
+    "names": {
+      "en": "Tahini",
+      "uk": "Тахіні",
+      "ru": "Тахини",
+      "pl": "Tahini",
+      "de": "Tahini",
+      "es": "Tahini"
+    },
+    "synonyms": {
+      "en": ["sesame paste"],
+      "uk": ["кунжутна паста"],
+      "ru": ["кунжутная паста"],
+      "pl": ["pasta sezamowa"],
+      "de": ["sesampaste"],
+      "es": ["pasta de sésamo"]
+    },
+    "pack": {
+      "qty": "300",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "pine_nuts",
+    "category": "food",
+    "names": {
+      "en": "Pine nuts",
+      "uk": "Кедрові горіхи",
+      "ru": "Кедровые орехи",
+      "pl": "Orzeszki piniowe",
+      "de": "Pinienkerne",
+      "es": "Piñones"
+    },
+    "synonyms": {
+      "en": ["pignoli"],
+      "uk": ["кедрових горіхів"],
+      "ru": ["кедровых орехов"],
+      "pl": [],
+      "de": [],
+      "es": []
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "vinegar",
+    "category": "food",
+    "names": {
+      "en": "Vinegar 9%",
+      "uk": "Оцет 9%",
+      "ru": "Уксус 9%",
+      "pl": "Ocet 10%",
+      "de": "Essig",
+      "es": "Vinagre"
+    },
+    "synonyms": {
+      "en": ["vinegar", "white vinegar"],
+      "uk": ["оцет", "оцту"],
+      "ru": ["уксус", "уксуса"],
+      "pl": ["ocet", "octu"],
+      "de": ["branntweinessig"],
+      "es": ["vinagre blanco"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "ml"
+    }
+  },
+  {
+    "seedKey": "black_pepper",
+    "category": "food",
+    "names": {
+      "en": "Black pepper",
+      "uk": "Перець чорний мелений",
+      "ru": "Перец чёрный молотый",
+      "pl": "Pieprz czarny",
+      "de": "Schwarzer Pfeffer",
+      "es": "Pimienta negra"
+    },
+    "synonyms": {
+      "en": ["pepper", "ground pepper"],
+      "uk": ["перець чорний", "перцю", "чорний перець"],
+      "ru": ["чёрный перец", "перец", "перца"],
+      "pl": ["pieprz", "pieprzu"],
+      "de": ["pfeffer"],
+      "es": ["pimienta"]
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "pectin",
+    "category": "food",
+    "names": {
+      "en": "Pectin",
+      "uk": "Пектин",
+      "ru": "Пектин",
+      "pl": "Pektyna",
+      "de": "Pektin",
+      "es": "Pectina"
+    },
+    "synonyms": {
+      "en": ["jam setting sugar", "gelling agent"],
+      "uk": ["пектину", "желфікс"],
+      "ru": ["пектина", "желфикс"],
+      "pl": ["pektyny", "żelfix"],
+      "de": ["gelierzauber"],
+      "es": []
+    },
+    "pack": {
+      "qty": "25",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "breadcrumbs",
+    "category": "food",
+    "names": {
+      "en": "Breadcrumbs",
+      "uk": "Панірувальні сухарі",
+      "ru": "Панировочные сухари",
+      "pl": "Bułka tarta",
+      "de": "Paniermehl",
+      "es": "Pan rallado"
+    },
+    "synonyms": {
+      "en": ["bread crumbs", "panko"],
+      "uk": ["сухарі", "сухарів", "панко"],
+      "ru": ["сухари", "панко"],
+      "pl": ["bułki tartej"],
+      "de": ["semmelbrösel"],
+      "es": ["panko"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "lasagna_sheets",
+    "category": "food",
+    "names": {
+      "en": "Lasagna sheets",
+      "uk": "Листи для лазаньї",
+      "ru": "Листы для лазаньи",
+      "pl": "Makaron do lasagne",
+      "de": "Lasagneplatten",
+      "es": "Placas de lasaña"
+    },
+    "synonyms": {
+      "en": ["lasagne sheets", "lasagna noodles"],
+      "uk": ["листів для лазаньї", "лазанья"],
+      "ru": ["лазанья"],
+      "pl": ["płaty lasagne"],
+      "de": [],
+      "es": ["láminas de lasaña"]
+    },
+    "pack": {
+      "qty": "500",
+      "unit": "g"
+    }
+  },
+  {
+    "seedKey": "baguette",
+    "category": "food",
+    "names": {
+      "en": "Baguette",
+      "uk": "Багет",
+      "ru": "Багет",
+      "pl": "Bagietka",
+      "de": "Baguette",
+      "es": "Baguette"
+    },
+    "synonyms": {
+      "en": ["french bread", "ciabatta"],
+      "uk": ["багета", "чіабата"],
+      "ru": ["багета", "чиабатта"],
+      "pl": ["bagietki", "ciabatta"],
+      "de": ["ciabatta"],
+      "es": ["barra de pan"]
+    },
+    "pack": {
+      "qty": "1",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "burger_buns",
+    "category": "food",
+    "names": {
+      "en": "Mini burger buns",
+      "uk": "Булочки для бургерів",
+      "ru": "Булочки для бургеров",
+      "pl": "Bułki do burgerów",
+      "de": "Burgerbrötchen",
+      "es": "Panecillos de hamburguesa"
+    },
+    "synonyms": {
+      "en": ["burger buns", "slider buns"],
+      "uk": ["булочки", "булочок для бургерів"],
+      "ru": ["булочки"],
+      "pl": ["bułeczki"],
+      "de": ["mini-burgerbrötchen"],
+      "es": ["pan de hamburguesa"]
+    },
+    "pack": {
+      "qty": "12",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "tartlet_shells",
+    "category": "food",
+    "names": {
+      "en": "Tartlet shells",
+      "uk": "Тарталетки (основи)",
+      "ru": "Тарталетки (основы)",
+      "pl": "Tartaletki",
+      "de": "Tartelettes",
+      "es": "Tartaletas"
+    },
+    "synonyms": {
+      "en": ["tart shells", "tartlets"],
+      "uk": ["тарталетки", "тарталеток", "кошики"],
+      "ru": ["тарталетки", "корзиночки"],
+      "pl": ["babeczki do nadziewania"],
+      "de": ["teigschälchen"],
+      "es": ["bases de tartaleta"]
+    },
+    "pack": {
+      "qty": "20",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "paska_mold",
+    "category": "packaging",
+    "names": {
+      "en": "Paper baking mould",
+      "uk": "Паперова форма для паски",
+      "ru": "Бумажная форма для кулича",
+      "pl": "Papierowa forma do pieczenia",
+      "de": "Papierbackform",
+      "es": "Molde de papel"
+    },
+    "synonyms": {
+      "en": ["paper mold", "panettone mold"],
+      "uk": ["форма для паски", "паперова форма", "форми для пасок"],
+      "ru": ["форма для кулича", "бумажная форма"],
+      "pl": ["forma do babki"],
+      "de": ["panettone-form"],
+      "es": ["molde de panettone"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "dessert_cup",
+    "category": "packaging",
+    "names": {
+      "en": "Dessert cup with lid",
+      "uk": "Стаканчик для десерту з кришкою",
+      "ru": "Стаканчик для десерта с крышкой",
+      "pl": "Kubeczek na deser z pokrywką",
+      "de": "Dessertbecher mit Deckel",
+      "es": "Vaso de postre con tapa"
+    },
+    "synonyms": {
+      "en": ["dessert cups", "parfait cup"],
+      "uk": ["стаканчики", "стаканчик", "креманка одноразова"],
+      "ru": ["стаканчики", "креманка"],
+      "pl": ["kubeczki"],
+      "de": ["dessertbecher"],
+      "es": ["vasitos"]
+    },
+    "pack": {
+      "qty": "50",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "macaron_box",
+    "category": "packaging",
+    "names": {
+      "en": "Macaron box",
+      "uk": "Коробка для макарунів",
+      "ru": "Коробка для макарон",
+      "pl": "Pudełko na makaroniki",
+      "de": "Macaron-Box",
+      "es": "Caja para macarons"
+    },
+    "synonyms": {
+      "en": ["macaron gift box"],
+      "uk": ["коробка для макаронс"],
+      "ru": ["коробка для макаронс"],
+      "pl": [],
+      "de": ["macaronschachtel"],
+      "es": []
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "catering_tray",
+    "category": "packaging",
+    "names": {
+      "en": "Catering tray",
+      "uk": "Фуршетний піднос",
+      "ru": "Фуршетный поднос",
+      "pl": "Taca cateringowa",
+      "de": "Catering-Platte",
+      "es": "Bandeja de catering"
+    },
+    "synonyms": {
+      "en": ["party platter", "serving tray"],
+      "uk": ["піднос", "тарілка одноразова"],
+      "ru": ["поднос", "одноразовая тарелка"],
+      "pl": ["taca"],
+      "de": ["servierplatte"],
+      "es": ["bandeja"]
+    },
+    "pack": {
+      "qty": "10",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "canape_skewers",
+    "category": "other",
+    "names": {
+      "en": "Canapé skewers",
+      "uk": "Шпажки для канапе",
+      "ru": "Шпажки для канапе",
+      "pl": "Wykałaczki do koreczków",
+      "de": "Partyspieße",
+      "es": "Palillos para canapés"
+    },
+    "synonyms": {
+      "en": ["cocktail sticks", "skewers"],
+      "uk": ["шпажки", "шпажок"],
+      "ru": ["шпажки"],
+      "pl": ["szpadki"],
+      "de": ["zahnstocher"],
+      "es": ["brochetas"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "pcs"
+    }
+  },
+  {
+    "seedKey": "cake_pop_sticks",
+    "category": "other",
+    "names": {
+      "en": "Cake pop sticks",
+      "uk": "Палички для кейк-попсів",
+      "ru": "Палочки для кейк-попсов",
+      "pl": "Patyczki do cake pops",
+      "de": "Cake-Pop-Stiele",
+      "es": "Palitos para cake pops"
+    },
+    "synonyms": {
+      "en": ["lollipop sticks"],
+      "uk": ["палички", "паличок"],
+      "ru": ["палочки"],
+      "pl": ["patyczki"],
+      "de": ["lollistiele"],
+      "es": ["palitos"]
+    },
+    "pack": {
+      "qty": "100",
+      "unit": "pcs"
+    }
   }
 ]

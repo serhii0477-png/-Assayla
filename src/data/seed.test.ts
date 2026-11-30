@@ -95,8 +95,8 @@ describe('ingredient library (TZ §9)', () => {
 });
 
 describe('templates (TZ §7 feature 8)', () => {
-  it('has 23 product templates plus blank', () => {
-    expect(TEMPLATES).toHaveLength(24);
+  it('has 78 product templates plus blank', () => {
+    expect(TEMPLATES).toHaveLength(79);
     expect(TEMPLATES.at(-1)?.key).toBe('blank');
     expect(new Set(TEMPLATES.map((t) => t.key)).size).toBe(TEMPLATES.length);
   });

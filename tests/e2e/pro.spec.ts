@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test';
+import { pickTemplate } from './pick';
 
 /** TZ M7: in Mock billing the limits and triggers work and a "purchase" lifts them. */
 test('4th product → paywall → demo purchase → limit lifted', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Почати' }).click();
-  await page.getByRole('button', { name: 'Мило з основи' }).click();
+  await pickTemplate(page, 'Свічки, мило, декор', 'Мило з основи');
   const time = page.getByRole('heading', { name: 'Ваш час' });
   for (let i = 0; i < 10 && !(await time.isVisible()); i++) {
     await page.getByRole('button', { name: 'Пропустити', exact: true }).click();

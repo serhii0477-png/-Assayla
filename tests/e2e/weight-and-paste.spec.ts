@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { pickTemplate } from './pick';
 
 /**
  * v1.0.1: price per kg / per portion (result, card) and pasting a whole recipe at once.
@@ -10,7 +11,7 @@ test('sell by weight and by the slice; paste a whole recipe', async ({ page }) =
   });
   await page.goto('/');
   await page.getByRole('button', { name: 'Почати' }).click();
-  await page.getByRole('button', { name: 'Шоколадний торт', exact: true }).click();
+  await pickTemplate(page, 'Торти й десерти', 'Шоколадний торт');
   for (let step = 1; step <= 8; step++) {
     await expect(page.getByText(`${step} з 8`)).toBeVisible();
     await page.getByLabel('Ціна пачки').fill('50');

@@ -1,0 +1,38 @@
+/** Every picture a product can have (the person can pick any of them for their own items). */
+export const ILLUSTRATIONS = [
+  'cake',
+  'slice',
+  'cupcake',
+  'cookie',
+  'gingerbread',
+  'bonbon',
+  'macaron',
+  'eclair',
+  'brownie',
+  'roll',
+  'croissant',
+  'tart',
+  'glass',
+  'strawberry',
+  'paska',
+  'house',
+  'gift',
+  'bread',
+  'pizza',
+  'dumpling',
+  'pancakes',
+  'pot',
+  'bowl',
+  'drumstick',
+  'burger',
+  'skewer',
+  'platter',
+  'leaf',
+  'jar',
+  'candle',
+  'soap',
+  'diffuser',
+] as const;
+
+/** Pastel tile colours. */
+export const TONES = ['peach', 'lavender', 'mint', 'butter', 'rose', 'sky'] as const;

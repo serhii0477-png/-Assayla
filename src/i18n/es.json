@@ -115,14 +115,71 @@
     },
     "pick": {
       "title": "¿Qué haces?",
-      "hint": "Cargaremos ingredientes y tiempos típicos. Las cantidades son un ejemplo: cámbialas luego por las tuyas.",
+      "hint": "Abre una sección y toca una imagen: cargaremos los ingredientes y el tiempo típicos. Las cantidades son de ejemplo: cámbialas luego por las tuyas.",
       "groups": {
+        "holiday": "Fiestas y temporada",
         "desserts": "Tartas y postres",
+        "portion": "Postres individuales y mousses",
         "baking": "Horneados",
-        "kitchen": "Cocina casera",
+        "frozen": "Congelados caseros",
+        "kitchen": "Platos calientes",
+        "catering": "Picoteo y catering",
+        "salads": "Ensaladas y entrantes",
+        "preserves": "Conservas y salsas",
+        "healthy": "Comida saludable",
+        "gifts": "Cajas de regalo",
         "crafts": "Velas, jabón y decoración"
       },
-      "skip": "Omitir: empezar con un producto vacío"
+      "skip": "Omitir: empezar con un producto vacío",
+      "sectionCount_one": "{{count}} producto",
+      "sectionCount_other": "{{count}} productos",
+      "search": {
+        "label": "Buscar producto",
+        "placeholder": "Por ejemplo, stollen o borsch",
+        "voice": "Búsqueda por voz",
+        "voicePrompt": "Di lo que preparas",
+        "voiceFailed": "No se oyó bien: inténtalo de nuevo o escríbelo.",
+        "clear": "Borrar búsqueda",
+        "results_one": "{{count}} encontrado",
+        "results_other": "{{count}} encontrados",
+        "none": "No se encontró nada para «{{query}}».",
+        "create": "Crear «{{name}}»",
+        "results_many": "{{count}} encontrados"
+      },
+      "edit": {
+        "start": "Editar mosaicos",
+        "done": "Listo",
+        "hint": "Toca un mosaico para cambiar el nombre o la imagen. Añade los tuyos con «+ Producto propio».",
+        "badge": "Editar",
+        "hidden_one": "Ocultos: {{count}}",
+        "hidden_other": "Ocultos: {{count}}",
+        "show": "Mostrar de nuevo",
+        "hidden_many": "Ocultos: {{count}}"
+      },
+      "addOwn": "Producto propio",
+      "mine": "Tuyo",
+      "tile": {
+        "newTitle": "Producto propio",
+        "editTitle": "Editar mosaico",
+        "name": "Nombre",
+        "section": "Sección",
+        "picture": "Imagen",
+        "color": "Color",
+        "source": "Empezar desde",
+        "sourceBlank": "Un producto vacío",
+        "sourceHint": "Se copian los ingredientes, el tiempo y los precios del producto elegido.",
+        "save": "Guardar",
+        "add": "Añadir a la sección",
+        "hide": "Ocultar de la sección",
+        "reset": "Volver al original",
+        "delete": "Eliminar",
+        "added": "Añadido a «{{section}}»",
+        "saved": "Mosaico actualizado",
+        "deleted": "Eliminado",
+        "hiddenDone": "Oculto. Recupéralo en «Editar mosaicos».",
+        "nameRequired": "Escribe un nombre"
+      },
+      "sectionCount_many": "{{count}} productos"
     },
     "prices": {
       "title": "Precios rápidos",
@@ -223,6 +280,19 @@
       "up": "En 30 días tus costes subieron de media un {{pct}}.",
       "down": "En 30 días tus costes bajaron de media un {{pct}}.",
       "top": "El que más: {{name}} {{pct}}."
+    },
+    "view": {
+      "label": "Vista",
+      "tiles": "Mosaicos",
+      "list": "Lista",
+      "table": "Tabla",
+      "smaller": "Mosaicos más pequeños",
+      "bigger": "Mosaicos más grandes",
+      "product": "Producto",
+      "cost": "Coste",
+      "price": "Precio",
+      "margin": "Margen",
+      "pinchHint": "Junta o separa dos dedos para cambiar el tamaño de los mosaicos."
     }
   },
   "pantry": {
@@ -599,5 +669,49 @@
     "denied": "Las notificaciones de Assayla están desactivadas: actívalas en los ajustes del teléfono.",
     "enabled": "Hecho: te lo recordaremos dentro de 2 semanas.",
     "enabledMonth": "Listo: te lo recordaremos en un mes."
+  },
+  "look": {
+    "picture": {
+      "cake": "Tarta",
+      "slice": "Porción de tarta",
+      "cupcake": "Cupcake",
+      "cookie": "Galleta",
+      "gingerbread": "Galleta de jengibre",
+      "bonbon": "Bombón",
+      "macaron": "Macaron",
+      "eclair": "Éclair",
+      "brownie": "Brownie",
+      "roll": "Rollo",
+      "croissant": "Cruasán",
+      "tart": "Tarta",
+      "glass": "Postre en vaso",
+      "strawberry": "Fresa",
+      "paska": "Pan de Pascua",
+      "house": "Casita de jengibre",
+      "gift": "Regalo",
+      "bread": "Pan",
+      "pizza": "Pizza",
+      "dumpling": "Empanadilla",
+      "pancakes": "Tortitas",
+      "pot": "Olla",
+      "bowl": "Bol",
+      "drumstick": "Muslo de pollo",
+      "burger": "Hamburguesa",
+      "skewer": "Canapé",
+      "platter": "Tabla",
+      "leaf": "Hoja",
+      "jar": "Tarro",
+      "candle": "Vela",
+      "soap": "Jabón",
+      "diffuser": "Difusor"
+    },
+    "tone": {
+      "peach": "Melocotón",
+      "lavender": "Lavanda",
+      "mint": "Menta",
+      "butter": "Mantequilla",
+      "rose": "Rosa",
+      "sky": "Celeste"
+    }
   }
 }

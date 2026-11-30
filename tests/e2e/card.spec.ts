@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { pickTemplate } from './pick';
 
 /**
  * TZ M6: the customer card exports as PNG and PDF in ≤ 3 taps from the product, long names are
@@ -15,11 +16,19 @@ test.beforeEach(async ({ page }) => {
 
 async function quickProduct(
   page: Page,
-  t: { start: string; pick: string; skip: string; time: string; show: string; save: string },
+  t: {
+    start: string;
+    section: string;
+    pick: string;
+    skip: string;
+    time: string;
+    show: string;
+    save: string;
+  },
 ) {
   await page.goto('/');
   await page.getByRole('button', { name: t.start }).click();
-  await page.getByRole('button', { name: t.pick, exact: true }).click();
+  await pickTemplate(page, t.section, t.pick);
   // Skip all prices; the card can still be made (with the recommended price).
   const timeHeading = page.getByRole('heading', { name: t.time });
   for (let i = 0; i < 10 && !(await timeHeading.isVisible()); i++) {
@@ -39,6 +48,7 @@ function pngSize(file: string): { width: number; height: number } {
 test('uk: share a card as PNG and PDF; long name is not cut', async ({ page }) => {
   await quickProduct(page, {
     start: 'Почати',
+    section: 'Торти й десерти',
     pick: 'Шоколадний торт',
     skip: 'Пропустити',
     time: 'Ваш час',
@@ -90,6 +100,7 @@ test('uk: share a card as PNG and PDF; long name is not cut', async ({ page }) =
 test('en: card renders and exports @en', async ({ page }) => {
   await quickProduct(page, {
     start: 'Start',
+    section: 'Baking',
     pick: 'Cookies',
     skip: 'Skip',
     time: 'Your time',

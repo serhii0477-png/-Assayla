@@ -2,8 +2,11 @@
 // ingredients.def.mjs). Format per language: "Display name|synonym|synonym…" — synonyms include
 // common inflected forms ("300 г муки", "200 g mąki") so the text parser recognises them.
 
+import { MORE_NAMES } from './ingredients.more.mjs';
+
 /** @type {Record<string, Record<'ru'|'pl'|'de'|'es', string>>} */
 export const NAMES = {
+  ...MORE_NAMES,
   mascarpone: {
     ru: 'Маскарпоне',
     pl: 'Mascarpone',

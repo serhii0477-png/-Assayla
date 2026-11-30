@@ -7,6 +7,8 @@
 // common inflected forms), pack [qty, unit] (typical package size, used as the default in quick
 // price entry), density {fdc, portion} and/or piece {fdc, portion}.
 
+import { MORE_INGREDIENTS } from './ingredients.more.mjs';
+
 const C = (fdc, portion) => ({ fdc, portion });
 
 /** @type {Array<Record<string, any>>} */
@@ -1041,4 +1043,6 @@ export const INGREDIENTS = [
     syn: { en: ['bakery bag', 'kraft bag'], uk: ['крафт-пакет', 'пакет паперовий'] },
     pack: [100, 'pcs'],
   },
+  // 1.0.6 sections (holiday, frozen, catering, salads, preserves, healthy, gifts, hot dishes).
+  ...MORE_INGREDIENTS,
 ];

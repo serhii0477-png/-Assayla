@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { pickTemplate } from './pick';
 
 /** The customer-card photo: whole or filling the frame, moved any way, pinch/slider zoom. */
 
@@ -8,7 +9,7 @@ test('card photo: whole photo, move in any direction, pinch zoom, export', async
   });
   await page.goto('/');
   await page.getByRole('button', { name: 'Почати' }).click();
-  await page.getByRole('button', { name: 'Печиво', exact: true }).click();
+  await pickTemplate(page, 'Випічка', 'Печиво');
   for (let step = 1; step <= 7; step++) {
     await expect(page.getByText(`${step} з 7`)).toBeVisible();
     await page.getByRole('button', { name: 'Пропустити', exact: true }).click();

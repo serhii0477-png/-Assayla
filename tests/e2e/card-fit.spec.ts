@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { pickTemplate } from './pick';
 
 /**
  * 1.0.5: with a photo and everything switched on, the price used to be pushed past the bottom of
@@ -12,7 +13,7 @@ async function productCard(page: Page) {
   });
   await page.goto('/');
   await page.getByRole('button', { name: 'Почати' }).click();
-  await page.getByRole('button', { name: 'Шоколадний торт', exact: true }).click();
+  await pickTemplate(page, 'Торти й десерти', 'Шоколадний торт');
   // Skip all prices; the card still gets the recommended price.
   const timeHeading = page.getByRole('heading', { name: 'Ваш час' });
   for (let i = 0; i < 10 && !(await timeHeading.isVisible()); i++) {

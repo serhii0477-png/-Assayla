@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { pickTemplate } from './pick';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
@@ -64,7 +65,14 @@ async function walk(page: Page, check: (screen: string) => Promise<void>) {
   await page.getByRole('button', { name: 'Почати' }).click();
   await expect(page.getByRole('heading', { name: 'Що ви робите?' })).toBeVisible();
   await check('what do you make');
-  await page.getByRole('button', { name: 'Печиво', exact: true }).click();
+  await page.getByRole('button', { name: /^Святкове й сезонне/ }).click();
+  await expect(page.getByRole('button', { name: 'Паска', exact: true })).toBeVisible();
+  await check('what do you make: open section');
+  await page.getByRole('button', { name: 'Свій виріб' }).click();
+  await expect(page.getByRole('dialog', { name: 'Свій виріб' })).toBeVisible();
+  await check('own tile sheet');
+  await page.getByRole('dialog').getByRole('button', { name: 'Закрити' }).first().click();
+  await pickTemplate(page, 'Випічка', 'Печиво');
   await expect(page.getByText('1 з 7')).toBeVisible();
   await check('quick prices');
   await page.getByLabel('Ціна пачки').fill('48');
@@ -84,6 +92,13 @@ async function walk(page: Page, check: (screen: string) => Promise<void>) {
   await page.getByRole('button', { name: 'Зберегти виріб' }).click();
   await expect(page.getByRole('heading', { name: 'Привіт!' })).toBeVisible();
   await check('home');
+  await page.getByRole('button', { name: 'Список' }).click();
+  await expect(page.getByTestId('home-products')).toHaveAttribute('data-view', 'list');
+  await check('home: list');
+  await page.getByRole('button', { name: 'Таблиця' }).click();
+  await expect(page.getByRole('table')).toBeVisible();
+  await check('home: table');
+  await page.getByRole('button', { name: 'Плитки' }).click();
   await page.getByRole('link', { name: /Печиво/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Печиво' })).toBeVisible();
   await check('product editor');

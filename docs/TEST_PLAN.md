@@ -234,3 +234,9 @@ On a phone (`builds/Assayla-1.0.4-debug.apk`): card → add a square or portrait
 Automated: `card-fit.spec.ts` (all three styles, full content: price whole and centred, photo not over the name), `card-layout.test.ts` (squeeze levels).
 
 On a phone (`builds/Assayla-1.0.5-debug.apk`): card with a photo, description, ingredients, weight and brand → in «Класичний», «Мінімалізм», «Яскравий» the price is whole and centred, no half-cut lines, the photo doesn't cover the name; share the picture → same as the preview.
+
+## 1.0.6 — Home views, sections, own tiles, search
+
+Automated: `picker.test.ts` (12 sections, every template once with a picture, edits, own items, search incl. phrases), `TemplatePicker.test.tsx` (folded → open → create; search → create «…»; own tile from your product → copy; rename/picture/hide/show; Home tiles S/M/L, list, table remembered), `seed.test.ts` (78 templates, ≤ 8 items, library only), e2e: every flow opens a section first; `first-minutes` checks the 12 sections and search; a11y covers an open section, the own-tile sheet, list and table.
+
+On a phone (`builds/Assayla-1.0.6-debug.apk`): Home → switch tiles / list / table, −/+ and pinch on tiles; New product → open/close sections, search by typing and by the microphone, «+ Свій виріб» based on your product, «Змінити плитки» → rename, picture, hide, show again.

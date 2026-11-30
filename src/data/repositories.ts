@@ -6,6 +6,7 @@ import { CHANNEL_PRESETS, defaultSettings, presetChannels } from './defaults';
 import { libraryItem } from './library';
 import { compact, toRecipe } from './mappers';
 import type {
+  LookRecord,
   ChannelRecord,
   IngredientRecord,
   PhotoRecord,
@@ -292,6 +293,8 @@ export function recipesRepo(db: AssaylaDB) {
       templateKey: string,
       lang: Language,
       settings: Pick<SettingsRecord, 'defaultHiddenTimePct' | 'defaultUtilitiesPerBatch'>,
+      /** The person's own name / picture for this tile ("What do you make?"). */
+      overrides: { name?: string | undefined; look?: LookRecord | undefined } = {},
     ): Promise<RecipeRecord> {
       const template = getTemplate(templateKey);
       if (!template) throw new RecordNotFoundError('template', templateKey);
@@ -323,7 +326,7 @@ export function recipesRepo(db: AssaylaDB) {
         const t = now();
         const record: RecipeRecord = {
           id: newId(),
-          name: template.names[lang],
+          name: overrides.name?.trim() || template.names[lang],
           kind: template.kind,
           yieldQty: template.yieldQty,
           yieldUnit: template.yieldUnit,
@@ -334,6 +337,7 @@ export function recipesRepo(db: AssaylaDB) {
           utilitiesPerBatch: settings.defaultUtilitiesPerBatch,
           overheadPct: 0,
           templateKey,
+          ...(overrides.look ? { look: overrides.look } : {}),
           createdAt: t,
           updatedAt: t,
         };

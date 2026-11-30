@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { pickTemplate } from './pick';
 
 /** TZ M4: product editor — text entry, checklist, what-if, shopping list, duplicate, delete + undo. */
 test('edit a product: type an ingredient, add hidden costs, try what-if, make ×2', async ({
@@ -6,7 +7,7 @@ test('edit a product: type an ingredient, add hidden costs, try what-if, make ×
 }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Почати' }).click();
-  await page.getByRole('button', { name: 'Печиво', exact: true }).click();
+  await pickTemplate(page, 'Випічка', 'Печиво');
   // Quick prices: flour 40 per 1 kg, rest skipped.
   await page.getByLabel('Ціна пачки').fill('40');
   await page.getByRole('button', { name: 'Далі' }).click();

@@ -115,14 +115,74 @@
     },
     "pick": {
       "title": "Co robisz?",
-      "hint": "Wczytamy typowe składniki i czas. Ilości to przykład — później zmień je na swoje.",
+      "hint": "Otwórz sekcję i stuknij obrazek: wczytamy typowe składniki i czas. Ilości są przykładowe — później zmień je na swoje.",
       "groups": {
+        "holiday": "Święta i sezon",
         "desserts": "Torty i desery",
+        "portion": "Desery porcjowe i musowe",
         "baking": "Wypieki",
-        "kitchen": "Kuchnia domowa",
+        "frozen": "Mrożonki domowe",
+        "kitchen": "Dania na ciepło",
+        "catering": "Przekąski i catering",
+        "salads": "Sałatki i przystawki",
+        "preserves": "Przetwory i sosy",
+        "healthy": "Zdrowe jedzenie",
+        "gifts": "Zestawy prezentowe",
         "crafts": "Świece, mydło, dekoracje"
       },
-      "skip": "Pomiń — zacznij od pustego produktu"
+      "skip": "Pomiń — zacznij od pustego produktu",
+      "sectionCount_one": "{{count}} produkt",
+      "sectionCount_few": "{{count}} produkty",
+      "sectionCount_many": "{{count}} produktów",
+      "sectionCount_other": "{{count}} produktu",
+      "search": {
+        "label": "Znajdź produkt",
+        "placeholder": "Na przykład babka albo barszcz",
+        "voice": "Wyszukiwanie głosowe",
+        "voicePrompt": "Powiedz, co robisz",
+        "voiceFailed": "Nie udało się usłyszeć — spróbuj ponownie lub wpisz.",
+        "clear": "Wyczyść wyszukiwanie",
+        "results_one": "Znaleziono {{count}}",
+        "results_few": "Znaleziono {{count}}",
+        "results_many": "Znaleziono {{count}}",
+        "results_other": "Znaleziono {{count}}",
+        "none": "Nic nie znaleziono dla „{{query}}”.",
+        "create": "Utwórz „{{name}}”"
+      },
+      "edit": {
+        "start": "Edytuj kafelki",
+        "done": "Gotowe",
+        "hint": "Stuknij kafelek, aby zmienić nazwę lub obrazek. Własne produkty dodasz przyciskiem „+ Własny produkt”.",
+        "badge": "Edytuj",
+        "hidden_one": "Ukryte: {{count}}",
+        "hidden_few": "Ukryte: {{count}}",
+        "hidden_many": "Ukryte: {{count}}",
+        "hidden_other": "Ukryte: {{count}}",
+        "show": "Pokaż ponownie"
+      },
+      "addOwn": "Własny produkt",
+      "mine": "Twój",
+      "tile": {
+        "newTitle": "Własny produkt",
+        "editTitle": "Edytuj kafelek",
+        "name": "Nazwa",
+        "section": "Sekcja",
+        "picture": "Obrazek",
+        "color": "Kolor",
+        "source": "Zacznij od",
+        "sourceBlank": "Pustego produktu",
+        "sourceHint": "Składniki, czas i ceny zostaną skopiowane z wybranego produktu.",
+        "save": "Zapisz",
+        "add": "Dodaj do sekcji",
+        "hide": "Ukryj w sekcji",
+        "reset": "Przywróć oryginał",
+        "delete": "Usuń",
+        "added": "Dodano do sekcji „{{section}}”",
+        "saved": "Kafelek zmieniony",
+        "deleted": "Usunięto",
+        "hiddenDone": "Ukryto. Przywrócisz go w trybie „Edytuj kafelki”.",
+        "nameRequired": "Wpisz nazwę"
+      }
     },
     "prices": {
       "title": "Szybkie ceny",
@@ -224,6 +284,19 @@
       "up": "W ciągu 30 dni koszt Twoich produktów wzrósł średnio o {{pct}}.",
       "down": "W ciągu 30 dni koszt Twoich produktów spadł średnio o {{pct}}.",
       "top": "Najbardziej: {{name}} {{pct}}."
+    },
+    "view": {
+      "label": "Widok",
+      "tiles": "Kafelki",
+      "list": "Lista",
+      "table": "Tabela",
+      "smaller": "Mniejsze kafelki",
+      "bigger": "Większe kafelki",
+      "product": "Produkt",
+      "cost": "Koszt",
+      "price": "Cena",
+      "margin": "Marża",
+      "pinchHint": "Zsuń lub rozsuń dwa palce, aby zmienić rozmiar kafelków."
     }
   },
   "pantry": {
@@ -608,5 +681,49 @@
     "denied": "Powiadomienia Assayla są wyłączone — włącz je w ustawieniach telefonu.",
     "enabled": "Gotowe — przypomnimy za 2 tygodnie.",
     "enabledMonth": "Gotowe — przypomnimy za miesiąc."
+  },
+  "look": {
+    "picture": {
+      "cake": "Tort",
+      "slice": "Kawałek ciasta",
+      "cupcake": "Babeczka",
+      "cookie": "Ciastko",
+      "gingerbread": "Piernik",
+      "bonbon": "Cukierek",
+      "macaron": "Makaronik",
+      "eclair": "Ekler",
+      "brownie": "Brownie",
+      "roll": "Bułeczka",
+      "croissant": "Rogalik",
+      "tart": "Tarta",
+      "glass": "Deser w kubeczku",
+      "strawberry": "Truskawka",
+      "paska": "Babka",
+      "house": "Domek z piernika",
+      "gift": "Prezent",
+      "bread": "Chleb",
+      "pizza": "Pizza",
+      "dumpling": "Pieróg",
+      "pancakes": "Naleśniki",
+      "pot": "Garnek",
+      "bowl": "Miska",
+      "drumstick": "Udko",
+      "burger": "Burger",
+      "skewer": "Koreczek",
+      "platter": "Półmisek",
+      "leaf": "Listek",
+      "jar": "Słoik",
+      "candle": "Świeca",
+      "soap": "Mydło",
+      "diffuser": "Dyfuzor"
+    },
+    "tone": {
+      "peach": "Brzoskwiniowy",
+      "lavender": "Lawendowy",
+      "mint": "Miętowy",
+      "butter": "Maślany",
+      "rose": "Różowy",
+      "sky": "Błękitny"
+    }
   }
 }

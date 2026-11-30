@@ -123,8 +123,16 @@ test('store screenshots', async ({ page }, info) => {
   await page.getByLabel(t('onboarding.welcome.nameLabel')).fill(NAME[lang] ?? 'Anna');
   await page.getByRole('button', { name: t('onboarding.welcome.start') }).click();
 
+  // "What do you make?": find the product by name (sections start folded).
+  const pick = async (key: string) => {
+    await page
+      .getByRole('searchbox', { name: t('onboarding.pick.search.label') })
+      .fill(template(key));
+    await page.getByRole('button', { name: template(key), exact: true }).click();
+  };
+
   // Product 1: chocolate cake — quick prices (02), result (01), real hourly pay (05).
-  await page.getByRole('button', { name: template('cake'), exact: true }).click();
+  await pick('cake');
   await quickPrices(3);
   await finishTime(true);
   await shot('01-result');
@@ -142,7 +150,7 @@ test('store screenshots', async ({ page }, info) => {
     ['soy_candle', 15],
   ] as const) {
     await page.getByRole('button', { name: t('home.newProduct') }).click();
-    await page.getByRole('button', { name: template(key), exact: true }).click();
+    await pick(key);
     await quickPrices();
     await finishTime(false);
     await currentPrice.fill(money(price));

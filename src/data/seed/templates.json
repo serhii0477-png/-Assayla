@@ -1269,6 +1269,3094 @@
     ]
   },
   {
+    "key": "paska",
+    "names": {
+      "en": "Easter bread (paska)",
+      "uk": "Паска",
+      "ru": "Кулич",
+      "pl": "Babka wielkanocna (paska)",
+      "de": "Osterbrot (Paska)",
+      "es": "Pan de Pascua (paska)"
+    },
+    "kind": "food",
+    "yieldQty": "4",
+    "yieldUnit": "pcs",
+    "activeMinutes": "240",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "1000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "300",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "6",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "yeast_dry",
+        "qty": "14",
+        "unit": "g"
+      },
+      {
+        "seedKey": "raisins",
+        "qty": "150",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "paska_mold",
+        "qty": "4",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "cheese_paska",
+    "names": {
+      "en": "Cottage cheese paska",
+      "uk": "Сирна паска",
+      "ru": "Творожная пасха",
+      "pl": "Pascha twarogowa",
+      "de": "Quark-Pascha",
+      "es": "Pascha de requesón"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "60",
+    "lines": [
+      {
+        "seedKey": "cottage_cheese",
+        "qty": "1000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sour_cream",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg_yolk",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "raisins",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "vanilla_sugar",
+        "qty": "10",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "kutia",
+    "names": {
+      "en": "Kutia",
+      "uk": "Кутя",
+      "ru": "Кутья",
+      "pl": "Kutia",
+      "de": "Kutja",
+      "es": "Kutia"
+    },
+    "kind": "food",
+    "yieldQty": "2",
+    "yieldUnit": "kg",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "wheat_grain",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "poppy_seeds",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "honey",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "walnuts",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "raisins",
+        "qty": "100",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "gingerbread_house",
+    "names": {
+      "en": "Gingerbread house",
+      "uk": "Пряниковий будиночок",
+      "ru": "Пряничный домик",
+      "pl": "Domek z piernika",
+      "de": "Lebkuchenhaus",
+      "es": "Casita de jengibre"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "300",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "honey",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "brown_sugar",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "cinnamon",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg_white",
+        "qty": "2",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "powdered_sugar",
+        "qty": "400",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cake_board",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "number_cake",
+    "names": {
+      "en": "Number cake",
+      "uk": "Торт-цифра",
+      "ru": "Торт-цифра",
+      "pl": "Tort cyferka",
+      "de": "Zahlentorte",
+      "es": "Tarta de número"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "180",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "250",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "4",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "cream_cheese",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "200",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "strawberries",
+        "qty": "300",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cake_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "wedding_cake",
+    "names": {
+      "en": "Tiered wedding cake",
+      "uk": "Весільний ярусний торт",
+      "ru": "Свадебный ярусный торт",
+      "pl": "Piętrowy tort weselny",
+      "de": "Mehrstöckige Hochzeitstorte",
+      "es": "Tarta nupcial de pisos"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "600",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "1500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "1200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "900",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "24",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "1000",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "cream_cheese",
+        "qty": "1500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "fondant",
+        "qty": "2000",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cake_board",
+        "qty": "3",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "stollen",
+    "names": {
+      "en": "Christmas stollen",
+      "uk": "Різдвяний штолен",
+      "ru": "Рождественский штоллен",
+      "pl": "Strucla świąteczna (stollen)",
+      "de": "Christstollen",
+      "es": "Stollen navideño"
+    },
+    "kind": "food",
+    "yieldQty": "2",
+    "yieldUnit": "pcs",
+    "activeMinutes": "180",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "250",
+        "unit": "g"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "120",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "yeast_dry",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "raisins",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "almonds",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "powdered_sugar",
+        "qty": "100",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "gift_box",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "napoleon",
+    "names": {
+      "en": "Napoleon cake",
+      "uk": "Наполеон",
+      "ru": "Наполеон",
+      "pl": "Tort Napoleon",
+      "de": "Napoleon-Torte",
+      "es": "Tarta Napoleón"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "180",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "1000",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cornstarch",
+        "qty": "60",
+        "unit": "g"
+      },
+      {
+        "seedKey": "vanilla_sugar",
+        "qty": "10",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cake_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "mousse_cakes",
+    "names": {
+      "en": "Mousse cakes",
+      "uk": "Мусові тістечка",
+      "ru": "Муссовые пирожные",
+      "pl": "Ciastka musowe",
+      "de": "Mousse-Törtchen",
+      "es": "Pastelitos de mousse"
+    },
+    "kind": "food",
+    "yieldQty": "12",
+    "yieldUnit": "pcs",
+    "activeMinutes": "150",
+    "lines": [
+      {
+        "seedKey": "heavy_cream",
+        "qty": "500",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "white_chocolate",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "gelatin",
+        "qty": "15",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "raspberries",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "flour_almond",
+        "qty": "100",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cupcake_box",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "fruit_tart",
+    "names": {
+      "en": "Fruit tart",
+      "uk": "Фруктовий тарт",
+      "ru": "Фруктовый тарт",
+      "pl": "Tarta owocowa",
+      "de": "Obsttarte",
+      "es": "Tarta de frutas"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "120",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "250",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "powdered_sugar",
+        "qty": "80",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "500",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "cornstarch",
+        "qty": "40",
+        "unit": "g"
+      },
+      {
+        "seedKey": "strawberries",
+        "qty": "300",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cake_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "panna_cotta",
+    "names": {
+      "en": "Panna cotta",
+      "uk": "Панакота",
+      "ru": "Панакота",
+      "pl": "Panna cotta",
+      "de": "Panna cotta",
+      "es": "Panna cotta"
+    },
+    "kind": "food",
+    "yieldQty": "6",
+    "yieldUnit": "pcs",
+    "activeMinutes": "30",
+    "lines": [
+      {
+        "seedKey": "heavy_cream",
+        "qty": "600",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "200",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "80",
+        "unit": "g"
+      },
+      {
+        "seedKey": "gelatin",
+        "qty": "12",
+        "unit": "g"
+      },
+      {
+        "seedKey": "vanilla_extract",
+        "qty": "5",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "raspberries",
+        "qty": "200",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "dessert_cup",
+        "qty": "6",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "trifle",
+    "names": {
+      "en": "Trifle in a cup",
+      "uk": "Трайфл у стаканчику",
+      "ru": "Трайфл в стаканчике",
+      "pl": "Trifle w kubeczku",
+      "de": "Trifle im Becher",
+      "es": "Trifle en vasito"
+    },
+    "kind": "food",
+    "yieldQty": "8",
+    "yieldUnit": "pcs",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "mascarpone",
+        "qty": "250",
+        "unit": "g"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "200",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "strawberries",
+        "qty": "300",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "dessert_cup",
+        "qty": "8",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "cake_pops",
+    "names": {
+      "en": "Cake pops",
+      "uk": "Кейк-попси",
+      "ru": "Кейк-попсы",
+      "pl": "Cake pops",
+      "de": "Cake Pops",
+      "es": "Cake pops"
+    },
+    "kind": "food",
+    "yieldQty": "20",
+    "yieldUnit": "pcs",
+    "activeMinutes": "120",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "2",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "cream_cheese",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "white_chocolate",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sprinkles",
+        "qty": "20",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cake_pop_sticks",
+        "qty": "20",
+        "unit": "pcs"
+      }
+    ],
+    "packaging": []
+  },
+  {
+    "key": "chocolate_mousse",
+    "names": {
+      "en": "Chocolate mousse",
+      "uk": "Шоколадний мус",
+      "ru": "Шоколадный мусс",
+      "pl": "Mus czekoladowy",
+      "de": "Schokoladenmousse",
+      "es": "Mousse de chocolate"
+    },
+    "kind": "food",
+    "yieldQty": "8",
+    "yieldUnit": "pcs",
+    "activeMinutes": "40",
+    "lines": [
+      {
+        "seedKey": "dark_chocolate",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "400",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "4",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "50",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cocoa",
+        "qty": "10",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "dessert_cup",
+        "qty": "8",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "croissants",
+    "names": {
+      "en": "Croissants",
+      "uk": "Круасани",
+      "ru": "Круассаны",
+      "pl": "Rogaliki francuskie (croissanty)",
+      "de": "Croissants",
+      "es": "Cruasanes"
+    },
+    "kind": "food",
+    "yieldQty": "12",
+    "yieldUnit": "pcs",
+    "activeMinutes": "240",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "250",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "60",
+        "unit": "g"
+      },
+      {
+        "seedKey": "yeast_dry",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "paper_bag",
+        "qty": "12",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "pyrizhky",
+    "names": {
+      "en": "Cabbage hand pies",
+      "uk": "Пиріжки з капустою",
+      "ru": "Пирожки с капустой",
+      "pl": "Pierożki drożdżowe z kapustą",
+      "de": "Teigtaschen mit Kohl",
+      "es": "Empanadillas de repollo"
+    },
+    "kind": "food",
+    "yieldQty": "20",
+    "yieldUnit": "pcs",
+    "activeMinutes": "150",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "300",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "yeast_dry",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "30",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "2",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "cabbage",
+        "qty": "800",
+        "unit": "g"
+      },
+      {
+        "seedKey": "onion",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sunflower_oil",
+        "qty": "80",
+        "unit": "ml"
+      }
+    ],
+    "packaging": []
+  },
+  {
+    "key": "apple_pie",
+    "names": {
+      "en": "Apple sponge pie (sharlotka)",
+      "uk": "Шарлотка з яблуками",
+      "ru": "Шарлотка с яблоками",
+      "pl": "Szarlotka",
+      "de": "Apfelkuchen (Scharlotka)",
+      "es": "Bizcocho de manzana (sharlotka)"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "30",
+    "lines": [
+      {
+        "seedKey": "egg",
+        "qty": "4",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "apple",
+        "qty": "800",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cinnamon",
+        "qty": "3",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "20",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cake_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "pelmeni",
+    "names": {
+      "en": "Pelmeni",
+      "uk": "Пельмені",
+      "ru": "Пельмени",
+      "pl": "Pielmieni",
+      "de": "Pelmeni",
+      "es": "Pelmeni"
+    },
+    "kind": "food",
+    "yieldQty": "1.5",
+    "yieldUnit": "kg",
+    "activeMinutes": "150",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "water",
+        "qty": "250",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "minced_meat",
+        "qty": "800",
+        "unit": "g"
+      },
+      {
+        "seedKey": "onion",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "black_pepper",
+        "qty": "3",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "varenyky_potato",
+    "names": {
+      "en": "Varenyky with potato",
+      "uk": "Вареники з картоплею",
+      "ru": "Вареники с картошкой",
+      "pl": "Pierogi ruskie",
+      "de": "Wareniki mit Kartoffeln",
+      "es": "Varenyky de patata"
+    },
+    "kind": "food",
+    "yieldQty": "1.8",
+    "yieldUnit": "kg",
+    "activeMinutes": "120",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "water",
+        "qty": "200",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "potato",
+        "qty": "1000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "onion",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sunflower_oil",
+        "qty": "50",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "10",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "holubtsi",
+    "names": {
+      "en": "Cabbage rolls (holubtsi)",
+      "uk": "Голубці",
+      "ru": "Голубцы",
+      "pl": "Gołąbki",
+      "de": "Kohlrouladen",
+      "es": "Rollitos de col"
+    },
+    "kind": "food",
+    "yieldQty": "20",
+    "yieldUnit": "pcs",
+    "activeMinutes": "120",
+    "lines": [
+      {
+        "seedKey": "cabbage",
+        "qty": "1500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "minced_meat",
+        "qty": "700",
+        "unit": "g"
+      },
+      {
+        "seedKey": "rice",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "onion",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "carrot",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "tomato_passata",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "10",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "crepes_meat",
+    "names": {
+      "en": "Crêpes with meat",
+      "uk": "Млинці з м’ясом",
+      "ru": "Блинчики с мясом",
+      "pl": "Naleśniki z mięsem",
+      "de": "Pfannkuchen mit Fleisch",
+      "es": "Crepes de carne"
+    },
+    "kind": "food",
+    "yieldQty": "20",
+    "yieldUnit": "pcs",
+    "activeMinutes": "120",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "700",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sunflower_oil",
+        "qty": "40",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "minced_meat",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "onion",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "8",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "cutlets",
+    "names": {
+      "en": "Meat patties (cutlets)",
+      "uk": "Котлети",
+      "ru": "Котлеты",
+      "pl": "Kotlety mielone",
+      "de": "Frikadellen",
+      "es": "Filetes rusos (albóndigas)"
+    },
+    "kind": "food",
+    "yieldQty": "20",
+    "yieldUnit": "pcs",
+    "activeMinutes": "60",
+    "lines": [
+      {
+        "seedKey": "minced_meat",
+        "qty": "1000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "onion",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "2",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "breadcrumbs",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "100",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "garlic",
+        "qty": "15",
+        "unit": "g"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "12",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "borscht",
+    "names": {
+      "en": "Borscht",
+      "uk": "Борщ",
+      "ru": "Борщ",
+      "pl": "Barszcz ukraiński",
+      "de": "Borschtsch",
+      "es": "Borsch"
+    },
+    "kind": "food",
+    "yieldQty": "4",
+    "yieldUnit": "l",
+    "activeMinutes": "120",
+    "lines": [
+      {
+        "seedKey": "beet",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cabbage",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "potato",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "carrot",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "onion",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "pork",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "tomato_passata",
+        "qty": "200",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "4",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "plov",
+    "names": {
+      "en": "Plov (pilaf)",
+      "uk": "Плов",
+      "ru": "Плов",
+      "pl": "Pilaw",
+      "de": "Plow (Pilaw)",
+      "es": "Plov (pilaf)"
+    },
+    "kind": "food",
+    "yieldQty": "3",
+    "yieldUnit": "kg",
+    "activeMinutes": "120",
+    "lines": [
+      {
+        "seedKey": "rice",
+        "qty": "1000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "pork",
+        "qty": "1000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "carrot",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "onion",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sunflower_oil",
+        "qty": "150",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "garlic",
+        "qty": "50",
+        "unit": "g"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "15",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "3",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "lasagna",
+    "names": {
+      "en": "Lasagna",
+      "uk": "Лазанья",
+      "ru": "Лазанья",
+      "pl": "Lasagne",
+      "de": "Lasagne",
+      "es": "Lasaña"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "lasagna_sheets",
+        "qty": "250",
+        "unit": "g"
+      },
+      {
+        "seedKey": "minced_meat",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "tomato_passata",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "milk",
+        "qty": "700",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "60",
+        "unit": "g"
+      },
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "60",
+        "unit": "g"
+      },
+      {
+        "seedKey": "hard_cheese",
+        "qty": "200",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "quiche",
+    "names": {
+      "en": "Chicken & cheese quiche",
+      "uk": "Кіш з куркою та сиром",
+      "ru": "Киш с курицей и сыром",
+      "pl": "Tarta quiche z kurczakiem",
+      "de": "Quiche mit Hähnchen und Käse",
+      "es": "Quiche de pollo y queso"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "250",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "125",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "4",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "300",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "chicken_fillet",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "hard_cheese",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "5",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cake_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "baked_chicken",
+    "names": {
+      "en": "Roast chicken",
+      "uk": "Курка запечена",
+      "ru": "Курица запечённая",
+      "pl": "Kurczak pieczony",
+      "de": "Brathähnchen",
+      "es": "Pollo asado"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "30",
+    "lines": [
+      {
+        "seedKey": "chicken_whole",
+        "qty": "1800",
+        "unit": "g"
+      },
+      {
+        "seedKey": "garlic",
+        "qty": "20",
+        "unit": "g"
+      },
+      {
+        "seedKey": "olive_oil",
+        "qty": "30",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "15",
+        "unit": "g"
+      },
+      {
+        "seedKey": "black_pepper",
+        "qty": "3",
+        "unit": "g"
+      },
+      {
+        "seedKey": "lemon",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "canapes",
+    "names": {
+      "en": "Canapés (set of 20)",
+      "uk": "Канапе (сет 20 шт)",
+      "ru": "Канапе (сет 20 шт)",
+      "pl": "Koreczki (zestaw 20 szt.)",
+      "de": "Canapés (20 Stück)",
+      "es": "Canapés (set de 20)"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "60",
+    "lines": [
+      {
+        "seedKey": "baguette",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "hard_cheese",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "ham",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "olives",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cucumber",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "tomato",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "canape_skewers",
+        "qty": "20",
+        "unit": "pcs"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "catering_tray",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "tartlets",
+    "names": {
+      "en": "Tartlets with salmon cream",
+      "uk": "Тарталетки з лососем",
+      "ru": "Тарталетки с лососем",
+      "pl": "Tartaletki z łososiem",
+      "de": "Tartelettes mit Lachscreme",
+      "es": "Tartaletas de salmón"
+    },
+    "kind": "food",
+    "yieldQty": "20",
+    "yieldUnit": "pcs",
+    "activeMinutes": "40",
+    "lines": [
+      {
+        "seedKey": "tartlet_shells",
+        "qty": "20",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "cream_cheese",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "salmon",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cucumber",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "dill",
+        "qty": "20",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "catering_tray",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "bruschetta",
+    "names": {
+      "en": "Bruschetta",
+      "uk": "Брускети",
+      "ru": "Брускетты",
+      "pl": "Bruschetta",
+      "de": "Bruschetta",
+      "es": "Bruschetta"
+    },
+    "kind": "food",
+    "yieldQty": "20",
+    "yieldUnit": "pcs",
+    "activeMinutes": "40",
+    "lines": [
+      {
+        "seedKey": "baguette",
+        "qty": "2",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "tomato",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "olive_oil",
+        "qty": "40",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "garlic",
+        "qty": "15",
+        "unit": "g"
+      },
+      {
+        "seedKey": "basil",
+        "qty": "20",
+        "unit": "g"
+      },
+      {
+        "seedKey": "mozzarella",
+        "qty": "200",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "catering_tray",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "mini_burgers",
+    "names": {
+      "en": "Mini burgers",
+      "uk": "Міні-бургери",
+      "ru": "Мини-бургеры",
+      "pl": "Mini burgery",
+      "de": "Mini-Burger",
+      "es": "Mini hamburguesas"
+    },
+    "kind": "food",
+    "yieldQty": "12",
+    "yieldUnit": "pcs",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "burger_buns",
+        "qty": "12",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "minced_meat",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "hard_cheese",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "tomato",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "lettuce",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "mayonnaise",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "canape_skewers",
+        "qty": "12",
+        "unit": "pcs"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "catering_tray",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "cheese_plate",
+    "names": {
+      "en": "Cheese platter",
+      "uk": "Сирна тарілка",
+      "ru": "Сырная тарелка",
+      "pl": "Deska serów",
+      "de": "Käseplatte",
+      "es": "Tabla de quesos"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "30",
+    "lines": [
+      {
+        "seedKey": "hard_cheese",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "brie",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "parmesan",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "grapes",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "walnuts",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "honey",
+        "qty": "50",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "catering_tray",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "meat_plate",
+    "names": {
+      "en": "Cold cuts platter",
+      "uk": "М’ясна тарілка",
+      "ru": "Мясная тарелка",
+      "pl": "Półmisek wędlin",
+      "de": "Aufschnittplatte",
+      "es": "Tabla de embutidos"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "30",
+    "lines": [
+      {
+        "seedKey": "ham",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "salami",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "olives",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "pickles",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "lettuce",
+        "qty": "50",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "catering_tray",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "olivier",
+    "names": {
+      "en": "Olivier salad",
+      "uk": "Олів’є",
+      "ru": "Оливье",
+      "pl": "Sałatka jarzynowa (Olivier)",
+      "de": "Olivier-Salat",
+      "es": "Ensaladilla Olivier"
+    },
+    "kind": "food",
+    "yieldQty": "2.5",
+    "yieldUnit": "kg",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "potato",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "carrot",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "6",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "ham",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "pickles",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "green_peas",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "mayonnaise",
+        "qty": "300",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "shuba",
+    "names": {
+      "en": "Herring under a fur coat",
+      "uk": "Оселедець під шубою",
+      "ru": "Селёдка под шубой",
+      "pl": "Śledź pod pierzynką",
+      "de": "Hering im Pelzmantel",
+      "es": "Arenque bajo abrigo"
+    },
+    "kind": "food",
+    "yieldQty": "2",
+    "yieldUnit": "kg",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "herring",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "potato",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "carrot",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "beet",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "4",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "mayonnaise",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "onion",
+        "qty": "100",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "caesar",
+    "names": {
+      "en": "Caesar salad",
+      "uk": "Салат «Цезар»",
+      "ru": "Салат «Цезарь»",
+      "pl": "Sałatka Cezar",
+      "de": "Caesar Salad",
+      "es": "Ensalada César"
+    },
+    "kind": "food",
+    "yieldQty": "4",
+    "yieldUnit": "pcs",
+    "activeMinutes": "45",
+    "lines": [
+      {
+        "seedKey": "chicken_fillet",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "lettuce",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "parmesan",
+        "qty": "80",
+        "unit": "g"
+      },
+      {
+        "seedKey": "baguette",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "2",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "mayonnaise",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "garlic",
+        "qty": "10",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "4",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "liver_pate",
+    "names": {
+      "en": "Chicken liver pâté",
+      "uk": "Паштет з печінки",
+      "ru": "Паштет из печени",
+      "pl": "Pasztet z wątróbki",
+      "de": "Leberpastete",
+      "es": "Paté de hígado"
+    },
+    "kind": "food",
+    "yieldQty": "1.2",
+    "yieldUnit": "kg",
+    "activeMinutes": "60",
+    "lines": [
+      {
+        "seedKey": "chicken_liver",
+        "qty": "1000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "onion",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "carrot",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "100",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "10",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "jar_with_lid",
+        "qty": "4",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "hummus",
+    "names": {
+      "en": "Hummus",
+      "uk": "Хумус",
+      "ru": "Хумус",
+      "pl": "Hummus",
+      "de": "Hummus",
+      "es": "Hummus"
+    },
+    "kind": "food",
+    "yieldQty": "1.2",
+    "yieldUnit": "kg",
+    "activeMinutes": "40",
+    "lines": [
+      {
+        "seedKey": "chickpeas",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "tahini",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "lemon_juice",
+        "qty": "60",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "garlic",
+        "qty": "15",
+        "unit": "g"
+      },
+      {
+        "seedKey": "olive_oil",
+        "qty": "80",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "8",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "jar_with_lid",
+        "qty": "4",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "vinegret",
+    "names": {
+      "en": "Vinaigrette (beet salad)",
+      "uk": "Вінегрет",
+      "ru": "Винегрет",
+      "pl": "Winegret",
+      "de": "Vinegret (Rote-Bete-Salat)",
+      "es": "Vinagreta de remolacha"
+    },
+    "kind": "food",
+    "yieldQty": "2.5",
+    "yieldUnit": "kg",
+    "activeMinutes": "60",
+    "lines": [
+      {
+        "seedKey": "beet",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "potato",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "carrot",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "pickles",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sauerkraut",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "green_peas",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sunflower_oil",
+        "qty": "80",
+        "unit": "ml"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "greek_salad",
+    "names": {
+      "en": "Greek salad",
+      "uk": "Грецький салат",
+      "ru": "Греческий салат",
+      "pl": "Sałatka grecka",
+      "de": "Griechischer Salat",
+      "es": "Ensalada griega"
+    },
+    "kind": "food",
+    "yieldQty": "4",
+    "yieldUnit": "pcs",
+    "activeMinutes": "25",
+    "lines": [
+      {
+        "seedKey": "tomato",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cucumber",
+        "qty": "400",
+        "unit": "g"
+      },
+      {
+        "seedKey": "bell_pepper",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "feta",
+        "qty": "250",
+        "unit": "g"
+      },
+      {
+        "seedKey": "olives",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "olive_oil",
+        "qty": "60",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "onion",
+        "qty": "100",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "4",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "strawberry_jam",
+    "names": {
+      "en": "Strawberry jam",
+      "uk": "Полуничне варення",
+      "ru": "Клубничное варенье",
+      "pl": "Dżem truskawkowy",
+      "de": "Erdbeermarmelade",
+      "es": "Mermelada de fresa"
+    },
+    "kind": "food",
+    "yieldQty": "6",
+    "yieldUnit": "pcs",
+    "activeMinutes": "120",
+    "lines": [
+      {
+        "seedKey": "strawberries",
+        "qty": "2000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "1500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "lemon_juice",
+        "qty": "30",
+        "unit": "ml"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "jar_with_lid",
+        "qty": "6",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "apricot_jam",
+    "names": {
+      "en": "Apricot jam",
+      "uk": "Абрикосовий джем",
+      "ru": "Абрикосовый джем",
+      "pl": "Dżem morelowy",
+      "de": "Aprikosenkonfitüre",
+      "es": "Mermelada de albaricoque"
+    },
+    "kind": "food",
+    "yieldQty": "6",
+    "yieldUnit": "pcs",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "apricots",
+        "qty": "2000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "1200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "lemon_juice",
+        "qty": "30",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "pectin",
+        "qty": "20",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "jar_with_lid",
+        "qty": "6",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "tkemali",
+    "names": {
+      "en": "Tkemali plum sauce",
+      "uk": "Соус ткемалі",
+      "ru": "Соус ткемали",
+      "pl": "Sos tkemali",
+      "de": "Tkemali-Pflaumensauce",
+      "es": "Salsa tkemali"
+    },
+    "kind": "food",
+    "yieldQty": "6",
+    "yieldUnit": "pcs",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "plums",
+        "qty": "2000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "garlic",
+        "qty": "60",
+        "unit": "g"
+      },
+      {
+        "seedKey": "dill",
+        "qty": "50",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cilantro",
+        "qty": "50",
+        "unit": "g"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "30",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "60",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "jar_with_lid",
+        "qty": "6",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "pesto",
+    "names": {
+      "en": "Basil pesto",
+      "uk": "Песто",
+      "ru": "Песто",
+      "pl": "Pesto bazyliowe",
+      "de": "Basilikum-Pesto",
+      "es": "Pesto de albahaca"
+    },
+    "kind": "food",
+    "yieldQty": "4",
+    "yieldUnit": "pcs",
+    "activeMinutes": "25",
+    "lines": [
+      {
+        "seedKey": "basil",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "parmesan",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "pine_nuts",
+        "qty": "70",
+        "unit": "g"
+      },
+      {
+        "seedKey": "olive_oil",
+        "qty": "200",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "garlic",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "5",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "jar_with_lid",
+        "qty": "4",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "pickled_cucumbers",
+    "names": {
+      "en": "Pickled cucumbers",
+      "uk": "Мариновані огірки",
+      "ru": "Маринованные огурцы",
+      "pl": "Ogórki konserwowe",
+      "de": "Eingelegte Gurken",
+      "es": "Pepinillos encurtidos"
+    },
+    "kind": "food",
+    "yieldQty": "5",
+    "yieldUnit": "pcs",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "cucumber",
+        "qty": "3000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "garlic",
+        "qty": "60",
+        "unit": "g"
+      },
+      {
+        "seedKey": "dill",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "vinegar",
+        "qty": "300",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "90",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "90",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "jar_with_lid",
+        "qty": "5",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "lecho",
+    "names": {
+      "en": "Lecho (pepper relish)",
+      "uk": "Лечо",
+      "ru": "Лечо",
+      "pl": "Leczo",
+      "de": "Letscho",
+      "es": "Lecsó (pisto de pimientos)"
+    },
+    "kind": "food",
+    "yieldQty": "6",
+    "yieldUnit": "pcs",
+    "activeMinutes": "120",
+    "lines": [
+      {
+        "seedKey": "bell_pepper",
+        "qty": "2000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "tomato",
+        "qty": "2000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "onion",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sunflower_oil",
+        "qty": "200",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "salt",
+        "qty": "40",
+        "unit": "g"
+      },
+      {
+        "seedKey": "vinegar",
+        "qty": "100",
+        "unit": "ml"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "jar_with_lid",
+        "qty": "6",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "bowl",
+    "names": {
+      "en": "Chicken quinoa bowl",
+      "uk": "Боул з куркою та кіноа",
+      "ru": "Боул с курицей и киноа",
+      "pl": "Bowl z kurczakiem i komosą",
+      "de": "Bowl mit Hähnchen und Quinoa",
+      "es": "Bowl de pollo y quinoa"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "25",
+    "lines": [
+      {
+        "seedKey": "quinoa",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "chicken_fillet",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "avocado",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "cucumber",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "tomato",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "olive_oil",
+        "qty": "15",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "sesame",
+        "qty": "5",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "energy_bars",
+    "names": {
+      "en": "Energy bars",
+      "uk": "Енергетичні батончики",
+      "ru": "Энергетические батончики",
+      "pl": "Batony energetyczne",
+      "de": "Energieriegel",
+      "es": "Barritas energéticas"
+    },
+    "kind": "food",
+    "yieldQty": "12",
+    "yieldUnit": "pcs",
+    "activeMinutes": "40",
+    "lines": [
+      {
+        "seedKey": "oats",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "dates",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "almonds",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "honey",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "coconut_flakes",
+        "qty": "50",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cocoa",
+        "qty": "30",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cookie_bag",
+        "qty": "12",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "gf_brownie",
+    "names": {
+      "en": "Gluten-free brownies",
+      "uk": "Безглютенові брауні",
+      "ru": "Безглютеновые брауни",
+      "pl": "Brownie bezglutenowe",
+      "de": "Glutenfreie Brownies",
+      "es": "Brownies sin gluten"
+    },
+    "kind": "food",
+    "yieldQty": "12",
+    "yieldUnit": "pcs",
+    "activeMinutes": "45",
+    "lines": [
+      {
+        "seedKey": "flour_almond",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "dark_chocolate",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cocoa",
+        "qty": "30",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cookie_bag",
+        "qty": "12",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "vegan_muffins",
+    "names": {
+      "en": "Vegan blueberry muffins",
+      "uk": "Веганські мафіни",
+      "ru": "Веганские маффины",
+      "pl": "Wegańskie muffinki",
+      "de": "Vegane Muffins",
+      "es": "Magdalenas veganas"
+    },
+    "kind": "food",
+    "yieldQty": "12",
+    "yieldUnit": "pcs",
+    "activeMinutes": "45",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "banana",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "plant_milk",
+        "qty": "250",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "coconut_oil",
+        "qty": "80",
+        "unit": "g"
+      },
+      {
+        "seedKey": "baking_powder",
+        "qty": "10",
+        "unit": "g"
+      },
+      {
+        "seedKey": "blueberries",
+        "qty": "150",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "cupcake_liners",
+        "qty": "12",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "day_ration",
+    "names": {
+      "en": "Meal plan for a day (5 meals)",
+      "uk": "Раціон на день (5 прийомів)",
+      "ru": "Рацион на день (5 приёмов)",
+      "pl": "Catering dietetyczny na dzień (5 posiłków)",
+      "de": "Tagesration (5 Mahlzeiten)",
+      "es": "Menú de un día (5 comidas)"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "90",
+    "lines": [
+      {
+        "seedKey": "oats",
+        "qty": "80",
+        "unit": "g"
+      },
+      {
+        "seedKey": "yogurt",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "chicken_fillet",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "buckwheat",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "cucumber",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "tomato",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "apple",
+        "qty": "300",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "food_container",
+        "qty": "5",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "macarons_box",
+    "names": {
+      "en": "Macaron gift box (12)",
+      "uk": "Бокс макарунів (12 шт)",
+      "ru": "Бокс макарон (12 шт)",
+      "pl": "Pudełko makaroników (12 szt.)",
+      "de": "Macaron-Box (12 Stück)",
+      "es": "Caja de macarons (12)"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "150",
+    "lines": [
+      {
+        "seedKey": "flour_almond",
+        "qty": "120",
+        "unit": "g"
+      },
+      {
+        "seedKey": "powdered_sugar",
+        "qty": "200",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg_white",
+        "qty": "3",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "white_chocolate",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "food_coloring",
+        "qty": "2",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "macaron_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "choco_strawberries",
+    "names": {
+      "en": "Chocolate strawberries (box of 9)",
+      "uk": "Полуниця в шоколаді (бокс 9 шт)",
+      "ru": "Клубника в шоколаде (бокс 9 шт)",
+      "pl": "Truskawki w czekoladzie (9 szt.)",
+      "de": "Schoko-Erdbeeren (9 Stück)",
+      "es": "Fresas con chocolate (caja de 9)"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "40",
+    "lines": [
+      {
+        "seedKey": "strawberries",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "dark_chocolate",
+        "qty": "150",
+        "unit": "g"
+      },
+      {
+        "seedKey": "white_chocolate",
+        "qty": "50",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sprinkles",
+        "qty": "10",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "gift_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "gingerbread_set",
+    "names": {
+      "en": "Gingerbread gift set (6)",
+      "uk": "Набір пряників (6 шт)",
+      "ru": "Набор пряников (6 шт)",
+      "pl": "Zestaw pierników (6 szt.)",
+      "de": "Lebkuchen-Set (6 Stück)",
+      "es": "Set de galletas de jengibre (6)"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "180",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "300",
+        "unit": "g"
+      },
+      {
+        "seedKey": "honey",
+        "qty": "100",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "80",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "60",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "1",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "cinnamon",
+        "qty": "5",
+        "unit": "g"
+      },
+      {
+        "seedKey": "powdered_sugar",
+        "qty": "200",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "gift_box",
+        "qty": "1",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "key": "candy_bar",
+    "names": {
+      "en": "Dessert table (candy bar)",
+      "uk": "Солодкий стіл (candy bar)",
+      "ru": "Сладкий стол (candy bar)",
+      "pl": "Słodki stół (candy bar)",
+      "de": "Candy Bar (Dessert-Tisch)",
+      "es": "Mesa dulce (candy bar)"
+    },
+    "kind": "food",
+    "yieldQty": "1",
+    "yieldUnit": "pcs",
+    "activeMinutes": "480",
+    "lines": [
+      {
+        "seedKey": "flour_all_purpose",
+        "qty": "1000",
+        "unit": "g"
+      },
+      {
+        "seedKey": "sugar",
+        "qty": "800",
+        "unit": "g"
+      },
+      {
+        "seedKey": "butter",
+        "qty": "600",
+        "unit": "g"
+      },
+      {
+        "seedKey": "egg",
+        "qty": "12",
+        "unit": "pcs"
+      },
+      {
+        "seedKey": "heavy_cream",
+        "qty": "500",
+        "unit": "ml"
+      },
+      {
+        "seedKey": "cream_cheese",
+        "qty": "500",
+        "unit": "g"
+      },
+      {
+        "seedKey": "food_coloring",
+        "qty": "5",
+        "unit": "g"
+      }
+    ],
+    "packaging": [
+      {
+        "seedKey": "catering_tray",
+        "qty": "3",
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
     "key": "blank",
     "names": {
       "en": "New product",

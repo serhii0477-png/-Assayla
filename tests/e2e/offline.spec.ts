@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { pickTemplate } from './pick';
 
 /**
  * TZ §10 offline: everything except buying and restoring Pro works without a network.
@@ -26,7 +27,7 @@ test('the whole app works with the internet blocked and never calls out', async 
 
   await page.goto('/');
   await page.getByRole('button', { name: 'Почати' }).click();
-  await page.getByRole('button', { name: 'Печиво', exact: true }).click();
+  await pickTemplate(page, 'Випічка', 'Печиво');
   await page.getByLabel('Ціна пачки').fill('48');
   await page.getByRole('button', { name: 'Далі' }).click();
   for (let step = 2; step <= 7; step++) {

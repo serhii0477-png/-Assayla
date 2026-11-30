@@ -1,62 +1,23 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Lightbulb, ListOrdered, Plus, RefreshCw } from 'lucide-react';
-import { useMemo } from 'react';
+import { Lightbulb, ListOrdered, Plus } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'wouter';
 import { useCalcContext, useDb, useLocale, useRepos, useSettings } from '../../app/hooks';
 import { useProGate } from '../../app/pro';
 import { FREE_LIMITS } from '../../config';
-import { analyzeRecipe, type Dec, type MarginStatus } from '../../domain';
+import { analyzeRecipe } from '../../domain';
 import { Button } from '../../ui/Button';
-import { formatMoney, formatPercent, formatWholePercent } from '../../ui/format';
 import { Illustration, Wordmark } from '../../ui/illustrations';
-import { productLook, TONE_BG } from '../../ui/look';
 import { Screen } from '../../ui/Screen';
 import { CostTrendCard, ReminderPrompt } from '../reminders/Reminders';
-import { StatusChip } from '../../ui/StatusChip';
+import { HomeProducts, HomeViewBar } from './HomeProducts';
+import type { HomeView, TileSize } from './home-view';
 
-const HEART_STROKE: Record<MarginStatus, string> = {
-  good: 'text-good',
-  caution: 'text-caution',
-  loss: 'text-danger',
-};
-
-/** Margin inside a little heart (variant 3). Colour follows the status; the word is on the chip. */
-function MarginHeart({
-  margin,
-  status,
-  locale,
-  label,
-}: {
-  margin: Dec;
-  status: MarginStatus;
-  locale: string;
-  label: string;
-}) {
-  return (
-    <span
-      className="relative inline-flex h-10 w-11 shrink-0 items-center justify-center"
-      title={label}
-    >
-      <svg
-        viewBox="0 0 44 40"
-        className={['absolute inset-0 h-full w-full', HEART_STROKE[status]].join(' ')}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.8}
-        aria-hidden="true"
-      >
-        <path d="M22 37S3 26 3 13.5C3 8 7.3 3.5 12.6 3.5c4 0 7.4 2.4 9.4 5.6 2-3.2 5.4-5.6 9.4-5.6C36.7 3.5 41 8 41 13.5 41 26 22 37 22 37Z" />
-      </svg>
-      <span className="relative -mt-1 text-[0.7rem] font-extrabold tabular-nums">
-        <span className="sr-only">{label}</span>
-        <span aria-hidden="true">{formatWholePercent(margin, locale)}</span>
-      </span>
-    </span>
-  );
-}
-
-/** Products (home, TZ §6): greeting, pastel cards with price and margin, "+ New product". */
+/**
+ * Products (home, TZ §6): greeting, products with price and margin — as picture tiles (3 sizes,
+ * pinch to resize), a list or a table — and "+ New product".
+ */
 export function HomeScreen() {
   const { t } = useTranslation();
   const [, navigate] = useLocation();
@@ -67,6 +28,9 @@ export function HomeScreen() {
   const gate = useProGate();
   const ctx = useCalcContext();
   const recipes = useLiveQuery(() => db.recipes.orderBy('updatedAt').reverse().toArray(), [db]);
+  // Shown at once (quick double taps step twice); saved to Settings in the background.
+  const [chosenView, setChosenView] = useState<HomeView>();
+  const [chosenSize, setChosenSize] = useState<TileSize>();
 
   const rows = useMemo(() => {
     if (!ctx || !recipes) return [];
@@ -76,6 +40,16 @@ export function HomeScreen() {
   if (!settings || !recipes) return <Screen withTabBar>{null}</Screen>;
   const { currency } = settings;
   const name = settings.userName?.trim();
+  const view = chosenView ?? settings.homeView ?? 'tiles';
+  const size = chosenSize ?? settings.homeTileSize ?? 'm';
+  const setSize = (homeTileSize: TileSize) => {
+    setChosenSize(homeTileSize);
+    void repos.settings.update({ homeTileSize });
+  };
+  const setView = (homeView: HomeView) => {
+    setChosenView(homeView);
+    void repos.settings.update({ homeView });
+  };
 
   function newProduct() {
     // Free: up to 3 products (TZ §8 trigger 1). Existing products always keep working.
@@ -152,77 +126,17 @@ export function HomeScreen() {
           <p className="text-muted">{t('home.empty.body')}</p>
         </div>
       ) : (
-        <ul className="grid grid-cols-2 gap-3">
-          {rows.map(({ recipe, analysis }) => {
-            const look = productLook(recipe);
-            const evaluation =
-              analysis.ok &&
-              (analysis.current ??
-                (analysis.recommended.ok ? analysis.recommended.value.evaluation : undefined));
-            const price = evaluation ? evaluation.customerPrice : undefined;
-            return (
-              <li key={recipe.id} className="min-w-0">
-                <Link
-                  href={`/p/${recipe.id}`}
-                  className={[
-                    'flex h-full flex-col items-center gap-2 rounded-card p-3 pt-4 text-center shadow-card',
-                    'transition-transform hover:-translate-y-0.5 active:translate-y-0',
-                    TONE_BG[look.tone],
-                  ].join(' ')}
-                >
-                  <Illustration name={look.illustration} size={64} className="text-text" />
-                  <span className="line-clamp-2 text-base leading-snug font-extrabold break-words">
-                    {recipe.name}
-                  </span>
-                  {recipe.priceAlert ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-surface/80 px-2.5 py-0.5 text-xs font-bold text-accent">
-                      <RefreshCw aria-hidden="true" size={12} />
-                      {t('home.card.pricesChanged')}
-                    </span>
-                  ) : null}
-                  {analysis.ok ? (
-                    <>
-                      <div className="mt-auto flex w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
-                        {price && price.gt(0) ? (
-                          <span className="text-lg font-extrabold tabular-nums">
-                            {formatMoney(price, currency, locale)}
-                          </span>
-                        ) : null}
-                        {evaluation && evaluation.margin ? (
-                          <MarginHeart
-                            margin={evaluation.margin}
-                            status={evaluation.status}
-                            locale={locale}
-                            label={t('home.card.margin', {
-                              value: formatPercent(evaluation.margin, locale),
-                            })}
-                          />
-                        ) : null}
-                      </div>
-                      <span className="text-xs text-muted tabular-nums">
-                        {analysis.current
-                          ? t('home.card.cost', {
-                              value: formatMoney(analysis.cost.unitCost, currency, locale),
-                            })
-                          : t('result.recommendedPrice')}
-                      </span>
-                      {analysis.current ? <StatusChip status={analysis.current.status} /> : null}
-                      {!analysis.complete ? (
-                        <span className="text-xs font-bold text-caution">
-                          {t('home.card.incomplete')}
-                        </span>
-                      ) : null}
-                    </>
-                  ) : (
-                    <span className="text-sm text-danger">
-                      {t(`errors.calc.${analysis.error.code}`)}
-                    </span>
-                  )}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <>
+          <HomeViewBar view={view} size={size} onView={setView} onSize={setSize} />
+          <HomeProducts
+            rows={rows}
+            view={view}
+            size={size}
+            currency={currency}
+            locale={locale}
+            onSize={setSize}
+          />
+        </>
       )}
     </Screen>
   );

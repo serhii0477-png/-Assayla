@@ -115,14 +115,68 @@
     },
     "pick": {
       "title": "What do you make?",
-      "hint": "We’ll load typical ingredients and time. Quantities are examples — change them to yours later.",
+      "hint": "Open a section and tap a picture: we’ll load typical ingredients and time. Quantities are examples — change them to yours later.",
       "groups": {
+        "holiday": "Holidays & seasonal",
         "desserts": "Cakes & desserts",
+        "portion": "Individual & mousse desserts",
         "baking": "Baking",
-        "kitchen": "Home kitchen",
+        "frozen": "Frozen ready-to-cook",
+        "kitchen": "Hot dishes",
+        "catering": "Party food & catering",
+        "salads": "Salads & starters",
+        "preserves": "Preserves & sauces",
+        "healthy": "Healthy eating",
+        "gifts": "Gift sets",
         "crafts": "Candles, soap & decor"
       },
-      "skip": "Skip — start with an empty product"
+      "skip": "Skip — start with an empty product",
+      "sectionCount_one": "{{count}} item",
+      "sectionCount_other": "{{count}} items",
+      "search": {
+        "label": "Find a product",
+        "placeholder": "For example, paska or borscht",
+        "voice": "Search by voice",
+        "voicePrompt": "Say what you make",
+        "voiceFailed": "Couldn’t hear that — try again or type it.",
+        "clear": "Clear search",
+        "results_one": "Found {{count}}",
+        "results_other": "Found {{count}}",
+        "none": "Nothing found for “{{query}}”.",
+        "create": "Create “{{name}}”"
+      },
+      "edit": {
+        "start": "Edit tiles",
+        "done": "Done",
+        "hint": "Tap a tile to rename it or change its picture. Add your own with “+ Add your own”.",
+        "badge": "Edit",
+        "hidden_one": "Hidden: {{count}}",
+        "hidden_other": "Hidden: {{count}}",
+        "show": "Show again"
+      },
+      "addOwn": "Add your own",
+      "mine": "Yours",
+      "tile": {
+        "newTitle": "Your own product",
+        "editTitle": "Edit tile",
+        "name": "Name",
+        "section": "Section",
+        "picture": "Picture",
+        "color": "Colour",
+        "source": "Start from",
+        "sourceBlank": "An empty product",
+        "sourceHint": "Ingredients, time and prices are copied from the product you choose.",
+        "save": "Save",
+        "add": "Add to section",
+        "hide": "Hide from section",
+        "reset": "Back to original",
+        "delete": "Delete",
+        "added": "Added to “{{section}}”",
+        "saved": "Tile updated",
+        "deleted": "Deleted",
+        "hiddenDone": "Hidden. Bring it back with “Edit tiles”.",
+        "nameRequired": "Write a name"
+      }
     },
     "prices": {
       "title": "Quick prices",
@@ -222,6 +276,19 @@
       "up": "In 30 days your costs rose by {{pct}} on average.",
       "down": "In 30 days your costs fell by {{pct}} on average.",
       "top": "Most: {{name}} {{pct}}."
+    },
+    "view": {
+      "label": "View",
+      "tiles": "Tiles",
+      "list": "List",
+      "table": "Table",
+      "smaller": "Smaller tiles",
+      "bigger": "Bigger tiles",
+      "product": "Product",
+      "cost": "Cost",
+      "price": "Price",
+      "margin": "Margin",
+      "pinchHint": "Pinch or spread two fingers to change the tile size."
     }
   },
   "pantry": {
@@ -590,5 +657,49 @@
     "denied": "Notifications are off for Assayla — turn them on in the phone settings.",
     "enabled": "Done — we’ll remind you in 2 weeks.",
     "enabledMonth": "Done — we’ll remind you in a month."
+  },
+  "look": {
+    "picture": {
+      "cake": "Cake",
+      "slice": "Slice of cake",
+      "cupcake": "Cupcake",
+      "cookie": "Cookie",
+      "gingerbread": "Gingerbread man",
+      "bonbon": "Sweet",
+      "macaron": "Macaron",
+      "eclair": "Éclair",
+      "brownie": "Brownie",
+      "roll": "Roll",
+      "croissant": "Croissant",
+      "tart": "Tart",
+      "glass": "Dessert in a cup",
+      "strawberry": "Strawberry",
+      "paska": "Easter bread",
+      "house": "Gingerbread house",
+      "gift": "Gift box",
+      "bread": "Bread",
+      "pizza": "Pizza",
+      "dumpling": "Dumpling",
+      "pancakes": "Pancakes",
+      "pot": "Pot of soup",
+      "bowl": "Bowl",
+      "drumstick": "Chicken leg",
+      "burger": "Burger",
+      "skewer": "Canapé",
+      "platter": "Platter",
+      "leaf": "Leaf",
+      "jar": "Jar",
+      "candle": "Candle",
+      "soap": "Soap",
+      "diffuser": "Diffuser"
+    },
+    "tone": {
+      "peach": "Peach",
+      "lavender": "Lavender",
+      "mint": "Mint",
+      "butter": "Butter",
+      "rose": "Rose",
+      "sky": "Sky"
+    }
   }
 }

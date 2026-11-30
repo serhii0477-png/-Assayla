@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { SUPPORTED_LANGUAGES } from '../config';
 import { UNITS } from '../domain';
+import { ILLUSTRATIONS, TONES } from './looks';
 
 /**
  * Storage/backup record schemas. Records are what IndexedDB and the backup file hold:
@@ -59,6 +60,30 @@ const customLineSchema = z.object({
   cost: decimalString,
 });
 
+/** A picture and colour the person chose for a product or a "What do you make?" tile. */
+export const lookSchema = z.object({
+  illustration: z.enum(ILLUSTRATIONS),
+  tone: z.enum(TONES),
+});
+
+/** The person's own tile in a "What do you make?" section. */
+export const pickerItemSchema = z.object({
+  id,
+  group: z.string().min(1).max(30),
+  name: z.string().trim().min(1).max(80),
+  look: lookSchema,
+  /** Made from one of the person's products (copied when picked); otherwise an empty product. */
+  sourceRecipeId: id.optional(),
+  createdAt: isoDate,
+});
+
+/** Changes to a built-in tile: another name or picture, or hidden from its section. */
+export const pickerEditSchema = z.object({
+  name: z.string().trim().min(1).max(80).optional(),
+  look: lookSchema.optional(),
+  hidden: z.boolean().optional(),
+});
+
 export const recipeLineSchema = z.discriminatedUnion('kind', [
   ingredientLineSchema,
   subrecipeLineSchema,
@@ -86,6 +111,8 @@ export const recipeRecordSchema = z.object({
   hourlyRate: decimalString.optional(),
   channelId: id.optional(),
   templateKey: z.string().optional(),
+  /** Picture and colour the person chose (otherwise by template / kind). */
+  look: lookSchema.optional(),
   /** Weight of one finished item in grams (price per kg). */
   unitWeightG: decimalString.optional(),
   /** Portions in one item (price per portion). */
@@ -171,6 +198,13 @@ export const settingsRecordSchema = z.object({
   /** Product created during onboarding but not saved yet (replaced if onboarding restarts). */
   draftRecipeId: id.optional(),
   homeHintDismissed: z.boolean().optional(),
+  /** How Home shows products: picture tiles (small / medium / large), a list or a table. */
+  homeView: z.enum(['tiles', 'list', 'table']).optional(),
+  homeTileSize: z.enum(['s', 'm', 'l']).optional(),
+  /** The person's own tiles in "What do you make?" sections. */
+  pickerItems: z.array(pickerItemSchema).max(300).optional(),
+  /** Renamed / re-pictured / hidden built-in tiles, by template key. */
+  pickerEdits: z.record(z.string(), pickerEditSchema).optional(),
   /** Price-check reminder (local notification): off, every 2 or every 4 weeks. */
   reminderEvery: z.enum(['off', '2w', '4w']).optional(),
   /** The one-time "remind me to check prices?" card was answered. */
@@ -215,3 +249,6 @@ export interface SnapshotRecord {
   fromVersion: number;
   data: Record<string, unknown[]>;
 }
+export type LookRecord = z.infer<typeof lookSchema>;
+export type PickerItemRecord = z.infer<typeof pickerItemSchema>;
+export type PickerEditRecord = z.infer<typeof pickerEditSchema>;

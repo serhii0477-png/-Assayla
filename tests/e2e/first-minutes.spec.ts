@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { pickTemplate } from './pick';
 
 /**
  * TZ M3 acceptance: a new user reaches the result screen (welcome → template → quick prices →
@@ -27,7 +28,7 @@ test('new user gets the first result and saves the product (uk)', async ({ page 
   await page.getByRole('button', { name: 'Почати' }).click();
 
   // 2. What do you make?
-  await page.getByRole('button', { name: 'Шоколадний торт' }).click();
+  await pickTemplate(page, 'Торти й десерти', 'Шоколадний торт');
 
   // 3. Quick prices: 8 items, one per screen. Comma decimals are accepted.
   await expect(page.getByText('1 з 8')).toBeVisible();
@@ -94,7 +95,7 @@ test('skipping everything still shows an honest, not-final result @en', async ({
   await page.goto('/');
   await expect(page.getByText('English · USD · US')).toBeVisible();
   await page.getByRole('button', { name: 'Start' }).click();
-  await page.getByRole('button', { name: 'Melt & pour soap' }).click();
+  await pickTemplate(page, 'Candles, soap & decor', 'Melt & pour soap');
   for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Skip', exact: true }).click();
   await page.getByRole('button', { name: 'Show my result' }).click();
   await expect(page.getByText('The price is not final yet')).toBeVisible();
@@ -106,10 +107,10 @@ test('skipping everything still shows an honest, not-final result @en', async ({
 test('restarting onboarding does not pile up draft products', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Почати' }).click();
-  await page.getByRole('button', { name: 'Печиво', exact: true }).click();
+  await pickTemplate(page, 'Випічка', 'Печиво');
   await expect(page.getByText('1 з 7')).toBeVisible();
   await page.goto('/#/start');
-  await page.getByRole('button', { name: 'Мило з основи' }).click();
+  await pickTemplate(page, 'Свічки, мило, декор', 'Мило з основи');
   await expect(page.getByText(/з 6/)).toBeVisible();
   const count = await page.evaluate(
     () =>
@@ -128,20 +129,43 @@ test('restarting onboarding does not pile up draft products', async ({ page }) =
 test('grouped templates; quick prices accept an extra ingredient at the end', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Почати' }).click();
-  for (const group of ['Торти й десерти', 'Випічка', 'Домашня кухня', 'Свічки, мило, декор']) {
-    await expect(page.getByRole('heading', { name: group })).toBeVisible();
+  // 12 folded sections; each opens into picture tiles.
+  const sections = [
+    'Святкове й сезонне',
+    'Торти й десерти',
+    'Порційні й мусові десерти',
+    'Випічка',
+    'Заморожені напівфабрикати',
+    'Гарячі страви',
+    'Фуршет і кейтеринг',
+    'Салати й закуски',
+    'Заготовки й консервація',
+    'Здорове харчування',
+    'Подарункові набори',
+    'Свічки, мило, декор',
+  ];
+  for (const name of sections) {
+    await expect(page.getByRole('button', { name: new RegExp(`^${name}`) })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
   }
-  for (const name of [
-    'Медовик',
-    'Бенто-торт',
-    'Тірамісу',
-    'Макаруни',
-    'Вареники з сиром',
-    'Піца Маргарита',
-  ]) {
-    await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Медовик', exact: true })).toHaveCount(0);
+  for (const [section, names] of [
+    ['Торти й десерти', ['Медовик', 'Бенто-торт', 'Тірамісу', 'Наполеон']],
+    ['Заморожені напівфабрикати', ['Пельмені', 'Вареники з сиром', 'Голубці']],
+    ['Фуршет і кейтеринг', ['Канапе (сет 20 шт)', 'Міні-бургери']],
+  ] as const) {
+    await page.getByRole('button', { name: new RegExp(`^${section}`) }).click();
+    for (const name of names) {
+      await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
+    }
   }
-  await page.getByRole('button', { name: 'Домашній хліб', exact: true }).click();
+  // Quick search, across all sections.
+  await page.getByRole('searchbox', { name: 'Знайти виріб' }).fill('борщ');
+  await expect(page.getByRole('button', { name: 'Борщ', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Очистити пошук' }).click();
+  await pickTemplate(page, 'Випічка', 'Домашній хліб');
   await expect(page.getByText('1 з 6')).toBeVisible();
 
   await page.getByRole('button', { name: 'Додати складник' }).click();

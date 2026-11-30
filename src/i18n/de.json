@@ -115,14 +115,68 @@
     },
     "pick": {
       "title": "Was stellst du her?",
-      "hint": "Wir laden typische Zutaten und Zeiten. Die Mengen sind Beispiele — passe sie später an.",
+      "hint": "Öffne einen Bereich und tippe auf ein Bild: Wir laden typische Zutaten und Zeiten. Mengen sind Beispiele — passe sie später an.",
       "groups": {
+        "holiday": "Feste & Saison",
         "desserts": "Torten & Desserts",
+        "portion": "Portionsdesserts & Mousse",
         "baking": "Gebäck",
-        "kitchen": "Hausmannskost",
+        "frozen": "Tiefkühl-Fertiggerichte",
+        "kitchen": "Warme Gerichte",
+        "catering": "Fingerfood & Catering",
+        "salads": "Salate & Vorspeisen",
+        "preserves": "Eingemachtes & Soßen",
+        "healthy": "Gesunde Ernährung",
+        "gifts": "Geschenksets",
         "crafts": "Kerzen, Seife & Deko"
       },
-      "skip": "Überspringen — mit leerem Produkt starten"
+      "skip": "Überspringen — mit leerem Produkt starten",
+      "sectionCount_one": "{{count}} Produkt",
+      "sectionCount_other": "{{count}} Produkte",
+      "search": {
+        "label": "Produkt suchen",
+        "placeholder": "Zum Beispiel Stollen oder Borschtsch",
+        "voice": "Sprachsuche",
+        "voicePrompt": "Sag, was du machst",
+        "voiceFailed": "Nicht verstanden — versuch es noch einmal oder tippe es ein.",
+        "clear": "Suche löschen",
+        "results_one": "{{count}} gefunden",
+        "results_other": "{{count}} gefunden",
+        "none": "Nichts gefunden für „{{query}}“.",
+        "create": "„{{name}}“ anlegen"
+      },
+      "edit": {
+        "start": "Kacheln bearbeiten",
+        "done": "Fertig",
+        "hint": "Tippe auf eine Kachel, um Namen oder Bild zu ändern. Eigene Produkte fügst du mit „+ Eigenes Produkt“ hinzu.",
+        "badge": "Bearbeiten",
+        "hidden_one": "Ausgeblendet: {{count}}",
+        "hidden_other": "Ausgeblendet: {{count}}",
+        "show": "Wieder anzeigen"
+      },
+      "addOwn": "Eigenes Produkt",
+      "mine": "Deins",
+      "tile": {
+        "newTitle": "Eigenes Produkt",
+        "editTitle": "Kachel bearbeiten",
+        "name": "Name",
+        "section": "Bereich",
+        "picture": "Bild",
+        "color": "Farbe",
+        "source": "Starten mit",
+        "sourceBlank": "Leerem Produkt",
+        "sourceHint": "Zutaten, Zeit und Preise werden vom gewählten Produkt übernommen.",
+        "save": "Speichern",
+        "add": "Zum Bereich hinzufügen",
+        "hide": "Im Bereich ausblenden",
+        "reset": "Original wiederherstellen",
+        "delete": "Löschen",
+        "added": "Zu „{{section}}“ hinzugefügt",
+        "saved": "Kachel geändert",
+        "deleted": "Gelöscht",
+        "hiddenDone": "Ausgeblendet. Unter „Kacheln bearbeiten“ wieder einblenden.",
+        "nameRequired": "Gib einen Namen ein"
+      }
     },
     "prices": {
       "title": "Schnelle Preise",
@@ -222,6 +276,19 @@
       "up": "In 30 Tagen sind deine Kosten im Schnitt um {{pct}} gestiegen.",
       "down": "In 30 Tagen sind deine Kosten im Schnitt um {{pct}} gesunken.",
       "top": "Am stärksten: {{name}} {{pct}}."
+    },
+    "view": {
+      "label": "Ansicht",
+      "tiles": "Kacheln",
+      "list": "Liste",
+      "table": "Tabelle",
+      "smaller": "Kleinere Kacheln",
+      "bigger": "Größere Kacheln",
+      "product": "Produkt",
+      "cost": "Kosten",
+      "price": "Preis",
+      "margin": "Marge",
+      "pinchHint": "Zwei Finger zusammen- oder auseinanderziehen, um die Kachelgröße zu ändern."
     }
   },
   "pantry": {
@@ -590,5 +657,49 @@
     "denied": "Benachrichtigungen für Assayla sind aus — schalte sie in den Telefoneinstellungen ein.",
     "enabled": "Fertig — wir erinnern dich in 2 Wochen.",
     "enabledMonth": "Fertig — wir erinnern dich in einem Monat."
+  },
+  "look": {
+    "picture": {
+      "cake": "Torte",
+      "slice": "Tortenstück",
+      "cupcake": "Cupcake",
+      "cookie": "Keks",
+      "gingerbread": "Lebkuchenmann",
+      "bonbon": "Bonbon",
+      "macaron": "Macaron",
+      "eclair": "Eclair",
+      "brownie": "Brownie",
+      "roll": "Schnecke",
+      "croissant": "Croissant",
+      "tart": "Tarte",
+      "glass": "Dessert im Glas",
+      "strawberry": "Erdbeere",
+      "paska": "Osterbrot",
+      "house": "Lebkuchenhaus",
+      "gift": "Geschenk",
+      "bread": "Brot",
+      "pizza": "Pizza",
+      "dumpling": "Teigtasche",
+      "pancakes": "Pfannkuchen",
+      "pot": "Kochtopf",
+      "bowl": "Schüssel",
+      "drumstick": "Hähnchenkeule",
+      "burger": "Burger",
+      "skewer": "Canapé",
+      "platter": "Platte",
+      "leaf": "Blatt",
+      "jar": "Glas",
+      "candle": "Kerze",
+      "soap": "Seife",
+      "diffuser": "Diffuser"
+    },
+    "tone": {
+      "peach": "Pfirsich",
+      "lavender": "Lavendel",
+      "mint": "Mint",
+      "butter": "Butter",
+      "rose": "Rosé",
+      "sky": "Himmelblau"
+    }
   }
 }
