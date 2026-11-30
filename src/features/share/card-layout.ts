@@ -38,16 +38,19 @@ export function nameFontSize(name: string): number {
  * How the product photo sits in its frame on the card. The photo is first sized to the frame —
  * `cover` fills it, `contain` fits the whole photo — then moved and zoomed freely: `x`/`y` is where
  * the photo's centre sits in the frame, in % (50/50 = centred), `zoom` 0.5–4. Wherever the photo
- * doesn't reach, a soft blurred copy of it fills the frame, so nothing looks broken.
+ * doesn't reach, the photo's own edge colour (or a soft blurred copy) fills the frame.
  */
 export interface PhotoFrame {
   fit: 'cover' | 'contain';
   x: number;
   y: number;
   zoom: number;
+  /** The photo's calm edge colour (when it has one): fills the frame instead of the blur. */
+  bg?: string | undefined;
 }
 
-export const DEFAULT_PHOTO_FRAME: PhotoFrame = { fit: 'cover', x: 50, y: 50, zoom: 1 };
+/** A new photo is shown whole (nothing cut off); "fill the frame" is the person's choice. */
+export const DEFAULT_PHOTO_FRAME: PhotoFrame = { fit: 'contain', x: 50, y: 50, zoom: 1 };
 export const PHOTO_ZOOM_MIN = 0.5;
 export const PHOTO_ZOOM_MAX = 4;
 
@@ -123,6 +126,7 @@ export function roundFrame(frame: PhotoFrame): PhotoFrame {
     x: Math.round(frame.x * 10) / 10,
     y: Math.round(frame.y * 10) / 10,
     zoom: Math.round(frame.zoom * 100) / 100,
+    ...(frame.bg ? { bg: frame.bg } : {}),
   };
 }
 

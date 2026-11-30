@@ -49,10 +49,15 @@ test('card photo: whole photo, move in any direction, pinch zoom, export', async
     return { dx: Number(m[1]), dy: Number(m[2]), zoom: Number(m[3]) };
   };
 
-  // Whole photo: nothing cut off (the full photo over a soft blurred copy).
-  await page.getByText('Ціле фото', { exact: true }).click();
+  // A new photo is added whole: nothing cut off. Its plain brown backdrop fills the rest of the
+  // frame (no blurred copy needed).
   await expect(img).toHaveCSS('object-fit', 'contain');
-  await expect(photo.locator('img')).toHaveCount(2);
+  await expect(page.getByRole('radio', { name: 'Ціле фото' })).toBeChecked();
+  await expect(photo).toHaveCSS(
+    'background-color',
+    /^rgb\((8[6-9]|9[0-6]), (5[3-9]|6[0-3]), (3[6-9]|4[0-6])\)$/,
+  );
+  await expect(photo.locator('img')).toHaveCount(1);
 
   // Fill the frame, then move the photo sideways and down with one finger (mouse here).
   await page.getByText('Заповнити рамку', { exact: true }).click();

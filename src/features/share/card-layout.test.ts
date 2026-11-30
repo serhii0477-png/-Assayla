@@ -13,6 +13,10 @@ const W = 360;
 const H = 215;
 
 describe('photo placement on the card', () => {
+  it('a new photo is shown whole and centred (nothing cut off)', () => {
+    expect(DEFAULT_PHOTO_FRAME).toEqual({ fit: 'contain', x: 50, y: 50, zoom: 1 });
+  });
+
   it('one finger moves the photo in any direction — sideways too', () => {
     expect(dragFrame(DEFAULT_PHOTO_FRAME, 36, 0, W, H)).toMatchObject({ x: 60, y: 50 });
     expect(dragFrame(DEFAULT_PHOTO_FRAME, -36, 0, W, H)).toMatchObject({ x: 40, y: 50 });

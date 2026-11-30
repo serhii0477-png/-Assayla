@@ -53,6 +53,22 @@ describe('CardView', () => {
     expect(screen.getByTestId('card-photo-img').style.transform).toBe('translate(0%, 0%) scale(1)');
   });
 
+  it('photo with a calm backdrop: its colour fills the frame instead of the blur', () => {
+    const url = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+    render(
+      <CardView
+        content={{
+          ...base,
+          photoUrl: url,
+          photoFrame: { fit: 'contain', x: 50, y: 50, zoom: 1, bg: '#f7f7f7' },
+        }}
+      />,
+    );
+    const box = screen.getByTestId('card-photo');
+    expect(box.style.background).toBe('rgb(247, 247, 247)');
+    expect(box.querySelectorAll('img')).toHaveLength(1);
+  });
+
   it('shrinks the font for longer names', () => {
     expect(nameFontSize('Cake')).toBeGreaterThan(
       nameFontSize('A very long cake name for a birthday'),

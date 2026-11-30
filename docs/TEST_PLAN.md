@@ -222,3 +222,9 @@ On a phone (`builds/Assayla-1.0.2-debug.apk`): product → «Поділитис�
 Automated: `reminders.native.test.ts` (Capacitor plugin proxy — the 1.0.2 bug), `card-layout.test.ts` (drag any direction, pinch zoom around the fingers, rounding, keys), e2e `photo.spec.ts` (sideways drag, two-pointer pinch, slider, reload keeps it, export), Settings confirm test.
 
 On a phone (`builds/Assayla-1.0.3-debug.apk`): Settings → Reminders → «Кожні 2 тижні» → Android asks for notifications → allow → the switch stays on «Кожні 2 тижні»; «Щомісяця» likewise; deny → toast and «Вимкнено». Settings → change a number → «Підтвердити» → «Зміни збережено ✓», back on Products. Card → photo → move it left/right/up/down with one finger, spread/pinch two fingers → zooms; share the picture → placement matches.
+
+## 1.0.4 — whole photo by default
+
+Automated: `images.test.ts` (edge colour: plain backdrop, camera noise, busy edges), CardView edge-colour fill, e2e `photo.spec.ts` (a new photo is whole with its backdrop colour around it).
+
+On a phone (`builds/Assayla-1.0.4-debug.apk`): card → add a square or portrait product photo on a plain background → it appears whole, the sides in the same colour as the photo background; a photo with a busy background → whole, sides softly blurred.

@@ -220,9 +220,10 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
   async function onPhoto(file: File | undefined) {
     if (!file) return;
     try {
-      const blob = await resizePhoto(file);
+      const { blob, edge } = await resizePhoto(file);
       await db.photos.put({ id: recipe.id, blob });
-      setOptions({ photo: DEFAULT_PHOTO_FRAME }); // a new photo starts centred
+      // A new photo starts whole and centred, beside it the photo's own background colour.
+      setOptions({ photo: { ...DEFAULT_PHOTO_FRAME, ...(edge ? { bg: edge } : {}) } });
     } catch {
       showToast({ message: t('card.photoError') });
     }
@@ -379,10 +380,10 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
             label={t('card.photo.title')}
             value={frame.fit}
             options={[
-              { value: 'cover', label: t('card.photo.cover') },
               { value: 'contain', label: t('card.photo.contain') },
+              { value: 'cover', label: t('card.photo.cover') },
             ]}
-            onChange={(fit) => setOptions({ photo: { ...DEFAULT_PHOTO_FRAME, fit } })}
+            onChange={(fit) => setOptions({ photo: { ...DEFAULT_PHOTO_FRAME, fit, bg: frame.bg } })}
           />
           <p className="text-sm text-muted">{t('card.photo.dragHint')}</p>
           <Slider
@@ -396,7 +397,9 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
           />
           <Button
             variant="ghost"
-            onClick={() => setOptions({ photo: { ...DEFAULT_PHOTO_FRAME, fit: frame.fit } })}
+            onClick={() =>
+              setOptions({ photo: { ...DEFAULT_PHOTO_FRAME, fit: frame.fit, bg: frame.bg } })
+            }
           >
             {t('card.photo.reset')}
           </Button>

@@ -51,6 +51,7 @@ function PhotoBox({
         flexShrink: 0,
         touchAction: movable ? 'none' : undefined,
         cursor: movable ? 'grab' : undefined,
+        background: frame.bg,
         ...style,
       }}
       {...(edit
@@ -66,19 +67,21 @@ function PhotoBox({
           }
         : {})}
     >
-      {/* Fills whatever the moved/zoomed photo doesn't cover. */}
-      <img
-        src={url}
-        alt=""
-        draggable={false}
-        style={{
-          ...fill,
-          objectFit: 'cover',
-          filter: 'blur(14px)',
-          transform: 'scale(1.15)',
-          opacity: 0.8,
-        }}
-      />
+      {/* Fills whatever the moved/zoomed photo doesn't cover (unless the edge colour does). */}
+      {frame.bg ? null : (
+        <img
+          src={url}
+          alt=""
+          draggable={false}
+          style={{
+            ...fill,
+            objectFit: 'cover',
+            filter: 'blur(14px)',
+            transform: 'scale(1.15)',
+            opacity: 0.8,
+          }}
+        />
+      )}
       <img
         src={url}
         alt=""

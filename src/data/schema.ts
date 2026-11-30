@@ -109,6 +109,11 @@ export const recipeRecordSchema = z.object({
           x: z.number().min(0).max(100),
           y: z.number().min(0).max(100),
           zoom: z.number().min(0.5).max(4),
+          /** Calm edge colour of the photo: fills the space beside a "whole photo". */
+          bg: z
+            .string()
+            .regex(/^#[0-9a-f]{6}$/i)
+            .optional(),
         })
         .optional(),
     })
