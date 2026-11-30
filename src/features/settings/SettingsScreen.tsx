@@ -1,13 +1,16 @@
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Check, Monitor, Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'wouter';
 import { useLocale, useRepos, useSettings } from '../../app/hooks';
 import { LINKS } from '../../config';
 import { AutosaveNumber, AutosaveText } from '../../ui/AutosaveFields';
+import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { currencySymbol } from '../../ui/format';
 import { Screen } from '../../ui/Screen';
 import { SegmentedControl } from '../../ui/SegmentedControl';
 import { THEME_MODES, applyTheme, type ThemeMode } from '../../ui/theme';
+import { showToast } from '../../ui/toast';
 import { ReminderSetting } from '../reminders/Reminders';
 import { remindersSupported } from '../../services/reminders';
 import { BackupCard } from './BackupCard';
@@ -26,7 +29,24 @@ export function SettingsScreen() {
   const repos = useRepos();
   const locale = useLocale();
   const settings = useSettings();
+  const [, navigate] = useLocation();
   if (!settings) return <Screen withTabBar>{null}</Screen>;
+
+  /** Everything saves on its own; this commits the field being typed in and says so out loud. */
+  function confirm() {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    // Let the blurred field validate and save first.
+    window.setTimeout(() => {
+      const invalid = document.querySelector<HTMLElement>('main [aria-invalid="true"]');
+      if (invalid) {
+        invalid.focus();
+        showToast({ message: t('settings.fixField') });
+        return;
+      }
+      showToast({ message: t('settings.saved') });
+      navigate('/');
+    }, 0);
+  }
 
   function setTheme(value: ThemeMode) {
     applyTheme(value);
@@ -102,6 +122,11 @@ export function SettingsScreen() {
 
       <ProCard />
       <BackupCard />
+
+      <Button block onClick={confirm} data-testid="settings-confirm">
+        <Check aria-hidden="true" size={20} />
+        {t('settings.confirm')}
+      </Button>
 
       <nav aria-label={t('settings.legal')} className="flex flex-wrap justify-center gap-x-4">
         <a

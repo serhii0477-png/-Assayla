@@ -33,14 +33,20 @@ export function nextReminderDate(
   return due < tomorrow ? tomorrow : due;
 }
 
-async function plugin() {
-  return (await import('@capacitor/local-notifications')).LocalNotifications;
+/**
+ * The plugin comes wrapped in an object on purpose: a Capacitor plugin is a proxy, and returning it
+ * straight from an async function makes the promise call `plugin.then()`, which Android rejects
+ * ("LocalNotifications.then() is not implemented") — the reminder switch then silently did nothing.
+ */
+async function loadPlugin() {
+  const { LocalNotifications } = await import('@capacitor/local-notifications');
+  return { p: LocalNotifications };
 }
 
 /** Asks Android 13+ for the notification permission when needed. */
 export async function requestReminderPermission(): Promise<boolean> {
   if (!isNative()) return false;
-  const p = await plugin();
+  const { p } = await loadPlugin();
   const current = await p.checkPermissions();
   if (current.display === 'granted') return true;
   const asked = await p.requestPermissions();
@@ -59,7 +65,7 @@ export async function scheduleReminder(
   lastPriceUpdate: Date | undefined,
 ): Promise<void> {
   if (!isNative()) return;
-  const p = await plugin();
+  const { p } = await loadPlugin();
   await p.cancel({ notifications: [{ id: REMINDER_ID }] });
   if (every === 'off') return;
   if ((await p.checkPermissions()).display !== 'granted') return;
@@ -72,6 +78,9 @@ export async function scheduleReminder(
         smallIcon: 'ic_stat_assayla',
         iconColor: '#4A2342',
         schedule: { at: nextReminderDate(every, lastPriceUpdate), allowWhileIdle: true },
+        // Inexact on purpose: otherwise the plugin opens Android's "Alarms & reminders" screen
+        // (an exact-alarm permission we deliberately don't declare) and the reminder never lands.
+        isExactNotification: false,
         extra: { route: REMINDER_ROUTE },
       },
     ],
@@ -81,7 +90,7 @@ export async function scheduleReminder(
 /** Tapping the reminder opens the "update prices" flow. */
 export async function initReminderTaps(open: (route: string) => void): Promise<void> {
   if (!isNative()) return;
-  const p = await plugin();
+  const { p } = await loadPlugin();
   await p.addListener('localNotificationActionPerformed', (e) => {
     const route = (e.notification.extra as { route?: unknown } | undefined)?.route;
     open(typeof route === 'string' ? route : REMINDER_ROUTE);

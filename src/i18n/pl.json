@@ -42,6 +42,9 @@
       "title": "Wygląd"
     },
     "legal": "Informacje prawne",
+    "confirm": "Potwierdź",
+    "saved": "Zmiany zapisane ✓",
+    "fixField": "Sprawdź zaznaczone pole — nie zostało zapisane.",
     "reminder": {
       "title": "Przypomnienia",
       "label": "Przypominaj o sprawdzeniu cen",
@@ -528,10 +531,10 @@
       "title": "Zdjęcie na karcie",
       "cover": "Wypełnij ramkę",
       "contain": "Całe zdjęcie",
-      "dragHint": "Przesuń zdjęcie palcem na karcie, aby wybrać, co będzie widać. W razie potrzeby powiększ.",
+      "dragHint": "Przesuń zdjęcie palcem w dowolną stronę. Rozsuń lub zsuń dwa palce, aby powiększyć lub pomniejszyć.",
       "zoom": "Powiększenie",
       "reset": "Resetuj",
-      "area": "Zdjęcie produktu: przeciągnij lub użyj strzałek, aby przesunąć"
+      "area": "Zdjęcie produktu: przeciągnij, aby przesunąć, zsuń lub rozsuń palce, aby zmienić powiększenie; strzałki przesuwają, + i − powiększają"
     }
   },
   "paywall": {
@@ -603,6 +606,7 @@
     "enable": "Przypominaj",
     "notNow": "Nie, dziękuję",
     "denied": "Powiadomienia Assayla są wyłączone — włącz je w ustawieniach telefonu.",
-    "enabled": "Gotowe — przypomnimy za 2 tygodnie."
+    "enabled": "Gotowe — przypomnimy za 2 tygodnie.",
+    "enabledMonth": "Gotowe — przypomnimy za miesiąc."
   }
 }

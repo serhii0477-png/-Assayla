@@ -42,6 +42,9 @@
       "title": "Aussehen"
     },
     "legal": "Rechtliches",
+    "confirm": "Bestätigen",
+    "saved": "Änderungen gespeichert ✓",
+    "fixField": "Prüfe das markierte Feld — es wurde nicht gespeichert.",
     "reminder": {
       "title": "Erinnerungen",
       "label": "An Preisprüfung erinnern",
@@ -512,10 +515,10 @@
       "title": "Foto auf der Karte",
       "cover": "Rahmen füllen",
       "contain": "Ganzes Foto",
-      "dragHint": "Verschiebe das Foto auf der Karte mit dem Finger, um zu wählen, was zu sehen ist. Bei Bedarf vergrößern.",
+      "dragHint": "Verschiebe das Foto mit einem Finger in jede Richtung. Zwei Finger auseinander- oder zusammenziehen zum Vergrößern oder Verkleinern.",
       "zoom": "Zoom",
       "reset": "Zurücksetzen",
-      "area": "Produktfoto: ziehen oder mit den Pfeiltasten verschieben"
+      "area": "Produktfoto: ziehen zum Verschieben, zwei Finger zum Zoomen; Pfeiltasten verschieben, + und − zoomen"
     }
   },
   "paywall": {
@@ -585,6 +588,7 @@
     "enable": "Erinnern",
     "notNow": "Nein, danke",
     "denied": "Benachrichtigungen für Assayla sind aus — schalte sie in den Telefoneinstellungen ein.",
-    "enabled": "Fertig — wir erinnern dich in 2 Wochen."
+    "enabled": "Fertig — wir erinnern dich in 2 Wochen.",
+    "enabledMonth": "Fertig — wir erinnern dich in einem Monat."
   }
 }

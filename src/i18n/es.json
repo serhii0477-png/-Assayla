@@ -42,6 +42,9 @@
       "title": "Apariencia"
     },
     "legal": "Información legal",
+    "confirm": "Confirmar",
+    "saved": "Cambios guardados ✓",
+    "fixField": "Revisa el campo marcado: no se ha guardado.",
     "reminder": {
       "title": "Recordatorios",
       "label": "Recordarme revisar los precios",
@@ -520,10 +523,10 @@
       "title": "Foto en la tarjeta",
       "cover": "Llenar el marco",
       "contain": "Foto completa",
-      "dragHint": "Arrastra la foto en la tarjeta con el dedo para elegir qué se ve. Amplía si hace falta.",
+      "dragHint": "Mueve la foto con un dedo en cualquier dirección. Separa o junta dos dedos para acercar o alejar.",
       "zoom": "Zoom",
       "reset": "Restablecer",
-      "area": "Foto del producto: arrástrala o usa las flechas para moverla"
+      "area": "Foto del producto: arrastra para moverla, pellizca para hacer zoom; las flechas la mueven, + y − hacen zoom"
     }
   },
   "paywall": {
@@ -594,6 +597,7 @@
     "enable": "Recordármelo",
     "notNow": "No, gracias",
     "denied": "Las notificaciones de Assayla están desactivadas: actívalas en los ajustes del teléfono.",
-    "enabled": "Hecho: te lo recordaremos dentro de 2 semanas."
+    "enabled": "Hecho: te lo recordaremos dentro de 2 semanas.",
+    "enabledMonth": "Listo: te lo recordaremos en un mes."
   }
 }

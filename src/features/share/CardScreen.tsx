@@ -29,9 +29,15 @@ import {
   CARD_H,
   CARD_W,
   DEFAULT_PHOTO_FRAME,
+  PHOTO_ZOOM_MAX,
+  PHOTO_ZOOM_MIN,
   dragFrame,
   nudgeFrame,
+  pinchFrame,
+  roundFrame,
+  zoomFrame,
   type CardContent,
+  type FramePoint,
   type CardTemplate,
   type PhotoFrame,
 } from './card-layout';
@@ -85,35 +91,56 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
   const setOptions = (patch: Partial<CardOptions>) =>
     void repos.recipes.update(recipe.id, { card: { ...options, ...patch } });
 
-  // Photo placement: dragged on the preview (saved when the finger lifts), zoom, whole photo.
+  // Photo placement on the preview: one finger moves it any way, two fingers zoom (pinch/spread).
+  // Saved when the last finger lifts; until the saved value comes back, the live one is shown.
   const savedFrame: PhotoFrame = options.photo ?? DEFAULT_PHOTO_FRAME;
-  const [liveFrame, setLiveFrame] = useState<PhotoFrame | null>(null);
-  const frame = liveFrame ?? savedFrame;
-  const drag = useRef<{ x: number; y: number; w: number; h: number; from: PhotoFrame } | null>(
-    null,
-  );
+  const [live, setLive] = useState<{ frame: PhotoFrame; base: PhotoFrame } | null>(null);
+  const frame = live && live.base === savedFrame ? live.frame : savedFrame;
+  const gesture = useRef<{
+    fingers: Map<number, FramePoint>;
+    box: DOMRect;
+    frame: PhotoFrame;
+    moved: boolean;
+  } | null>(null);
   const photoEdit: PhotoEditHandlers | undefined = photoUrl
     ? {
         label: t('card.photo.area'),
         onPointerDown: (e) => {
-          if (frame.fit !== 'cover') return;
           const box = e.currentTarget.getBoundingClientRect();
-          drag.current = { x: e.clientX, y: e.clientY, w: box.width, h: box.height, from: frame };
+          gesture.current ??= { fingers: new Map(), box, frame, moved: false };
+          const g = gesture.current;
+          g.fingers.set(e.pointerId, { x: e.clientX - g.box.left, y: e.clientY - g.box.top });
           try {
             // Keep getting moves even if the finger slides off the photo.
             e.currentTarget.setPointerCapture(e.pointerId);
           } catch {
-            // Some pointers can't be captured; dragging still works inside the photo.
+            // Some pointers can't be captured; moving still works inside the photo.
           }
         },
         onPointerMove: (e) => {
-          const d = drag.current;
-          if (d) setLiveFrame(dragFrame(d.from, e.clientX - d.x, e.clientY - d.y, d.w, d.h));
+          const g = gesture.current;
+          const prev = g?.fingers.get(e.pointerId);
+          if (!g || !prev) return;
+          const before = [...g.fingers.values()];
+          const now = { x: e.clientX - g.box.left, y: e.clientY - g.box.top };
+          g.fingers.set(e.pointerId, now);
+          const after = [...g.fingers.values()];
+          const [a0, b0] = before;
+          const [a1, b1] = after;
+          g.frame =
+            a0 && b0 && a1 && b1
+              ? pinchFrame(g.frame, [a0, b0], [a1, b1], g.box.width, g.box.height)
+              : dragFrame(g.frame, now.x - prev.x, now.y - prev.y, g.box.width, g.box.height);
+          g.moved = true;
+          setLive({ frame: g.frame, base: savedFrame });
         },
-        onPointerUp: () => {
-          if (drag.current && liveFrame) setOptions({ photo: liveFrame });
-          drag.current = null;
-          setLiveFrame(null);
+        onPointerUp: (e) => {
+          const g = gesture.current;
+          if (!g) return;
+          g.fingers.delete(e.pointerId);
+          if (g.fingers.size > 0) return;
+          if (g.moved) setOptions({ photo: roundFrame(g.frame) });
+          gesture.current = null;
         },
         onKeyDown: (e) => {
           const next = nudgeFrame(frame, e.key);
@@ -355,25 +382,24 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
               { value: 'cover', label: t('card.photo.cover') },
               { value: 'contain', label: t('card.photo.contain') },
             ]}
-            onChange={(fit) => setOptions({ photo: { ...frame, fit } })}
+            onChange={(fit) => setOptions({ photo: { ...DEFAULT_PHOTO_FRAME, fit } })}
           />
-          {frame.fit === 'cover' ? (
-            <>
-              <p className="text-sm text-muted">{t('card.photo.dragHint')}</p>
-              <Slider
-                label={t('card.photo.zoom')}
-                value={Math.round(frame.zoom * 100)}
-                min={100}
-                max={300}
-                step={10}
-                valueText={`${Math.round(frame.zoom * 100)}%`}
-                onChange={(v) => setOptions({ photo: { ...frame, zoom: v / 100 } })}
-              />
-              <Button variant="ghost" onClick={() => setOptions({ photo: DEFAULT_PHOTO_FRAME })}>
-                {t('card.photo.reset')}
-              </Button>
-            </>
-          ) : null}
+          <p className="text-sm text-muted">{t('card.photo.dragHint')}</p>
+          <Slider
+            label={t('card.photo.zoom')}
+            value={Math.round(frame.zoom * 100)}
+            min={PHOTO_ZOOM_MIN * 100}
+            max={PHOTO_ZOOM_MAX * 100}
+            step={10}
+            valueText={`${Math.round(frame.zoom * 100)}%`}
+            onChange={(v) => setOptions({ photo: roundFrame(zoomFrame(frame, v / 100)) })}
+          />
+          <Button
+            variant="ghost"
+            onClick={() => setOptions({ photo: { ...DEFAULT_PHOTO_FRAME, fit: frame.fit } })}
+          >
+            {t('card.photo.reset')}
+          </Button>
         </div>
       ) : null}
 

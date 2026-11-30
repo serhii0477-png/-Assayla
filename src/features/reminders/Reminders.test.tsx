@@ -81,6 +81,20 @@ describe('price-check reminders', () => {
     expect(s?.reminderAsked).toBe(true);
   });
 
+  it('Settings: the period switch moves to "Monthly" and plans a monthly reminder', async () => {
+    const { db } = await setup({ homeHintDismissed: true, reminderAsked: true });
+    window.location.hash = '#/settings';
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('radio', { name: 'Monthly' }));
+    await waitFor(async () => expect((await db.settings.get('app'))?.reminderEvery).toBe('4w'));
+    expect(await screen.findByRole('radio', { name: 'Monthly' })).toBeChecked();
+    expect(await screen.findByText('Done — we’ll remind you in a month.')).toBeInTheDocument();
+    await waitFor(() =>
+      expect(native.schedule).toHaveBeenLastCalledWith('4w', expect.anything(), expect.any(Date)),
+    );
+  });
+
   it('not shown in the browser (no notifications there)', async () => {
     native.supported = false;
     await setup({ homeHintDismissed: true });

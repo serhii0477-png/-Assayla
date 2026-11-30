@@ -42,6 +42,9 @@
       "title": "Appearance"
     },
     "legal": "Legal",
+    "confirm": "Confirm",
+    "saved": "Changes saved ✓",
+    "fixField": "Check the highlighted field — it wasn’t saved.",
     "reminder": {
       "title": "Reminders",
       "label": "Remind me to check prices",
@@ -512,10 +515,10 @@
       "title": "Photo on the card",
       "cover": "Fill the frame",
       "contain": "Whole photo",
-      "dragHint": "Drag the photo on the card with your finger to choose what shows. Zoom in if needed.",
+      "dragHint": "Move the photo with a finger in any direction. Spread or pinch two fingers to zoom in or out.",
       "zoom": "Zoom",
       "reset": "Reset",
-      "area": "Product photo: drag or use the arrow keys to move it"
+      "area": "Product photo: drag to move, pinch to zoom; arrow keys move, + and − zoom"
     }
   },
   "paywall": {
@@ -585,6 +588,7 @@
     "enable": "Remind me",
     "notNow": "No, thanks",
     "denied": "Notifications are off for Assayla — turn them on in the phone settings.",
-    "enabled": "Done — we’ll remind you in 2 weeks."
+    "enabled": "Done — we’ll remind you in 2 weeks.",
+    "enabledMonth": "Done — we’ll remind you in a month."
   }
 }

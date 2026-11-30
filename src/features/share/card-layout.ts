@@ -35,10 +35,10 @@ export function nameFontSize(name: string): number {
 }
 
 /**
- * How the product photo sits in its frame on the card:
- * `cover` fills the frame (the person drags to choose what is visible and can zoom),
- * `contain` shows the whole photo, centred, over a soft blurred copy of itself.
- * `x`/`y` — the visible point of the photo in % (50/50 = centre), `zoom` 1–3.
+ * How the product photo sits in its frame on the card. The photo is first sized to the frame —
+ * `cover` fills it, `contain` fits the whole photo — then moved and zoomed freely: `x`/`y` is where
+ * the photo's centre sits in the frame, in % (50/50 = centred), `zoom` 0.5–4. Wherever the photo
+ * doesn't reach, a soft blurred copy of it fills the frame, so nothing looks broken.
  */
 export interface PhotoFrame {
   fit: 'cover' | 'contain';
@@ -48,10 +48,21 @@ export interface PhotoFrame {
 }
 
 export const DEFAULT_PHOTO_FRAME: PhotoFrame = { fit: 'cover', x: 50, y: 50, zoom: 1 };
+export const PHOTO_ZOOM_MIN = 0.5;
+export const PHOTO_ZOOM_MAX = 4;
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+/** The photo's centre stays inside the frame, so it can't be lost off the card. */
+const clampPos = (v: number) => clamp(v, 0, 100);
+const clampZoom = (z: number) => clamp(z, PHOTO_ZOOM_MIN, PHOTO_ZOOM_MAX);
 
-/** Dragging the photo by (dx, dy) px inside a box: the picture follows the finger. */
+/** A point in the frame, in px from its top-left corner. */
+export interface FramePoint {
+  x: number;
+  y: number;
+}
+
+/** One finger moved by (dx, dy) px in a box: the photo follows it, in any direction. */
 export function dragFrame(
   frame: PhotoFrame,
   dx: number,
@@ -59,25 +70,74 @@ export function dragFrame(
   boxW: number,
   boxH: number,
 ): PhotoFrame {
-  if (frame.fit !== 'cover' || boxW <= 0 || boxH <= 0) return frame;
-  const k = 100 / frame.zoom;
+  if (boxW <= 0 || boxH <= 0) return frame;
   return {
     ...frame,
-    x: Math.round(clamp(frame.x - (dx / boxW) * k, 0, 100) * 10) / 10,
-    y: Math.round(clamp(frame.y - (dy / boxH) * k, 0, 100) * 10) / 10,
+    x: clampPos(frame.x + (dx / boxW) * 100),
+    y: clampPos(frame.y + (dy / boxH) * 100),
   };
 }
 
-/** Keyboard: arrows move the photo by 5% (the picture moves in the arrow's direction). */
+/**
+ * Two fingers moved from `from` to `to`: spreading them zooms in, pinching zooms out, around the
+ * point between the fingers (that part of the photo stays under them); moving both pans.
+ */
+export function pinchFrame(
+  frame: PhotoFrame,
+  from: readonly [FramePoint, FramePoint],
+  to: readonly [FramePoint, FramePoint],
+  boxW: number,
+  boxH: number,
+): PhotoFrame {
+  const dist = (p: readonly [FramePoint, FramePoint]) =>
+    Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+  const mid = (p: readonly [FramePoint, FramePoint]) => ({
+    x: (p[0].x + p[1].x) / 2,
+    y: (p[0].y + p[1].y) / 2,
+  });
+  const d0 = dist(from);
+  if (boxW <= 0 || boxH <= 0 || d0 < 1) return frame;
+  const zoom = clampZoom(frame.zoom * (dist(to) / d0));
+  const r = zoom / frame.zoom;
+  const m0 = mid(from);
+  const m1 = mid(to);
+  const cx = (frame.x / 100) * boxW;
+  const cy = (frame.y / 100) * boxH;
+  return {
+    ...frame,
+    zoom,
+    x: clampPos(((m1.x + (cx - m0.x) * r) / boxW) * 100),
+    y: clampPos(((m1.y + (cy - m0.y) * r) / boxH) * 100),
+  };
+}
+
+/** Zoom set from the slider (kept in range). */
+export function zoomFrame(frame: PhotoFrame, zoom: number): PhotoFrame {
+  return { ...frame, zoom: clampZoom(zoom) };
+}
+
+/** What gets saved: positions to 0.1%, zoom to 1%. */
+export function roundFrame(frame: PhotoFrame): PhotoFrame {
+  return {
+    fit: frame.fit,
+    x: Math.round(frame.x * 10) / 10,
+    y: Math.round(frame.y * 10) / 10,
+    zoom: Math.round(frame.zoom * 100) / 100,
+  };
+}
+
+/** Keyboard: arrows move the photo 5% that way; + and − zoom by 10%. */
 export function nudgeFrame(frame: PhotoFrame, key: string): PhotoFrame | undefined {
   const step = 5;
   const moves: Record<string, [number, number]> = {
-    ArrowLeft: [step, 0],
-    ArrowRight: [-step, 0],
-    ArrowUp: [0, step],
-    ArrowDown: [0, -step],
+    ArrowLeft: [-step, 0],
+    ArrowRight: [step, 0],
+    ArrowUp: [0, -step],
+    ArrowDown: [0, step],
   };
   const m = moves[key];
-  if (!m || frame.fit !== 'cover') return undefined;
-  return { ...frame, x: clamp(frame.x + m[0], 0, 100), y: clamp(frame.y + m[1], 0, 100) };
+  if (m) return roundFrame({ ...frame, x: clampPos(frame.x + m[0]), y: clampPos(frame.y + m[1]) });
+  if (key === '+' || key === '=') return roundFrame(zoomFrame(frame, frame.zoom + 0.1));
+  if (key === '-') return roundFrame(zoomFrame(frame, frame.zoom - 0.1));
+  return undefined;
 }

@@ -216,3 +216,9 @@ By hand on a phone (`builds/Assayla-1.0.1-debug.apk`, installs over 1.0.0):
 Automated: `card-layout.test.ts` (drag/arrow math), CardView photo modes, number words in 6 languages, e2e `tests/e2e/photo.spec.ts` (upload → whole photo → drag → zoom → reload keeps it → export).
 
 On a phone (`builds/Assayla-1.0.2-debug.apk`): product → «Поділитися карткою» → add a portrait photo → «Ціле фото» shows it whole; «Заповнити рамку» → move it with a finger, zoom → share the picture. Product editor → «Додати складник» → microphone → say «два яйця» / «триста грам борошна» → the line appears and is recognised.
+
+## 1.0.3 — reminders, Settings confirm, photo gestures
+
+Automated: `reminders.native.test.ts` (Capacitor plugin proxy — the 1.0.2 bug), `card-layout.test.ts` (drag any direction, pinch zoom around the fingers, rounding, keys), e2e `photo.spec.ts` (sideways drag, two-pointer pinch, slider, reload keeps it, export), Settings confirm test.
+
+On a phone (`builds/Assayla-1.0.3-debug.apk`): Settings → Reminders → «Кожні 2 тижні» → Android asks for notifications → allow → the switch stays on «Кожні 2 тижні»; «Щомісяця» likewise; deny → toast and «Вимкнено». Settings → change a number → «Підтвердити» → «Зміни збережено ✓», back on Products. Card → photo → move it left/right/up/down with one finger, spread/pinch two fingers → zooms; share the picture → placement matches.

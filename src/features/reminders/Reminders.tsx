@@ -98,9 +98,11 @@ async function turnOn(
   save: (e: ReminderEvery) => void,
   t: (k: string) => string,
 ) {
-  if (await requestReminderPermission()) {
+  // Never leave the switch silently unchanged: an error reads like a refusal.
+  const granted = await requestReminderPermission().catch(() => false);
+  if (granted) {
     save(every);
-    showToast({ message: t('reminder.enabled') });
+    showToast({ message: t(every === '4w' ? 'reminder.enabledMonth' : 'reminder.enabled') });
     return true;
   }
   save('off');

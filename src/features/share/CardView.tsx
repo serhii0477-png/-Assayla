@@ -20,8 +20,8 @@ export interface PhotoEditHandlers {
 }
 
 /**
- * The product photo in its frame. `cover`: fills the frame from the chosen point with zoom;
- * `contain`: the whole photo, centred, over a soft blurred copy (nothing is cut off).
+ * The product photo in its frame: sized by `fit`, then moved/zoomed by the frame, over a soft
+ * blurred copy of itself (so a photo moved aside or zoomed out never leaves an empty hole).
  */
 function PhotoBox({
   url,
@@ -34,7 +34,6 @@ function PhotoBox({
   style: CSSProperties;
   edit?: PhotoEditHandlers | undefined;
 }) {
-  const pos = `${frame.x}% ${frame.y}%`;
   const fill: CSSProperties = {
     position: 'absolute',
     inset: 0,
@@ -42,7 +41,7 @@ function PhotoBox({
     height: '100%',
     display: 'block',
   };
-  const movable = !!edit && frame.fit === 'cover';
+  const movable = !!edit;
   return (
     <div
       data-testid="card-photo"
@@ -67,36 +66,31 @@ function PhotoBox({
           }
         : {})}
     >
-      {frame.fit === 'contain' ? (
-        <>
-          <img
-            src={url}
-            alt=""
-            draggable={false}
-            style={{
-              ...fill,
-              objectFit: 'cover',
-              filter: 'blur(14px)',
-              transform: 'scale(1.15)',
-              opacity: 0.8,
-            }}
-          />
-          <img src={url} alt="" draggable={false} style={{ ...fill, objectFit: 'contain' }} />
-        </>
-      ) : (
-        <img
-          src={url}
-          alt=""
-          draggable={false}
-          style={{
-            ...fill,
-            objectFit: 'cover',
-            objectPosition: pos,
-            transform: `scale(${frame.zoom})`,
-            transformOrigin: pos,
-          }}
-        />
-      )}
+      {/* Fills whatever the moved/zoomed photo doesn't cover. */}
+      <img
+        src={url}
+        alt=""
+        draggable={false}
+        style={{
+          ...fill,
+          objectFit: 'cover',
+          filter: 'blur(14px)',
+          transform: 'scale(1.15)',
+          opacity: 0.8,
+        }}
+      />
+      <img
+        src={url}
+        alt=""
+        draggable={false}
+        data-testid="card-photo-img"
+        style={{
+          ...fill,
+          objectFit: frame.fit,
+          transform: `translate(${frame.x - 50}%, ${frame.y - 50}%) scale(${frame.zoom})`,
+          transformOrigin: '50% 50%',
+        }}
+      />
     </div>
   );
 }
