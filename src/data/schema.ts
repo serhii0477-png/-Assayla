@@ -102,6 +102,15 @@ export const recipeRecordSchema = z.object({
       description: z.string().max(300).optional(),
       /** Which price the card shows: per item (default), per kg or per portion. */
       pricePer: z.enum(['item', 'kg', 'portion']).optional(),
+      /** Photo placement: fill and move/zoom, or the whole photo. */
+      photo: z
+        .object({
+          fit: z.enum(['cover', 'contain']),
+          x: z.number().min(0).max(100),
+          y: z.number().min(0).max(100),
+          zoom: z.number().min(1).max(3),
+        })
+        .optional(),
     })
     .optional(),
   /** Set when ingredient prices changed the cost; cleared when the person has seen it. */

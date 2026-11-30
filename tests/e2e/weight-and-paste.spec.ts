@@ -49,7 +49,7 @@ test('sell by weight and by the slice; paste a whole recipe', async ({ page }) =
   await page.getByRole('button', { name: 'Додати складник' }).click();
   const sheet = page.getByRole('dialog', { name: 'Додати складник' });
   await sheet
-    .getByLabel('Напишіть, як сказали б уголос')
+    .getByLabel('Складник і кількість')
     .fill('Для прикраси:\n- 100 г родзинок\n• Мак — 20 г\n2) 50 г кунжуту');
   const preview = sheet.getByTestId('batch-preview');
   await expect(preview).toContainText('Розпізнано 3 складники');

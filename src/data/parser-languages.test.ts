@@ -129,3 +129,32 @@ describe('a whole recipe pasted at once', () => {
     expect(es.map((l) => l.parsed?.match?.id)).toEqual(['lib:flour_all_purpose', 'lib:sugar']);
   });
 });
+
+describe('number words (dictated or typed)', () => {
+  const cases: [Language, string, string, string, string][] = [
+    ['uk', 'два яйця', '2', 'pcs', 'egg'],
+    ['uk', 'пів склянки цукру', '0.5', 'cup', 'sugar'],
+    ['uk', 'півтори склянки молока', '1.5', 'cup', 'milk'],
+    ['ru', 'три яйца', '3', 'pcs', 'egg'],
+    ['en', 'half a cup of sugar', '0.5', 'cup', 'sugar'],
+    ['en', 'two eggs', '2', 'pcs', 'egg'],
+    ['pl', 'dwa jajka', '2', 'pcs', 'egg'],
+    ['de', 'zwei Eier', '2', 'pcs', 'egg'],
+    ['de', 'eine halbe Tasse Zucker', '0.5', 'cup', 'sugar'],
+    ['es', 'dos huevos', '2', 'pcs', 'egg'],
+  ];
+  for (const [lang, input, qty, unit, key] of cases) {
+    it(`${lang}: "${input}"`, () => {
+      const r = parseIngredientLine(input, buildLexicon([], lang));
+      expect(r?.qty.toString()).toBe(qty);
+      expect(r?.unit).toBe(unit);
+      expect(r?.match?.id).toBe(`lib:${key}`);
+    });
+  }
+
+  it('words that only look like numbers are left alone', () => {
+    const r = parseIngredientLine('сім’я льону 50 г', buildLexicon([], 'uk'));
+    expect(r?.qty.toString()).toBe('50');
+    expect(r?.name).toBe('сім’я льону');
+  });
+});

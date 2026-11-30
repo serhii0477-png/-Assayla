@@ -210,3 +210,9 @@ By hand on a phone (`builds/Assayla-1.0.1-debug.apk`, installs over 1.0.0):
 2. Editor → «Додати складник» → paste a recipe from Notes/Telegram (several lines) → preview → «Додати N складників».
 3. Home (after the first tip is closed) → «Ціни в магазинах змінюються» → «Нагадувати» → allow notifications. To see it sooner: Settings → Reminders shows the choice; the reminder comes 2 weeks after the last price update at 10:00 (tap → "Update prices").
 4. Change a price, wait/adjust dates in a backup to see the 30-day trend card.
+
+## 1.0.2 — photo framing, voice
+
+Automated: `card-layout.test.ts` (drag/arrow math), CardView photo modes, number words in 6 languages, e2e `tests/e2e/photo.spec.ts` (upload → whole photo → drag → zoom → reload keeps it → export).
+
+On a phone (`builds/Assayla-1.0.2-debug.apk`): product → «Поділитися карткою» → add a portrait photo → «Ціле фото» shows it whole; «Заповнити рамку» → move it with a finger, zoom → share the picture. Product editor → «Додати складник» → microphone → say «два яйця» / «триста грам борошна» → the line appears and is recognised.

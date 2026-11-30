@@ -1,4 +1,5 @@
 import { Decimal, type Dec } from './decimal';
+import { leadingNumberWordToDigits } from './number-words';
 import type { Unit } from './types';
 
 /**
@@ -149,7 +150,7 @@ export function parseIngredientLine(
   input: string,
   lexicon: readonly LexiconEntry[] = [],
 ): ParsedLine | null {
-  const text = input.normalize('NFC').trim();
+  const text = leadingNumberWordToDigits(input.normalize('NFC').trim());
   if (!text) return null;
 
   // 1) "<amount> <name>"

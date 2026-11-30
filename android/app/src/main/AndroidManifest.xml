@@ -41,4 +41,11 @@
     <!-- Price reminders come every few weeks: inexact alarms are enough, so no exact-alarm
          permission (Google Play restricts it to alarm and calendar apps). -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
+
+    <!-- Voice input: Android 11+ must be allowed to see the speech recognition app. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
 </manifest>

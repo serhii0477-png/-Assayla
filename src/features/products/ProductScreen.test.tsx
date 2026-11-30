@@ -111,7 +111,7 @@ describe('Product editor (M4)', () => {
 
     await user.click(screen.getByRole('button', { name: 'Add ingredient' }));
     const dialog = await screen.findByRole('dialog', { name: 'Add ingredient' });
-    const input = within(dialog).getByLabelText('Type it like you’d say it');
+    const input = within(dialog).getByLabelText('Ingredient and amount');
 
     await user.type(input, 'a few drops of vanilla');
     expect(within(dialog).getByText('I couldn’t read that — fill it in here:')).toBeInTheDocument();
@@ -127,7 +127,7 @@ describe('Product editor (M4)', () => {
     await waitFor(async () => expect((await getDb().recipes.get(id))?.lines).toHaveLength(6));
     const milk = (await getDb().ingredients.toArray()).find((i) => i.seedKey === 'milk');
     expect(milk?.purchasePrice).toBe('1.2');
-    expect(within(dialog).getByLabelText('Type it like you’d say it')).toHaveValue('');
+    expect(within(dialog).getByLabelText('Ingredient and amount')).toHaveValue('');
   });
 
   it('removes a line with Undo for 5 seconds', async () => {

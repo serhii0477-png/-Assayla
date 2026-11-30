@@ -306,7 +306,7 @@
     "add": {
       "title": "Add ingredient",
       "packagingTitle": "Add packaging",
-      "label": "Type it like you’d say it",
+      "label": "Ingredient and amount",
       "placeholder": "300 g flour",
       "packagingPlaceholder": "1 cake box",
       "hint": "Amount, unit and name, e.g. “2 cups sugar” or “3 eggs”.",
@@ -323,7 +323,9 @@
       "batchSkipped_one": "{{count}} line skipped — add it separately if needed.",
       "batchSkipped_other": "{{count}} lines skipped — add them separately if needed.",
       "submitMany_one": "Add {{count}} ingredient",
-      "submitMany_other": "Add {{count}} ingredients"
+      "submitMany_other": "Add {{count}} ingredients",
+      "voice": "Dictate",
+      "voiceFailed": "Couldn’t hear that. Try again or type it."
     },
     "line": {
       "missing": "Deleted ingredient",
@@ -505,7 +507,16 @@
       "kg": "Per kg",
       "portion": "Per portion"
     },
-    "portionShort": "portion"
+    "portionShort": "portion",
+    "photo": {
+      "title": "Photo on the card",
+      "cover": "Fill the frame",
+      "contain": "Whole photo",
+      "dragHint": "Drag the photo on the card with your finger to choose what shows. Zoom in if needed.",
+      "zoom": "Zoom",
+      "reset": "Reset",
+      "area": "Product photo: drag or use the arrow keys to move it"
+    }
   },
   "paywall": {
     "title": "Know your price for every product",

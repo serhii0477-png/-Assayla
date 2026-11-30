@@ -1,5 +1,6 @@
 /**
- * Image helpers: photos are stored small (TZ §4: ≤ 400 px, as Blob), logos as a small data URL
+ * Image helpers: photos are stored as Blob, longest side ≤ 1080 px (the card is exported 1080 px
+ * wide; TZ §4 said ≤ 400 px, raised in 1.0.2 so photos stay sharp), logos as a small data URL
  * inside Settings (so they travel with the JSON backup).
  */
 
@@ -36,8 +37,8 @@ function drawScaled(
   return canvas;
 }
 
-/** Product photo → JPEG Blob, longest side ≤ 400 px. */
-export async function resizePhoto(file: Blob, maxSide = 400): Promise<Blob> {
+/** Product photo → JPEG Blob, longest side ≤ 1080 px (the width of an exported card). */
+export async function resizePhoto(file: Blob, maxSide = 1080): Promise<Blob> {
   const canvas = drawScaled(await decode(file), maxSide);
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('encode_failed'))), 'image/jpeg', 0.85),

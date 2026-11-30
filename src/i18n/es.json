@@ -308,7 +308,7 @@
     "add": {
       "title": "Añadir ingrediente",
       "packagingTitle": "Añadir envase",
-      "label": "Escríbelo como lo dirías",
+      "label": "Ingrediente y cantidad",
       "placeholder": "300 g de harina",
       "packagingPlaceholder": "1 caja para tarta",
       "hint": "Cantidad, unidad y nombre, p. ej. «2 tazas de azúcar» o «3 huevos».",
@@ -328,7 +328,9 @@
       "batchSkipped_other": "{{count}} líneas omitidas: añádelas aparte si hace falta.",
       "submitMany_one": "Añadir {{count}} ingrediente",
       "submitMany_many": "Añadir {{count}} ingredientes",
-      "submitMany_other": "Añadir {{count}} ingredientes"
+      "submitMany_other": "Añadir {{count}} ingredientes",
+      "voice": "Dictar",
+      "voiceFailed": "No se pudo reconocer. Inténtalo de nuevo o escríbelo."
     },
     "line": {
       "missing": "Ingrediente eliminado",
@@ -513,7 +515,16 @@
       "kg": "Por kg",
       "portion": "Por porción"
     },
-    "portionShort": "porción"
+    "portionShort": "porción",
+    "photo": {
+      "title": "Foto en la tarjeta",
+      "cover": "Llenar el marco",
+      "contain": "Foto completa",
+      "dragHint": "Arrastra la foto en la tarjeta con el dedo para elegir qué se ve. Amplía si hace falta.",
+      "zoom": "Zoom",
+      "reset": "Restablecer",
+      "area": "Foto del producto: arrástrala o usa las flechas para moverla"
+    }
   },
   "paywall": {
     "title": "Conoce tu precio para cada producto",

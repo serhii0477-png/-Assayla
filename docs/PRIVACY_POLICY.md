@@ -35,6 +35,10 @@ on your device**. We cannot see it, and it is not sent to us or to anyone else.
   Google's service under your Google account; we have no access to it. You can turn it off in
   Android Settings → Google → Backup.
 
+- **Voice input (optional):** when you tap the microphone, Android's own speech recognition
+  (usually Google's) turns your words into text and gives the app only the text. The app does not
+  record audio and has no microphone permission.
+
 ### 3. Purchases (Assayla Pro)
 
 Subscriptions are processed by **Google Play**. To check whether Pro is active, the app uses
@@ -116,6 +120,10 @@ Assayla («застосунок») допомагає майстрам раху�
   Android може зберегти дані застосунку у вашому власному обліковому записі Google, щоб відновити їх
   на новому телефоні. Це сервіс Google у межах вашого облікового запису; ми доступу до нього не
   маємо. Вимкнути можна в Налаштуваннях Android → Google → Резервне копіювання.
+
+- **Голосове введення (за бажанням):** коли ви натискаєте мікрофон, власне розпізнавання мовлення
+  Android (зазвичай від Google) перетворює ваші слова на текст і передає застосунку лише текст.
+  Застосунок не записує звук і не має дозволу на мікрофон.
 
 ### 3. Покупки (Assayla Pro)
 

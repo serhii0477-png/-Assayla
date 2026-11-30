@@ -31,6 +31,29 @@ describe('CardView', () => {
     },
   );
 
+  it('photo: "fill" uses the chosen point and zoom; "whole photo" is not cut', () => {
+    const url = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+    const { rerender } = render(
+      <CardView
+        content={{ ...base, photoUrl: url, photoFrame: { fit: 'cover', x: 30, y: 70, zoom: 1.5 } }}
+      />,
+    );
+    const filled = screen.getByTestId('card-photo').querySelectorAll('img');
+    expect(filled).toHaveLength(1);
+    expect(filled[0]?.style.objectFit).toBe('cover');
+    expect(filled[0]?.style.objectPosition).toBe('30% 70%');
+    expect(filled[0]?.style.transform).toBe('scale(1.5)');
+
+    rerender(
+      <CardView
+        content={{ ...base, photoUrl: url, photoFrame: { fit: 'contain', x: 50, y: 50, zoom: 1 } }}
+      />,
+    );
+    const whole = screen.getByTestId('card-photo').querySelectorAll('img');
+    expect(whole).toHaveLength(2); // soft blurred background + the whole photo
+    expect(whole[1]?.style.objectFit).toBe('contain');
+  });
+
   it('shrinks the font for longer names', () => {
     expect(nameFontSize('Cake')).toBeGreaterThan(
       nameFontSize('A very long cake name for a birthday'),

@@ -146,10 +146,10 @@ test('grouped templates; quick prices accept an extra ingredient at the end', as
 
   await page.getByRole('button', { name: 'Додати складник' }).click();
   const sheet = page.getByRole('dialog', { name: 'Додати складник' });
-  await sheet.getByLabel('Напишіть, як сказали б уголос').fill('50 г кунжуту');
+  await sheet.getByLabel('Складник і кількість').fill('50 г кунжуту');
   await sheet.getByRole('button', { name: 'Додати', exact: true }).click();
   // The sheet stays open for more lines; the field is cleared after adding.
-  await expect(sheet.getByLabel('Напишіть, як сказали б уголос')).toHaveValue('');
+  await expect(sheet.getByLabel('Складник і кількість')).toHaveValue('');
   await sheet.getByRole('button', { name: 'Готово' }).click();
   await expect(sheet).toBeHidden();
 

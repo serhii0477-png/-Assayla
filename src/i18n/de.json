@@ -306,7 +306,7 @@
     "add": {
       "title": "Zutat hinzufügen",
       "packagingTitle": "Verpackung hinzufügen",
-      "label": "Schreib es, wie du es sagen würdest",
+      "label": "Zutat und Menge",
       "placeholder": "300 g Mehl",
       "packagingPlaceholder": "1 Tortenschachtel",
       "hint": "Menge, Einheit und Name, z. B. „2 Tassen Zucker“ oder „3 Eier“.",
@@ -323,7 +323,9 @@
       "batchSkipped_one": "{{count}} Zeile übersprungen — füge sie bei Bedarf einzeln hinzu.",
       "batchSkipped_other": "{{count}} Zeilen übersprungen — füge sie bei Bedarf einzeln hinzu.",
       "submitMany_one": "{{count}} Zutat hinzufügen",
-      "submitMany_other": "{{count}} Zutaten hinzufügen"
+      "submitMany_other": "{{count}} Zutaten hinzufügen",
+      "voice": "Diktieren",
+      "voiceFailed": "Nicht verstanden. Versuch es noch einmal oder tippe es ein."
     },
     "line": {
       "missing": "Gelöschte Zutat",
@@ -505,7 +507,16 @@
       "kg": "Pro kg",
       "portion": "Pro Portion"
     },
-    "portionShort": "Portion"
+    "portionShort": "Portion",
+    "photo": {
+      "title": "Foto auf der Karte",
+      "cover": "Rahmen füllen",
+      "contain": "Ganzes Foto",
+      "dragHint": "Verschiebe das Foto auf der Karte mit dem Finger, um zu wählen, was zu sehen ist. Bei Bedarf vergrößern.",
+      "zoom": "Zoom",
+      "reset": "Zurücksetzen",
+      "area": "Produktfoto: ziehen oder mit den Pfeiltasten verschieben"
+    }
   },
   "paywall": {
     "title": "Kenne deinen Preis für jedes Produkt",

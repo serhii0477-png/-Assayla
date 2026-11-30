@@ -310,7 +310,7 @@
     "add": {
       "title": "Dodaj składnik",
       "packagingTitle": "Dodaj opakowanie",
-      "label": "Napisz tak, jak byś powiedział(a)",
+      "label": "Składnik i ilość",
       "placeholder": "300 g mąki",
       "packagingPlaceholder": "1 pudełko na tort",
       "hint": "Ilość, jednostka i nazwa, np. „2 szklanki cukru” albo „3 jajka”.",
@@ -333,7 +333,9 @@
       "submitMany_one": "Dodaj {{count}} składnik",
       "submitMany_few": "Dodaj {{count}} składniki",
       "submitMany_many": "Dodaj {{count}} składników",
-      "submitMany_other": "Dodaj {{count}} składnika"
+      "submitMany_other": "Dodaj {{count}} składnika",
+      "voice": "Podyktuj",
+      "voiceFailed": "Nie udało się rozpoznać. Spróbuj ponownie lub wpisz tekst."
     },
     "line": {
       "missing": "Usunięty składnik",
@@ -521,7 +523,16 @@
       "kg": "Za kg",
       "portion": "Za porcję"
     },
-    "portionShort": "porcja"
+    "portionShort": "porcja",
+    "photo": {
+      "title": "Zdjęcie na karcie",
+      "cover": "Wypełnij ramkę",
+      "contain": "Całe zdjęcie",
+      "dragHint": "Przesuń zdjęcie palcem na karcie, aby wybrać, co będzie widać. W razie potrzeby powiększ.",
+      "zoom": "Powiększenie",
+      "reset": "Resetuj",
+      "area": "Zdjęcie produktu: przeciągnij lub użyj strzałek, aby przesunąć"
+    }
   },
   "paywall": {
     "title": "Znaj swoją cenę dla każdego produktu",

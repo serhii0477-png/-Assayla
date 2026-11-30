@@ -24,7 +24,7 @@ test('edit a product: type an ingredient, add hidden costs, try what-if, make ×
   // Text entry (feature 4).
   await page.getByRole('button', { name: 'Додати складник' }).click();
   const dialog = page.getByRole('dialog', { name: 'Додати складник' });
-  await dialog.getByLabel('Напишіть, як сказали б уголос').fill('2 склянки молока');
+  await dialog.getByLabel('Складник і кількість').fill('2 склянки молока');
   await expect(dialog.getByTestId('recognized-line')).toContainText('2 склянка · Молоко');
   await dialog.getByLabel('Ціна пачки').fill('45');
   await expect(dialog.getByTestId('recognized-line')).toContainText('22,50');

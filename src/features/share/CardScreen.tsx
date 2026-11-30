@@ -22,10 +22,20 @@ import { customerPriceText, pricePerModes, type PricePer } from './price-text';
 import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
 import { SegmentedControl } from '../../ui/SegmentedControl';
+import { Slider } from '../../ui/Slider';
 import { Switch } from '../../ui/Switch';
 import { showToast } from '../../ui/toast';
-import { CARD_H, CARD_W, type CardContent, type CardTemplate } from './card-layout';
-import { CardView } from './CardView';
+import {
+  CARD_H,
+  CARD_W,
+  DEFAULT_PHOTO_FRAME,
+  dragFrame,
+  nudgeFrame,
+  type CardContent,
+  type CardTemplate,
+  type PhotoFrame,
+} from './card-layout';
+import { CardView, type PhotoEditHandlers } from './CardView';
 import { cardFileName, renderCard, shareOrDownload, type CardFormat } from './exportCard';
 
 const DEFAULT_OPTIONS: CardOptions = {
@@ -75,6 +85,46 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
   const setOptions = (patch: Partial<CardOptions>) =>
     void repos.recipes.update(recipe.id, { card: { ...options, ...patch } });
 
+  // Photo placement: dragged on the preview (saved when the finger lifts), zoom, whole photo.
+  const savedFrame: PhotoFrame = options.photo ?? DEFAULT_PHOTO_FRAME;
+  const [liveFrame, setLiveFrame] = useState<PhotoFrame | null>(null);
+  const frame = liveFrame ?? savedFrame;
+  const drag = useRef<{ x: number; y: number; w: number; h: number; from: PhotoFrame } | null>(
+    null,
+  );
+  const photoEdit: PhotoEditHandlers | undefined = photoUrl
+    ? {
+        label: t('card.photo.area'),
+        onPointerDown: (e) => {
+          if (frame.fit !== 'cover') return;
+          const box = e.currentTarget.getBoundingClientRect();
+          drag.current = { x: e.clientX, y: e.clientY, w: box.width, h: box.height, from: frame };
+          try {
+            // Keep getting moves even if the finger slides off the photo.
+            e.currentTarget.setPointerCapture(e.pointerId);
+          } catch {
+            // Some pointers can't be captured; dragging still works inside the photo.
+          }
+        },
+        onPointerMove: (e) => {
+          const d = drag.current;
+          if (d) setLiveFrame(dragFrame(d.from, e.clientX - d.x, e.clientY - d.y, d.w, d.h));
+        },
+        onPointerUp: () => {
+          if (drag.current && liveFrame) setOptions({ photo: liveFrame });
+          drag.current = null;
+          setLiveFrame(null);
+        },
+        onKeyDown: (e) => {
+          const next = nudgeFrame(frame, e.key);
+          if (next) {
+            e.preventDefault();
+            setOptions({ photo: next });
+          }
+        },
+      }
+    : undefined;
+
   // Price on the card: the current price, otherwise the recommended one.
   const current = analysis?.ok ? analysis.current : undefined;
   const recommended =
@@ -105,6 +155,7 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
     name: recipe.name,
     description: options.description,
     photoUrl,
+    photoFrame: frame,
     illustration: productLook(recipe).illustration,
     price: options.showPrice ? priceText : undefined,
     ingredients:
@@ -144,6 +195,7 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
     try {
       const blob = await resizePhoto(file);
       await db.photos.put({ id: recipe.id, blob });
+      setOptions({ photo: DEFAULT_PHOTO_FRAME }); // a new photo starts centred
     } catch {
       showToast({ message: t('card.photoError') });
     }
@@ -161,9 +213,9 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
 
   // Preview scale: the card keeps its real size (360×450) and is scaled to the screen width.
   const [scale, setScale] = useState(1);
-  const frame = useRef<HTMLDivElement>(null);
+  const previewBox = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = frame.current;
+    const el = previewBox.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(([entry]) => {
       if (entry) setScale(Math.min(1, entry.contentRect.width / CARD_W));
@@ -194,13 +246,13 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
         </div>
       }
     >
-      <div ref={frame} className="w-full">
+      <div ref={previewBox} className="w-full">
         <div
           className="mx-auto overflow-hidden rounded-card shadow-md"
           style={{ width: CARD_W * scale, height: CARD_H * scale }}
         >
           <div style={{ transform: `scale(${scale})`, transformOrigin: 'top left', width: CARD_W }}>
-            <CardView ref={cardRef} content={content} />
+            <CardView ref={cardRef} content={content} photoEdit={photoEdit} />
           </div>
         </div>
       </div>
@@ -293,6 +345,37 @@ function CardEditor({ recipe, settings }: { recipe: RecipeRecord; settings: Sett
           onChange={(e) => void onPhoto(e.target.files?.[0])}
         />
       </div>
+
+      {photoUrl ? (
+        <div className="flex flex-col gap-3 rounded-card bg-surface p-4 shadow-card">
+          <SegmentedControl<PhotoFrame['fit']>
+            label={t('card.photo.title')}
+            value={frame.fit}
+            options={[
+              { value: 'cover', label: t('card.photo.cover') },
+              { value: 'contain', label: t('card.photo.contain') },
+            ]}
+            onChange={(fit) => setOptions({ photo: { ...frame, fit } })}
+          />
+          {frame.fit === 'cover' ? (
+            <>
+              <p className="text-sm text-muted">{t('card.photo.dragHint')}</p>
+              <Slider
+                label={t('card.photo.zoom')}
+                value={Math.round(frame.zoom * 100)}
+                min={100}
+                max={300}
+                step={10}
+                valueText={`${Math.round(frame.zoom * 100)}%`}
+                onChange={(v) => setOptions({ photo: { ...frame, zoom: v / 100 } })}
+              />
+              <Button variant="ghost" onClick={() => setOptions({ photo: DEFAULT_PHOTO_FRAME })}>
+                {t('card.photo.reset')}
+              </Button>
+            </>
+          ) : null}
+        </div>
+      ) : null}
 
       <Accordion title={t('card.brand.title')} summary={settings.brand.name}>
         <p className="text-sm text-muted">{t('card.brand.hint')}</p>

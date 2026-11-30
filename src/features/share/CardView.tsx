@@ -1,6 +1,105 @@
-import { forwardRef, type CSSProperties } from 'react';
+import { forwardRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { Illustration } from '../../ui/illustrations';
-import { CARD_H, CARD_W, nameFontSize, type CardContent, type CardTemplate } from './card-layout';
+import {
+  CARD_H,
+  CARD_W,
+  DEFAULT_PHOTO_FRAME,
+  nameFontSize,
+  type CardContent,
+  type CardTemplate,
+  type PhotoFrame,
+} from './card-layout';
+
+/** Lets the card screen move the photo with a finger (or arrow keys) right on the preview. */
+export interface PhotoEditHandlers {
+  label: string;
+  onPointerDown: (e: PointerEvent<HTMLDivElement>) => void;
+  onPointerMove: (e: PointerEvent<HTMLDivElement>) => void;
+  onPointerUp: (e: PointerEvent<HTMLDivElement>) => void;
+  onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => void;
+}
+
+/**
+ * The product photo in its frame. `cover`: fills the frame from the chosen point with zoom;
+ * `contain`: the whole photo, centred, over a soft blurred copy (nothing is cut off).
+ */
+function PhotoBox({
+  url,
+  frame = DEFAULT_PHOTO_FRAME,
+  style,
+  edit,
+}: {
+  url: string;
+  frame?: PhotoFrame | undefined;
+  style: CSSProperties;
+  edit?: PhotoEditHandlers | undefined;
+}) {
+  const pos = `${frame.x}% ${frame.y}%`;
+  const fill: CSSProperties = {
+    position: 'absolute',
+    inset: 0,
+    width: '100%',
+    height: '100%',
+    display: 'block',
+  };
+  const movable = !!edit && frame.fit === 'cover';
+  return (
+    <div
+      data-testid="card-photo"
+      style={{
+        position: 'relative',
+        overflow: 'hidden',
+        flexShrink: 0,
+        touchAction: movable ? 'none' : undefined,
+        cursor: movable ? 'grab' : undefined,
+        ...style,
+      }}
+      {...(edit
+        ? {
+            role: 'group',
+            tabIndex: 0,
+            'aria-label': edit.label,
+            onPointerDown: edit.onPointerDown,
+            onPointerMove: edit.onPointerMove,
+            onPointerUp: edit.onPointerUp,
+            onPointerCancel: edit.onPointerUp,
+            onKeyDown: edit.onKeyDown,
+          }
+        : {})}
+    >
+      {frame.fit === 'contain' ? (
+        <>
+          <img
+            src={url}
+            alt=""
+            draggable={false}
+            style={{
+              ...fill,
+              objectFit: 'cover',
+              filter: 'blur(14px)',
+              transform: 'scale(1.15)',
+              opacity: 0.8,
+            }}
+          />
+          <img src={url} alt="" draggable={false} style={{ ...fill, objectFit: 'contain' }} />
+        </>
+      ) : (
+        <img
+          src={url}
+          alt=""
+          draggable={false}
+          style={{
+            ...fill,
+            objectFit: 'cover',
+            objectPosition: pos,
+            transform: `scale(${frame.zoom})`,
+            transformOrigin: pos,
+          }}
+        />
+      )}
+    </div>
+  );
+}
 
 /**
  * Fixed palettes (not theme tokens): the exported image must look the same in light and dark
@@ -51,10 +150,10 @@ const THEMES: Record<
 const clampText = (text: string | undefined, max: number) =>
   text && text.length > max ? `${text.slice(0, max - 1)}…` : text;
 
-export const CardView = forwardRef<HTMLDivElement, { content: CardContent }>(function CardView(
-  { content },
-  ref,
-) {
+export const CardView = forwardRef<
+  HTMLDivElement,
+  { content: CardContent; photoEdit?: PhotoEditHandlers | undefined }
+>(function CardView({ content, photoEdit }, ref) {
   const th = THEMES[content.template];
   const root: CSSProperties = {
     width: CARD_W,
@@ -171,15 +270,15 @@ export const CardView = forwardRef<HTMLDivElement, { content: CardContent }>(fun
   if (content.template === 'bold') {
     return (
       <div ref={ref} style={{ ...root, padding: 24, gap: 14 }} data-testid="card">
-        {hasPhoto ? (
-          <img
-            src={content.photoUrl}
-            alt=""
+        {content.photoUrl ? (
+          <PhotoBox
+            url={content.photoUrl}
+            frame={content.photoFrame}
+            edit={photoEdit}
             style={{
               width: 150,
               height: 150,
               borderRadius: 999,
-              objectFit: 'cover',
               border: '4px solid #FFFFFF',
               alignSelf: 'flex-end',
               marginBottom: -40,
@@ -198,17 +297,16 @@ export const CardView = forwardRef<HTMLDivElement, { content: CardContent }>(fun
 
   return (
     <div ref={ref} style={root} data-testid="card">
-      {hasPhoto ? (
-        <img
-          src={content.photoUrl}
-          alt=""
+      {content.photoUrl ? (
+        <PhotoBox
+          url={content.photoUrl}
+          frame={content.photoFrame}
+          edit={photoEdit}
           style={{
             width: centered ? CARD_W - 48 : CARD_W,
-            height: centered ? 170 : 190,
-            objectFit: 'cover',
+            height: centered ? 180 : 215,
             margin: centered ? '24px 24px 0' : 0,
             borderRadius: centered ? 12 : 0,
-            flexShrink: 0,
           }}
         />
       ) : content.template === 'classic' ? (

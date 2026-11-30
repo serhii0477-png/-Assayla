@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Check, Minus } from 'lucide-react';
-import { useId, useMemo, useState } from 'react';
+import { Check, Mic, Minus } from 'lucide-react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDb, useLanguage, useLocale, useRepos, useSettings } from '../../app/hooks';
 import {
@@ -27,10 +27,12 @@ import {
 } from '../../domain';
 import { analytics } from '../../services/analytics';
 import { haptic } from '../../services/native';
+import { listenOnce, speechAvailable } from '../../services/speech';
 import { Button } from '../../ui/Button';
 import { currencySymbol, formatMoney, formatQty } from '../../ui/format';
 import { NumberField } from '../../ui/NumberField';
 import { Sheet } from '../../ui/Sheet';
+import { showToast } from '../../ui/toast';
 import { PackPriceFields, type PackPriceValue } from '../pantry/PackPriceFields';
 
 export type LineTarget = 'lines' | 'packaging';
@@ -72,6 +74,34 @@ export function AddLineSheet({
   const settings = useSettings();
   const ingredients = useLiveQuery(() => db.ingredients.toArray(), [db], NO_INGREDIENTS);
   const textId = useId();
+  // Voice input (Android speech recognition); hidden where it isn't available.
+  const [canSpeak, setCanSpeak] = useState(false);
+  const [listening, setListening] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    void speechAvailable().then((ok) => {
+      if (alive) setCanSpeak(ok);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  async function dictate() {
+    setListening(true);
+    try {
+      const spoken = await listenOnce(lang, t('editor.add.label'));
+      if (spoken) {
+        // Each dictation adds a line, so a whole recipe can be spoken item by item.
+        setText((prev) => (prev.trim() ? `${prev.replace(/\s+$/, '')}\n${spoken}` : spoken));
+        setPack(undefined);
+        setError(undefined);
+      }
+    } catch {
+      showToast({ message: t('editor.add.voiceFailed') });
+    } finally {
+      setListening(false);
+    }
+  }
   const unitId = useId();
 
   const [text, setText] = useState('');
@@ -347,31 +377,45 @@ export function AddLineSheet({
             {t('editor.add.label')}
           </label>
           {/* A textarea, so a whole pasted recipe keeps its line breaks. Enter still adds. */}
-          <textarea
-            id={textId}
-            autoFocus
-            autoComplete="off"
-            enterKeyHint="done"
-            rows={batch ? Math.min(batch.length, 8) : 1}
-            placeholder={
-              target === 'lines'
-                ? t('editor.add.placeholder')
-                : t('editor.add.packagingPlaceholder')
-            }
-            value={text}
-            onChange={(e) => {
-              setText(e.target.value);
-              setPack(undefined);
-              setError(undefined);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey && !batch) {
-                e.preventDefault();
-                void add();
+          <div className="flex items-start gap-2">
+            <textarea
+              id={textId}
+              autoFocus
+              autoComplete="off"
+              enterKeyHint="done"
+              rows={batch ? Math.min(batch.length, 8) : 1}
+              placeholder={
+                target === 'lines'
+                  ? t('editor.add.placeholder')
+                  : t('editor.add.packagingPlaceholder')
               }
-            }}
-            className="min-h-12 resize-none rounded-xl border border-border bg-surface px-3 py-2.5 text-lg"
-          />
+              value={text}
+              onChange={(e) => {
+                setText(e.target.value);
+                setPack(undefined);
+                setError(undefined);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey && !batch) {
+                  e.preventDefault();
+                  void add();
+                }
+              }}
+              className="min-h-12 min-w-0 flex-1 resize-none rounded-xl border border-border bg-surface px-3 py-2.5 text-lg"
+            />
+            {canSpeak ? (
+              <button
+                type="button"
+                onClick={() => void dictate()}
+                disabled={listening}
+                aria-label={t('editor.add.voice')}
+                title={t('editor.add.voice')}
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary shadow-card disabled:opacity-60"
+              >
+                <Mic aria-hidden="true" size={22} />
+              </button>
+            ) : null}
+          </div>
           <p className="text-sm text-muted">
             {t('editor.add.hint')} {target === 'lines' ? t('editor.add.pasteHint') : null}
           </p>
