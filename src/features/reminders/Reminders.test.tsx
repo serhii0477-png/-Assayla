@@ -88,7 +88,8 @@ describe('price-check reminders', () => {
     render(<App />);
     await user.click(await screen.findByRole('radio', { name: 'Monthly' }));
     await waitFor(async () => expect((await db.settings.get('app'))?.reminderEvery).toBe('4w'));
-    expect(await screen.findByRole('radio', { name: 'Monthly' })).toBeChecked();
+    // The screen follows the database a moment later (live query).
+    await waitFor(() => expect(screen.getByRole('radio', { name: 'Monthly' })).toBeChecked());
     expect(await screen.findByText('Done — we’ll remind you in a month.')).toBeInTheDocument();
     await waitFor(() =>
       expect(native.schedule).toHaveBeenLastCalledWith('4w', expect.anything(), expect.any(Date)),

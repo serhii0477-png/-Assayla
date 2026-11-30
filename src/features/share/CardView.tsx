@@ -1,9 +1,21 @@
-import { forwardRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
+import {
+  forwardRef,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ForwardedRef,
+  type KeyboardEvent,
+  type PointerEvent,
+} from 'react';
 import { Illustration } from '../../ui/illustrations';
 import {
   CARD_H,
   CARD_W,
   DEFAULT_PHOTO_FRAME,
+  MAX_SQUEEZE,
+  cardSqueeze,
   nameFontSize,
   type CardContent,
   type CardTemplate,
@@ -147,11 +159,67 @@ const THEMES: Record<
 const clampText = (text: string | undefined, max: number) =>
   text && text.length > max ? `${text.slice(0, max - 1)}…` : text;
 
+/** At most `lines` lines, ending with "…" (never a half-cut line). */
+const lineClamp = (lines: number): CSSProperties => ({
+  display: '-webkit-box',
+  WebkitBoxOrient: 'vertical',
+  WebkitLineClamp: lines,
+  overflow: 'hidden',
+});
+
+/**
+ * Packs a fixed-size card: after each render it checks whether the content spills over the bottom
+ * and, if so, re-renders one squeeze level tighter (see `cardSqueeze`). Starts roomy again whenever
+ * the texts or style change, and re-checks once web fonts have loaded.
+ */
+function useFitLevel(fitKey: string, forwarded: ForwardedRef<HTMLDivElement>) {
+  const node = useRef<HTMLDivElement>(null);
+  useImperativeHandle(forwarded, () => node.current as HTMLDivElement);
+  const [fit, setFit] = useState({ key: fitKey, level: 0, fonts: 0 });
+  const level = fit.key === fitKey ? fit.level : 0;
+  useLayoutEffect(() => {
+    const el = node.current;
+    if (!el || el.clientHeight === 0) return; // not laid out (tests without layout)
+    if (el.scrollHeight > el.clientHeight + 1 && level < MAX_SQUEEZE) {
+      // One step tighter; settles within a few renders (one per squeeze level).
+      setFit((f) => ({ ...f, key: fitKey, level: level + 1 }));
+    }
+  }, [fitKey, level, fit.fonts]);
+  useLayoutEffect(() => {
+    let alive = true;
+    // Text is measured again with the real font (it can be wider than the fallback).
+    void document.fonts?.ready.then(() => {
+      if (alive) setFit((f) => ({ key: '', level: 0, fonts: f.fonts + 1 }));
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return { level, node };
+}
+
 export const CardView = forwardRef<
   HTMLDivElement,
   { content: CardContent; photoEdit?: PhotoEditHandlers | undefined }
 >(function CardView({ content, photoEdit }, ref) {
   const th = THEMES[content.template];
+  const fitKey = [
+    content.template,
+    content.name,
+    content.description,
+    content.ingredients,
+    content.weight,
+    content.price,
+    content.brand.name,
+    content.brand.contact,
+    content.brand.logoUrl ? 'logo' : '',
+    content.photoUrl ? 'photo' : '',
+    content.watermark ? 'mark' : '',
+  ].join('');
+  const { level, node } = useFitLevel(fitKey, ref);
+  const squeeze = cardSqueeze(level);
+  // The watermark sits in the bottom-right corner: keep the brand line clear of it.
+  const bottomPad = content.watermark ? 30 : 22;
   const root: CSSProperties = {
     width: CARD_W,
     height: CARD_H,
@@ -175,36 +243,55 @@ export const CardView = forwardRef<
   const small: CSSProperties = { fontSize: 13, lineHeight: 1.35, color: th.muted, margin: 0 };
   const hasPhoto = !!content.photoUrl;
   const centered = content.template === 'minimal';
+  const nameBlock = <h1 style={{ ...nameStyle, flexShrink: 0 }}>{content.name}</h1>;
 
+  // Description and ingredients give way (whole lines) when the card is full — see useFitLevel;
+  // the name, weight, price and brand are never cut.
   const details = (
-    <>
-      {content.description ? (
-        <p style={{ ...small, color: th.fg }}>{clampText(content.description, 160)}</p>
+    <div
+      data-testid="card-details"
+      data-squeeze={level}
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: content.template === 'bold' ? 6 : 8,
+        flexShrink: 0,
+      }}
+    >
+      {content.description && squeeze.descriptionLines > 0 ? (
+        <p style={{ ...small, ...lineClamp(squeeze.descriptionLines), color: th.fg }}>
+          {clampText(content.description, 160)}
+        </p>
       ) : null}
-      {content.ingredients ? (
-        <p style={small}>
+      {content.ingredients && squeeze.ingredientLines > 0 ? (
+        <p style={{ ...small, ...lineClamp(squeeze.ingredientLines) }}>
           <b style={{ color: th.fg }}>{content.labels.ingredients}:</b>{' '}
           {clampText(content.ingredients, 180)}
         </p>
       ) : null}
       {content.weight ? (
-        <p style={small}>
+        <p style={{ ...small, ...lineClamp(1) }}>
           <b style={{ color: th.fg }}>{content.labels.weight}:</b> {content.weight}
         </p>
       ) : null}
-    </>
+    </div>
   );
 
   const price = content.price ? (
     <div
       data-testid="card-price"
       style={{
-        alignSelf: centered ? 'center' : 'flex-start',
+        // Centred on the card in every style (symmetric), always whole.
+        alignSelf: 'center',
+        flexShrink: 0,
+        maxWidth: '100%',
+        boxSizing: 'border-box',
         background: th.priceBg,
         color: th.priceFg,
         borderRadius: content.template === 'minimal' ? 0 : 999,
         padding: content.template === 'minimal' ? '0 0 2px' : '8px 18px',
-        fontSize: 30,
+        fontSize: content.price.length > 14 ? 24 : 30,
+        lineHeight: 1.2,
         fontWeight: 800,
         fontVariantNumeric: 'tabular-nums',
         whiteSpace: 'nowrap',
@@ -222,7 +309,8 @@ export const CardView = forwardRef<
           display: 'flex',
           alignItems: 'center',
           gap: 10,
-          justifyContent: centered ? 'center' : 'flex-start',
+          justifyContent: 'center',
+          flexShrink: 0,
           minWidth: 0,
         }}
       >
@@ -233,7 +321,7 @@ export const CardView = forwardRef<
             style={{ width: 34, height: 34, borderRadius: 999, objectFit: 'cover', flexShrink: 0 }}
           />
         ) : null}
-        <div style={{ minWidth: 0, textAlign: centered ? 'center' : 'left' }}>
+        <div style={{ minWidth: 0, textAlign: 'center' }}>
           {content.brand.name ? (
             <p style={{ margin: 0, fontSize: 14, fontWeight: 700, overflowWrap: 'anywhere' }}>
               {clampText(content.brand.name, 40)}
@@ -266,25 +354,31 @@ export const CardView = forwardRef<
 
   if (content.template === 'bold') {
     return (
-      <div ref={ref} style={{ ...root, padding: 24, gap: 14 }} data-testid="card">
+      <div
+        ref={node}
+        style={{ ...root, padding: `24px 24px ${bottomPad}px`, gap: 14 }}
+        data-testid="card"
+      >
         {content.photoUrl ? (
           <PhotoBox
             url={content.photoUrl}
             frame={content.photoFrame}
             edit={photoEdit}
             style={{
-              width: 150,
-              height: 150,
+              width: Math.round(132 * squeeze.photo),
+              height: Math.round(132 * squeeze.photo),
+              flexShrink: 0,
               borderRadius: 999,
               border: '4px solid #FFFFFF',
-              alignSelf: 'flex-end',
-              marginBottom: -40,
+              boxSizing: 'border-box',
+              // Centred above the name — never over it.
+              alignSelf: 'center',
             }}
           />
         ) : null}
-        <h1 style={nameStyle}>{content.name}</h1>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>{details}</div>
-        <div style={{ flex: 1 }} />
+        {nameBlock}
+        {details}
+        <div style={{ flex: '1 0 0' }} />
         {price}
         {brand}
         {watermark}
@@ -293,7 +387,7 @@ export const CardView = forwardRef<
   }
 
   return (
-    <div ref={ref} style={root} data-testid="card">
+    <div ref={node} style={root} data-testid="card">
       {content.photoUrl ? (
         <PhotoBox
           url={content.photoUrl}
@@ -301,7 +395,7 @@ export const CardView = forwardRef<
           edit={photoEdit}
           style={{
             width: centered ? CARD_W - 48 : CARD_W,
-            height: centered ? 180 : 215,
+            height: Math.round((centered ? 180 : 215) * squeeze.photo),
             margin: centered ? '24px 24px 0' : 0,
             borderRadius: centered ? 12 : 0,
           }}
@@ -311,7 +405,7 @@ export const CardView = forwardRef<
         <div
           aria-hidden="true"
           style={{
-            height: 150,
+            height: Math.round(150 * squeeze.photo),
             flexShrink: 0,
             background: `linear-gradient(135deg, ${th.priceBg} 0%, #E6D3EC 100%)`,
             display: 'flex',
@@ -335,17 +429,17 @@ export const CardView = forwardRef<
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          padding: centered ? '20px 28px 22px' : '18px 22px 22px',
-          flex: 1,
-          minHeight: 0,
+          padding: centered ? `20px 28px ${bottomPad}px` : `18px 22px ${bottomPad}px`,
+          // Never shrinks: if it doesn't fit, the card spills over and useFitLevel packs tighter.
+          flex: '1 0 auto',
           textAlign: centered ? 'center' : 'left',
           border: centered && !hasPhoto ? `1px solid ${th.muted}` : undefined,
           margin: centered && !hasPhoto ? 16 : 0,
         }}
       >
-        <h1 style={nameStyle}>{content.name}</h1>
+        {nameBlock}
         {details}
-        <div style={{ flex: 1 }} />
+        <div style={{ flex: '1 0 0' }} />
         {price}
         {brand}
       </div>

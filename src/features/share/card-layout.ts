@@ -145,3 +145,36 @@ export function nudgeFrame(frame: PhotoFrame, key: string): PhotoFrame | undefin
   if (key === '-') return roundFrame(zoomFrame(frame, frame.zoom - 0.1));
   return undefined;
 }
+
+/**
+ * How tightly a full card is packed. The card has a fixed size, so when the photo, name and texts
+ * don't fit, it steps through these levels until everything fits: the photo gets smaller first,
+ * then the description and the ingredients lose lines (always whole lines, ending with "…").
+ * The name, weight, price and brand are never cut.
+ */
+export interface CardSqueeze {
+  /** Photo size as a share of its normal size. */
+  photo: number;
+  /** Max lines; 0 = hidden. */
+  descriptionLines: number;
+  ingredientLines: number;
+}
+
+const ROOMY: CardSqueeze = { photo: 1, descriptionLines: 3, ingredientLines: 4 };
+const SQUEEZE: readonly CardSqueeze[] = [
+  ROOMY,
+  { photo: 0.85, descriptionLines: 3, ingredientLines: 3 },
+  { photo: 0.75, descriptionLines: 2, ingredientLines: 3 },
+  { photo: 0.75, descriptionLines: 2, ingredientLines: 2 },
+  { photo: 0.62, descriptionLines: 2, ingredientLines: 2 },
+  { photo: 0.62, descriptionLines: 1, ingredientLines: 2 },
+  { photo: 0.62, descriptionLines: 1, ingredientLines: 1 },
+  { photo: 0.55, descriptionLines: 0, ingredientLines: 1 },
+  { photo: 0.55, descriptionLines: 0, ingredientLines: 0 },
+];
+
+export const MAX_SQUEEZE = SQUEEZE.length - 1;
+
+export function cardSqueeze(level: number): CardSqueeze {
+  return SQUEEZE[Math.min(MAX_SQUEEZE, Math.max(0, Math.floor(level)))] ?? ROOMY;
+}

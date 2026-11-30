@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_PHOTO_FRAME,
+  MAX_SQUEEZE,
+  cardSqueeze,
   dragFrame,
   nudgeFrame,
   pinchFrame,
@@ -111,5 +113,24 @@ describe('photo placement on the card', () => {
     expect(nudgeFrame(DEFAULT_PHOTO_FRAME, '+')?.zoom).toBe(1.1);
     expect(nudgeFrame(DEFAULT_PHOTO_FRAME, '-')?.zoom).toBe(0.9);
     expect(nudgeFrame(DEFAULT_PHOTO_FRAME, 'Enter')).toBeUndefined();
+  });
+});
+
+describe('packing a full card', () => {
+  it('each level is a little tighter; the photo goes first; never below 55%', () => {
+    let prev = cardSqueeze(0);
+    expect(prev).toEqual({ photo: 1, descriptionLines: 3, ingredientLines: 4 });
+    for (let level = 1; level <= MAX_SQUEEZE; level++) {
+      const s = cardSqueeze(level);
+      expect(s.photo).toBeLessThanOrEqual(prev.photo);
+      expect(s.descriptionLines).toBeLessThanOrEqual(prev.descriptionLines);
+      expect(s.ingredientLines).toBeLessThanOrEqual(prev.ingredientLines);
+      expect(s).not.toEqual(prev);
+      prev = s;
+    }
+    expect(cardSqueeze(1).photo).toBeLessThan(1);
+    expect(cardSqueeze(1).descriptionLines).toBe(3);
+    expect(cardSqueeze(99)).toEqual(cardSqueeze(MAX_SQUEEZE));
+    expect(cardSqueeze(MAX_SQUEEZE).photo).toBeGreaterThanOrEqual(0.55);
   });
 });

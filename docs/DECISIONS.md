@@ -253,3 +253,13 @@ Owner phone check of 1.0.3 (2026-11-30): reminders and photo gestures work, but 
 - 2026-11-30 · Default photo placement is now **«Ціле фото»** (`fit: 'contain'`) — for a new photo and for products without a saved placement; «Ціле фото» is listed first. The stored photo was never cropped (longest side ≤ 1080 px); only the default display was.
 - 2026-11-30 · **Edge colour fill**: when a photo's edges are one calm colour (a product on a white table or plain backdrop — the usual product shot), `edgeColor` (pure, tested) picks it up at upload and the card fills the space beside the whole photo with exactly that colour, so the photo blends in. Busy edges keep the soft blurred copy. Stored as optional `card.photo.bg` (`#rrggbb`).
 - Placements saved before 1.0.4 stay as they were (the person's choice); tapping «Ціле фото» or adding the photo again gives the new look.
+
+## 1.0.5 — Card price centred and never cut; "bold" photo off the name
+
+Owner phone check of 1.0.4 (2026-11-30): photos work; on the card the price was cut at the bottom and not symmetric ("classic", "minimal"); in "bold" the round photo covered the product name.
+
+- 2026-11-30 · **Price and brand are centred** in every style and never shrink.
+- 2026-11-30 · **The card packs itself** (`useFitLevel` in `CardView`, levels in `cardSqueeze`): the card is a fixed 360×450 (exported 1080×1350), so after rendering it checks whether the content spills over the bottom and re-renders one level tighter: the photo gets smaller first (down to 55%), then the description and ingredients lose lines — whole lines ending with "…", never a half-cut line. The name, weight, price and brand are never cut. Re-measured after web fonts load. The exported image uses the same element, so it matches the preview.
+- 2026-11-30 · **"Bold"**: the round photo (132 px) is centred above the name instead of overlapping it (it used a negative margin).
+- More room under the brand line when the "made in Assayla" mark is shown, so they don't touch.
+- Test: `tests/e2e/card-fit.spec.ts` — the owner's case (photo, description, ingredients, weight, long brand and contact, price 655,14 грн) in all three styles: price inside the card with ≥ 12 px below it, centred within 1 px, text not cut; photo not over the name.

@@ -228,3 +228,9 @@ On a phone (`builds/Assayla-1.0.3-debug.apk`): Settings → Reminders → «Ко
 Automated: `images.test.ts` (edge colour: plain backdrop, camera noise, busy edges), CardView edge-colour fill, e2e `photo.spec.ts` (a new photo is whole with its backdrop colour around it).
 
 On a phone (`builds/Assayla-1.0.4-debug.apk`): card → add a square or portrait product photo on a plain background → it appears whole, the sides in the same colour as the photo background; a photo with a busy background → whole, sides softly blurred.
+
+## 1.0.5 — card packing
+
+Automated: `card-fit.spec.ts` (all three styles, full content: price whole and centred, photo not over the name), `card-layout.test.ts` (squeeze levels).
+
+On a phone (`builds/Assayla-1.0.5-debug.apk`): card with a photo, description, ingredients, weight and brand → in «Класичний», «Мінімалізм», «Яскравий» the price is whole and centred, no half-cut lines, the photo doesn't cover the name; share the picture → same as the preview.
