@@ -215,7 +215,16 @@
       "rateHint": "What an hour of your work should earn — at least what you’d get at a regular job.",
       "submit": "Show my result"
     },
-    "making": "We’re making"
+    "making": "We’re making",
+    "ingredients": {
+      "title": "Ingredients",
+      "question": "What goes into “{{name}}”?",
+      "hint": "Add the ingredients: type “300 g flour”, dictate, or paste a whole recipe. Or tick typical ones from suggestions. Prices come next, then your time.",
+      "empty": "Nothing added yet.",
+      "added": "Added ingredients",
+      "next": "Next — prices",
+      "later": "Add later — to the time"
+    }
   },
   "result": {
     "perUnit": "Numbers are for one item. A batch makes {{count}} {{unit}}.",

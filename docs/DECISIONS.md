@@ -294,3 +294,9 @@ Owner request (2026-12-01).
 - **"What do you make?" → "What are we working on?"** (6 languages).
 - **Own sections** (`settings.pickerSections`, key `my:<id>`): name + picture + colour; own tiles can live in them. **Section order** (`pickerSectionOrder`) and **deleted built-in sections** (`pickerHiddenSections`, brought back in "Edit tiles"). Holding a section for **2 seconds** (or the "⋮" button — the accessible way) opens its menu: place in the list, up / down / to the top / to the bottom, rename (own), delete with all its tiles (confirmation; Undo; products already saved on Home are never touched).
 - **"Skip — start with an empty product" removed**; the bottom button is now "New section". An empty product is still possible from search ("Create «…»").
+
+## 1.0.9 — A product that starts empty asks for its ingredients first
+
+Owner phone check of 1.0.8 (2026-12-01, video): an own tile made from an empty product ("Суп") jumped straight to "Your time" — quick prices had nothing to ask, so it skipped to time.
+
+- **"What goes into «Суп»?"** step (`IngredientsStep`) before quick prices whenever a new product has no ingredient lines (own tile without "start from", "Create «…»" from search). Add by typing / voice / pasting a recipe (the usual sheet) or tick typical ones from suggestions; then "Next — prices" asks prices of the new ingredients one by one, and "Your time" comes last. "Add later — to the time" stays possible. Products from templates or copied from your product start with prices as before.

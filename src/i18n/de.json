@@ -215,7 +215,16 @@
       "rateHint": "Was eine Stunde deiner Arbeit einbringen soll — mindestens so viel wie in einem normalen Job.",
       "submit": "Ergebnis zeigen"
     },
-    "making": "Wir machen"
+    "making": "Wir machen",
+    "ingredients": {
+      "title": "Zutaten",
+      "question": "Was gehört in „{{name}}“?",
+      "hint": "Füge die Zutaten hinzu: tippe „300 g Mehl“, diktiere oder füge ein ganzes Rezept ein. Oder hake typische aus den Vorschlägen an. Danach die Preise, dann deine Zeit.",
+      "empty": "Noch nichts hinzugefügt.",
+      "added": "Hinzugefügte Zutaten",
+      "next": "Weiter — Preise",
+      "later": "Später — zur Zeit"
+    }
   },
   "result": {
     "perUnit": "Die Zahlen gelten pro Stück. Eine Charge ergibt {{count}} {{unit}}.",

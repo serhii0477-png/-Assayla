@@ -252,3 +252,9 @@ On a phone (`builds/Assayla-1.0.7-debug.apk`): product → «Склад» → «
 Automated: picker (order, move, own/hidden sections), TemplatePicker (new section + own tile in it; ⋮ menu: move, delete, Undo, bring back; 2-second hold), ProductScreen (delete only the product / with its ingredients — shared stay, Undo), all flows use the new labels.
 
 On a phone (`builds/Assayla-1.0.8-debug.apk`): quick prices shows «Готуємо: …» and «Кількість / Ціна / Ціна у чеку»; delete a product «Виріб і його інгредієнти» → pick it again → quick prices asks again; «Над чим працюємо?» → «Новий розділ», hold a section 2 s → move / delete.
+
+## 1.0.9 — ingredients first for empty products
+
+Automated: TemplatePicker test — own tile "Суп" → «Що входить у «Суп»?» → suggestions → «Далі — ціни» → prices one by one → «Ваш час»; a template still starts with prices.
+
+On a phone (`builds/Assayla-1.0.9-debug.apk`): «Свій виріб» without «Почати з» → tap it → ingredients page first; search «Кекс бабусин» → «Створити» → the same.

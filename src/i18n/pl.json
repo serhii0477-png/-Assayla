@@ -221,7 +221,16 @@
       "rateHint": "Ile powinna przynosić godzina Twojej pracy — co najmniej tyle, co w zwykłej pracy.",
       "submit": "Pokaż wynik"
     },
-    "making": "Przygotowujemy"
+    "making": "Przygotowujemy",
+    "ingredients": {
+      "title": "Składniki",
+      "question": "Co wchodzi w skład „{{name}}”?",
+      "hint": "Dodaj składniki: wpisz „300 g mąki”, podyktuj albo wklej cały przepis. Albo zaznacz typowe z podpowiedzi. Dalej ceny, potem twój czas.",
+      "empty": "Nic jeszcze nie dodano.",
+      "added": "Dodane składniki",
+      "next": "Dalej — ceny",
+      "later": "Dodam później — do czasu"
+    }
   },
   "result": {
     "perUnit": "Liczby dotyczą jednej sztuki. Z partii wychodzi {{count}} {{unit}}.",

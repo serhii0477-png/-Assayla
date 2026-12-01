@@ -218,7 +218,16 @@
       "rateHint": "Lo que debería darte una hora de trabajo: al menos lo de un empleo normal.",
       "submit": "Ver mi resultado"
     },
-    "making": "Preparamos"
+    "making": "Preparamos",
+    "ingredients": {
+      "title": "Ingredientes",
+      "question": "¿Qué lleva «{{name}}»?",
+      "hint": "Añade los ingredientes: escribe «300 g de harina», díctalo o pega una receta entera. O marca los típicos de las sugerencias. Después, los precios y luego tu tiempo.",
+      "empty": "Aún no has añadido nada.",
+      "added": "Ingredientes añadidos",
+      "next": "Siguiente: precios",
+      "later": "Los añadiré luego: al tiempo"
+    }
   },
   "result": {
     "perUnit": "Las cifras son por unidad. Una tanda da {{count}} {{unit}}.",

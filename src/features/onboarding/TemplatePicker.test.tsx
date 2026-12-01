@@ -242,6 +242,63 @@ describe('"What are we working on?" — own sections, move, delete', () => {
   });
 });
 
+describe('a product that starts empty: ingredients first, then prices, then time', () => {
+  beforeEach(() => setup());
+
+  it('own tile "Суп" (no ingredients) → "What goes into «Суп»?" → suggestions → prices → time', async () => {
+    const { repo } = await setup();
+    const settings = await repo.settings.update({});
+    await repo.settings.update({
+      pickerItems: [
+        {
+          id: 'soup',
+          group: 'kitchen',
+          name: 'Суп',
+          look: { illustration: 'pot', tone: 'mint' },
+          createdAt: new Date().toISOString(),
+        },
+      ],
+    });
+    expect(settings).toBeDefined();
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: /^Гарячі страви/ }));
+    await user.click(screen.getByRole('button', { name: /Суп/ }));
+
+    // Not "Your time": first what goes into it.
+    expect(await screen.findByRole('heading', { name: 'Що входить у «Суп»?' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Ваш час' })).toBeNull();
+    expect(screen.getByText('Ще нічого не додано.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Додам пізніше — до часу' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Підказати складники' }));
+    const sheet = await screen.findByRole('dialog', { name: 'Що ще додати?' });
+    const boxes = within(sheet).getAllByRole('checkbox');
+    await user.click(boxes[0] as HTMLElement);
+    await user.click(boxes[1] as HTMLElement);
+    await user.click(within(sheet).getByRole('button', { name: 'Додати вибране: 2' }));
+    const added = await screen.findByRole('list', { name: 'Додані складники' });
+    await waitFor(() => expect(within(added).getAllByRole('listitem')).toHaveLength(2));
+
+    // Then the prices of the new ingredients, one by one…
+    await user.click(screen.getByRole('button', { name: 'Далі — ціни' }));
+    expect(await screen.findByText('1 з 2')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Пропустити' }));
+    await user.click(await screen.findByRole('button', { name: 'Пропустити' }));
+    // …and the time last.
+    expect(await screen.findByRole('heading', { name: 'Ваш час' })).toBeInTheDocument();
+  });
+
+  it('a product from a template still starts with prices (it already has ingredients)', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: /^Гарячі страви/ }));
+    await user.click(screen.getByRole('button', { name: 'Борщ' }));
+    expect(await screen.findByText(/^1 з \d+$/)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Що входить у/ })).toBeNull();
+  });
+});
+
 describe('Home: tiles (3 sizes), list, table', () => {
   it('switches views and tile sizes and remembers them', async () => {
     const { repo } = await setup(false);

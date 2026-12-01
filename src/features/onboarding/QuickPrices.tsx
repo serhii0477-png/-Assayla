@@ -12,6 +12,7 @@ import { currencySymbol } from '../../ui/format';
 import { Screen } from '../../ui/Screen';
 import { PackPriceFields, type PackPriceValue } from '../pantry/PackPriceFields';
 import { AddLineSheet } from '../products/AddLineSheet';
+import { IngredientsStep } from './IngredientsStep';
 import { MakingBadge } from './MakingBadge';
 
 /** Ingredient ids used by the product (lines + packaging), in order, without duplicates. */
@@ -24,7 +25,8 @@ function usedIngredientIds(recipe: Pick<RecipeRecord, 'lines' | 'packaging'>): s
 }
 
 /**
- * Step 3 (TZ §6): one ingredient at a time — "Flour — how much is a pack?" — with the package
+ * Step 3 (TZ §6). A product that starts empty first gets "What goes into it?".
+ * Then one ingredient at a time — "Flour — how much is a pack?" — with the package
  * size prefilled. Only ingredients without a price are asked; skipping is allowed (the result is
  * then marked not final).
  */
@@ -51,6 +53,9 @@ export function QuickPrices({ recipeId }: { recipeId: string }) {
   );
   const [index, setIndex] = useState(0);
   const [adding, setAdding] = useState(false);
+  // A product that starts empty first asks what goes into it (then prices, then time).
+  const [askIngredients, setAskIngredients] = useState<boolean>();
+  if (askIngredients === undefined && recipe) setAskIngredients(recipe.lines.length === 0);
 
   const currentId = steps?.[index];
   const ingredient = useLiveQuery(
@@ -59,8 +64,10 @@ export function QuickPrices({ recipeId }: { recipeId: string }) {
   );
 
   useEffect(() => {
-    if (steps && steps.length === 0) navigate(`/p/${recipeId}/time`, { replace: true });
-  }, [steps, navigate, recipeId]);
+    if (askIngredients === false && steps && steps.length === 0) {
+      navigate(`/p/${recipeId}/time`, { replace: true });
+    }
+  }, [askIngredients, steps, navigate, recipeId]);
 
   function freeze() {
     if (!frozen && steps) setFrozen(steps);
@@ -73,7 +80,16 @@ export function QuickPrices({ recipeId }: { recipeId: string }) {
     else navigate(`/p/${recipeId}/time`);
   }
 
-  if (!steps || !settings || !ingredient || ingredient.id !== currentId) {
+  if (askIngredients && recipe) {
+    return <IngredientsStep recipe={recipe} onNext={() => setAskIngredients(false)} />;
+  }
+  if (
+    askIngredients === undefined ||
+    !steps ||
+    !settings ||
+    !ingredient ||
+    ingredient.id !== currentId
+  ) {
     return <Screen>{null}</Screen>;
   }
   return (
