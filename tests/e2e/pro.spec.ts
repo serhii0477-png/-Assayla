@@ -38,5 +38,5 @@ test('4th product → paywall → demo purchase → limit lifted', async ({ page
   await expect(page.getByText('Pro увімкнено. Дякуємо!')).toBeVisible();
 
   await page.getByRole('button', { name: 'Новий виріб' }).click();
-  await expect(page.getByRole('heading', { name: 'Що ви робите?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Над чим працюємо?' })).toBeVisible();
 });

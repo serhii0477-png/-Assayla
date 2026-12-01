@@ -13,7 +13,7 @@ import { pickTemplate } from './pick';
 
 async function typePrice(page: Page, step: number, total: number, price: string) {
   await expect(page.getByText(`${step} з ${total}`)).toBeVisible();
-  await page.getByLabel('Ціна пачки').fill(price);
+  await page.getByLabel('Ціна', { exact: true }).fill(price);
   await page.getByRole('button', { name: 'Далі' }).click();
 }
 
@@ -33,7 +33,7 @@ test('new user gets the first result and saves the product (uk)', async ({ page 
   // 3. Quick prices: 8 items, one per screen. Comma decimals are accepted.
   await expect(page.getByText('1 з 8')).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'Борошно пшеничне — скільки коштує пачка?' }),
+    page.getByRole('heading', { name: 'Борошно пшеничне — скільки коштує?' }),
   ).toBeVisible();
   const prices = ['48', '52,5', '95', '65', '60', '120', '8'];
   for (const [i, price] of prices.entries()) await typePrice(page, i + 1, 8, price);
@@ -42,7 +42,7 @@ test('new user gets the first result and saves the product (uk)', async ({ page 
 
   // 4. Your time.
   await expect(page.getByRole('heading', { name: 'Ваш час' })).toBeVisible();
-  await expect(page.getByLabel('Хвилин роботи на партію')).toHaveValue('120');
+  await expect(page.getByLabel('Хвилин роботи', { exact: true })).toHaveValue('120');
   await page.getByLabel('Бажана оплата за годину').fill('150');
   await page.getByRole('button', { name: 'Показати результат' }).click();
 
@@ -78,8 +78,8 @@ test('new user gets the first result and saves the product (uk)', async ({ page 
   // Changing an ingredient price changes the product's cost.
   await page.getByRole('link', { name: 'Інгредієнти', exact: true }).click();
   await page.getByRole('button', { name: /Борошно пшеничне/ }).click();
-  await page.getByLabel('Ціна пачки').fill('148');
-  await page.getByLabel('Ціна пачки').press('Enter');
+  await page.getByLabel('Ціна', { exact: true }).fill('148');
+  await page.getByLabel('Ціна', { exact: true }).press('Enter');
   // Price change impact (TZ §7 feature 2).
   const impact = page.getByRole('dialog', { name: 'Вплив зміни цін' });
   await expect(impact).toContainText('Собівартість 627,53 грн → 657,53 грн');
@@ -180,12 +180,12 @@ test('grouped templates; quick prices accept an extra ingredient at the end', as
   // The current step stays; the new ingredient (no price yet) is asked last.
   await expect(page.getByText('1 з 7')).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'Борошно пшеничне — скільки коштує пачка?' }),
+    page.getByRole('heading', { name: 'Борошно пшеничне — скільки коштує?' }),
   ).toBeVisible();
   for (let i = 1; i < 7; i++) {
     await expect(page.getByText(`${i} з 7`)).toBeVisible();
     await page.getByRole('button', { name: 'Пропустити', exact: true }).click();
   }
   await expect(page.getByText('7 з 7')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Кунжут — скільки коштує пачка?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Кунжут — скільки коштує?' })).toBeVisible();
 });

@@ -114,7 +114,7 @@
       "nameHint": "Schreib es so, wie du gern begrüßt wirst."
     },
     "pick": {
-      "title": "Was stellst du her?",
+      "title": "Woran arbeiten wir?",
       "hint": "Öffne einen Bereich und tippe auf ein Bild: Wir laden typische Zutaten und Zeiten. Mengen sind Beispiele — passe sie später an.",
       "groups": {
         "holiday": "Feste & Saison",
@@ -130,7 +130,6 @@
         "gifts": "Geschenksets",
         "crafts": "Kerzen, Seife & Deko"
       },
-      "skip": "Überspringen — mit leerem Produkt starten",
       "sectionCount_one": "{{count}} Produkt",
       "sectionCount_other": "{{count}} Produkte",
       "search": {
@@ -176,23 +175,47 @@
         "deleted": "Gelöscht",
         "hiddenDone": "Ausgeblendet. Unter „Kacheln bearbeiten“ wieder einblenden.",
         "nameRequired": "Gib einen Namen ein"
+      },
+      "section": {
+        "new": "Neuer Bereich",
+        "newTitle": "Neuer Bereich",
+        "editTitle": "Bereich bearbeiten",
+        "name": "Name des Bereichs",
+        "nameRequired": "Gib einen Namen ein",
+        "create": "Bereich anlegen",
+        "created": "Bereich „{{name}}“ angelegt",
+        "actions": "Aktionen für Bereich: {{name}}",
+        "menuHint": "Halte einen Bereich 2 Sekunden gedrückt, um ihn zu verschieben oder zu löschen.",
+        "position": "Platz in der Liste: {{current}} von {{total}}",
+        "up": "Nach oben",
+        "down": "Nach unten",
+        "first": "Ganz nach oben",
+        "last": "Ganz nach unten",
+        "edit": "Name und Bild ändern",
+        "delete": "Bereich löschen",
+        "confirm": "Bereich „{{name}}“ mit allen Produkten löschen? Bereits gespeicherte Produkte bleiben.",
+        "confirmYes": "Ja, löschen",
+        "deleted": "Bereich „{{name}}“ gelöscht",
+        "hiddenTitle": "Gelöschte Bereiche",
+        "restore": "„{{name}}“ zurückholen"
       }
     },
     "prices": {
       "title": "Schnelle Preise",
       "progress": "{{current}} von {{total}}",
-      "question": "{{name}} — was kostet eine Packung?",
+      "question": "{{name}} — was kostet das?",
       "skipHint": "Gerade nicht zur Hand? Überspringen — wir markieren das Ergebnis als vorläufig.",
       "addHint": "Fehlt etwas aus deinem Rezept? Füge es hinzu — wir fragen auch nach dem Preis."
     },
     "time": {
       "title": "Deine Zeit",
-      "minutes": "Arbeitsminuten pro Charge",
+      "minutes": "Arbeitsminuten",
       "minutesHint": "Nur aktive Zeit: rühren, dekorieren, verpacken. Wir rechnen {{pct}} % für Einkauf, Aufräumen und Nachrichten dazu.",
       "rate": "Gewünschter Stundenlohn",
       "rateHint": "Was eine Stunde deiner Arbeit einbringen soll — mindestens so viel wie in einem normalen Job.",
       "submit": "Ergebnis zeigen"
-    }
+    },
+    "making": "Wir machen"
   },
   "result": {
     "perUnit": "Die Zahlen gelten pro Stück. Eine Charge ergibt {{count}} {{unit}}.",
@@ -294,10 +317,10 @@
   "pantry": {
     "title": "Zutaten",
     "pack": {
-      "qty": "Packungsgröße",
+      "qty": "Menge",
       "unit": "Einheit",
-      "price": "Packungspreis",
-      "priceHint": "Der Preis der ganzen Packung, wie auf dem Kassenbon."
+      "price": "Preis",
+      "priceHint": "Der Preis auf dem Kassenbon."
     },
     "noPrice": "Kein Preis",
     "empty": {
@@ -384,7 +407,7 @@
       "manual": "Das konnte ich nicht lesen — trag es hier ein:",
       "qty": "Menge",
       "name": "Name",
-      "newIngredient": "Neue Zutat — gib den Packungspreis jetzt oder später ein.",
+      "newIngredient": "Neue Zutat — gib den Preis jetzt oder später ein.",
       "submit": "Hinzufügen",
       "pasteHint": "Du kannst ein ganzes Rezept einfügen — eine Zutat pro Zeile.",
       "skipped": "übersprungen",
@@ -403,7 +426,7 @@
       "remove": "Aus dem Produkt entfernen",
       "removed": "Position entfernt",
       "ingredientNote": "Das ist die Zutat selbst — Änderungen gelten für alle Produkte, die sie verwenden.",
-      "packPrice": "Packungspreis ({{qty}} {{unit}})",
+      "packPrice": "Preis für {{qty}} {{unit}}",
       "waste": "Verluste",
       "wasteHint": "Schale, Reste in der Schüssel, Abschnitte — der Anteil, den du bezahlst, aber nicht nutzt."
     },
@@ -529,6 +552,13 @@
       "add": "Auswahl hinzufügen: {{count}}",
       "none": "Keine Vorschläge: Das Produkt hat schon alles Typische.",
       "added": "Hinzugefügt: {{count}}. Gib die Preise der neuen Zutaten ein."
+    },
+    "delete": {
+      "title": "„{{name}}“ löschen?",
+      "onlyProduct": "Nur das Produkt",
+      "onlyProductHint": "Die Zutatenpreise bleiben — praktisch für andere Produkte.",
+      "everything": "Produkt und seine Zutaten",
+      "everythingHint": "Zutaten, die nur dieses Produkt nutzt, werden samt Preisen gelöscht — nächstes Mal beginnst du von vorn. Gemeinsame bleiben."
     }
   },
   "impact": {

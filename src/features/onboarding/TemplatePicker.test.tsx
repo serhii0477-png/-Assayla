@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from '../../App';
@@ -19,13 +19,13 @@ async function setup(onPicker = true) {
   return { db, repo };
 }
 
-describe('"What do you make?" — folded sections, search, own tiles', () => {
+describe('"What are we working on?" — folded sections, search, own tiles', () => {
   beforeEach(() => setup());
 
   it('sections start folded; a tap opens the picture tiles; a tile creates the product', async () => {
     const user = userEvent.setup();
     render(<App />);
-    const holiday = await screen.findByRole('button', { name: /Святкове й сезонне/ });
+    const holiday = await screen.findByRole('button', { name: /^Святкове й сезонне/ });
     expect(holiday).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByRole('button', { name: 'Паска' })).toBeNull();
     expect(screen.getAllByRole('button', { expanded: false })).toHaveLength(12);
@@ -68,7 +68,7 @@ describe('"What do you make?" — folded sections, search, own tiles', () => {
     await repo.recipes.update(mine.id, { name: 'Мій торт', currentPrice: '700' });
     const user = userEvent.setup();
     render(<App />);
-    await user.click(await screen.findByRole('button', { name: /Подарункові набори/ }));
+    await user.click(await screen.findByRole('button', { name: /^Подарункові набори/ }));
     await user.click(screen.getByRole('button', { name: 'Свій виріб' }));
     const sheet = await screen.findByRole('dialog', { name: 'Свій виріб' });
     await user.type(within(sheet).getByLabelText('Назва'), 'Торт у подарунковій коробці');
@@ -102,7 +102,7 @@ describe('"What do you make?" — folded sections, search, own tiles', () => {
     const { repo } = await setup();
     const user = userEvent.setup();
     render(<App />);
-    await user.click(await screen.findByRole('button', { name: /Святкове й сезонне/ }));
+    await user.click(await screen.findByRole('button', { name: /^Святкове й сезонне/ }));
     await user.click(screen.getByRole('button', { name: 'Змінити плитки' }));
     await user.click(screen.getByRole('button', { name: 'Змінити: Паска' }));
     let sheet = await screen.findByRole('dialog', { name: 'Змінити плитку' });
@@ -141,6 +141,104 @@ describe('"What do you make?" — folded sections, search, own tiles', () => {
         }),
       ]),
     );
+  });
+});
+
+describe('"What are we working on?" — own sections, move, delete', () => {
+  beforeEach(() => setup());
+
+  const sectionTitles = () =>
+    screen
+      .getAllByRole('button', { expanded: false })
+      .concat(screen.queryAllByRole('button', { expanded: true }))
+      .map((b) => b.querySelector('.font-extrabold')?.textContent ?? '');
+
+  it('"New section" (instead of "Skip"): name + picture; own items go into it', async () => {
+    const { repo } = await setup();
+    const user = userEvent.setup();
+    render(<App />);
+    expect(await screen.findByRole('heading', { name: 'Над чим працюємо?' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Пропустити/ })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Новий розділ' }));
+    const sheet = await screen.findByRole('dialog', { name: 'Новий розділ' });
+    await user.type(within(sheet).getByLabelText('Назва розділу'), 'Торти на замовлення');
+    await user.click(within(sheet).getByRole('radio', { name: 'Подарунок' }));
+    await user.click(within(sheet).getByRole('button', { name: 'Створити розділ' }));
+
+    const own = await screen.findByRole('button', { name: /^Торти на замовлення/ });
+    expect(own).toHaveAttribute('aria-expanded', 'true');
+    expect(sectionTitles().filter(Boolean).at(-1)).toBe('Торти на замовлення');
+    const saved = (await repo.settings.get())?.pickerSections;
+    expect(saved).toEqual([
+      expect.objectContaining({
+        name: 'Торти на замовлення',
+        look: { illustration: 'gift', tone: 'lavender' },
+      }),
+    ]);
+
+    await user.click(
+      within(screen.getByTestId(`section-my:${saved?.[0]?.id ?? ''}`)).getByRole('button', {
+        name: 'Свій виріб',
+      }),
+    );
+    const tile = await screen.findByRole('dialog', { name: 'Свій виріб' });
+    expect(within(tile).getByLabelText('Розділ')).toHaveValue(`my:${saved?.[0]?.id ?? ''}`);
+    await user.type(within(tile).getByLabelText('Назва'), 'Торт «Мрія»');
+    await user.click(within(tile).getByRole('button', { name: 'Додати в розділ' }));
+    expect(await screen.findByRole('button', { name: /Торт «Мрія»/ })).toBeInTheDocument();
+  });
+
+  it('section menu ("⋮"): move down / to the top; delete with Undo; bring a deleted one back', async () => {
+    const { repo } = await setup();
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(
+      await screen.findByRole('button', { name: 'Дії з розділом: Святкове й сезонне' }),
+    );
+    let menu = await screen.findByRole('dialog', { name: 'Святкове й сезонне' });
+    expect(within(menu).getByRole('status')).toHaveTextContent('Місце в списку: 1 з 12');
+    expect(within(menu).getByRole('button', { name: 'На початок' })).toBeDisabled();
+    await user.click(within(menu).getByRole('button', { name: 'Нижче' }));
+    await waitFor(() =>
+      expect(within(menu).getByRole('status')).toHaveTextContent('Місце в списку: 2 з 12'),
+    );
+    expect(sectionTitles().slice(0, 2)).toEqual(['Торти й десерти', 'Святкове й сезонне']);
+    await user.click(within(menu).getByRole('button', { name: 'Закрити' }));
+
+    await user.click(screen.getByRole('button', { name: 'Дії з розділом: Салати й закуски' }));
+    menu = await screen.findByRole('dialog', { name: 'Салати й закуски' });
+    await user.click(within(menu).getByRole('button', { name: 'На початок' }));
+    await waitFor(() => expect(sectionTitles()[0]).toBe('Салати й закуски'));
+    await user.click(within(menu).getByRole('button', { name: 'Видалити розділ' }));
+    expect(menu).toHaveTextContent('Вироби, вже збережені на головній, залишаться.');
+    await user.click(within(menu).getByRole('button', { name: 'Так, видалити' }));
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: /^Салати й закуски/ })).toBeNull(),
+    );
+    expect((await repo.settings.get())?.pickerHiddenSections).toEqual(['salads']);
+
+    // Undo from the message…
+    await user.click(await screen.findByRole('button', { name: 'Скасувати' }));
+    expect(await screen.findByRole('button', { name: /^Салати й закуски/ })).toBeInTheDocument();
+    // …or bring it back later while editing tiles.
+    await repo.settings.update({ pickerHiddenSections: ['salads'] });
+    await user.click(screen.getByRole('button', { name: 'Змінити плитки' }));
+    await user.click(await screen.findByRole('button', { name: 'Повернути «Салати й закуски»' }));
+    expect(await screen.findByRole('button', { name: /^Салати й закуски/ })).toBeInTheDocument();
+  });
+
+  it('holding a section for 2 seconds opens its menu (and does not fold/unfold it)', async () => {
+    render(<App />);
+    const holiday = await screen.findByRole('button', { name: /^Святкове й сезонне/ });
+    fireEvent.pointerDown(holiday, { clientX: 10, clientY: 10 });
+    await new Promise((r) => setTimeout(r, 900));
+    expect(screen.queryByRole('dialog')).toBeNull(); // not yet
+    expect(
+      await screen.findByRole('dialog', { name: 'Святкове й сезонне' }, { timeout: 2500 }),
+    ).toBeInTheDocument();
+    fireEvent.pointerUp(holiday);
+    fireEvent.click(holiday);
+    expect(holiday).toHaveAttribute('aria-expanded', 'false');
   });
 });
 

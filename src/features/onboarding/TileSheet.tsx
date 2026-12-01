@@ -2,23 +2,16 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDb, useLanguage, useRepos, useSettings } from '../../app/hooks';
-import {
-  getTemplate,
-  newId,
-  TEMPLATE_GROUPS,
-  type PickerEditRecord,
-  type PickerItemRecord,
-  type TemplateGroupKey,
-} from '../../data';
+import { getTemplate, newId, type PickerEditRecord, type PickerItemRecord } from '../../data';
 import { Button } from '../../ui/Button';
 import { Illustration } from '../../ui/illustrations';
-import { ILLUSTRATIONS, templateLook, TONE_BG, TONES, type Look } from '../../ui/look';
+import { templateLook, TONE_BG, type Look } from '../../ui/look';
 import { Sheet } from '../../ui/Sheet';
 import { showToast } from '../../ui/toast';
+import { LookPicker } from './LookPicker';
 import type { PickerTile } from './picker';
 
-export type TileSheetMode =
-  { kind: 'add'; group: TemplateGroupKey } | { kind: 'edit'; tile: PickerTile };
+export type TileSheetMode = { kind: 'add'; group: string } | { kind: 'edit'; tile: PickerTile };
 
 const sameLook = (a: Look | undefined, b: Look | undefined) =>
   !!a && !!b && a.illustration === b.illustration && a.tone === b.tone;
@@ -29,13 +22,16 @@ const sameLook = (a: Look | undefined, b: Look | undefined) =>
  */
 export function TileSheet({
   mode,
+  sections,
   onClose,
   onAdded,
 }: {
   mode: TileSheetMode;
+  /** Sections the item can live in (key + title), in display order. */
+  sections: readonly { key: string; title: string }[];
   onClose: () => void;
   /** After adding: the section to open. */
-  onAdded: (group: TemplateGroupKey) => void;
+  onAdded: (group: string) => void;
 }) {
   const { t } = useTranslation();
   const db = useDb();
@@ -52,7 +48,7 @@ export function TileSheet({
   const builtIn = tile?.templateKey;
   const [name, setName] = useState(tile?.name ?? '');
   const [look, setLook] = useState<Look>(tile?.look ?? { illustration: 'slice', tone: 'peach' });
-  const [group, setGroup] = useState<TemplateGroupKey>(
+  const [group, setGroup] = useState<string>(
     mode.kind === 'add' ? mode.group : (tile?.group ?? 'kitchen'),
   );
   const [source, setSource] = useState(item?.sourceRecipeId ?? '');
@@ -61,7 +57,7 @@ export function TileSheet({
   if (!settings) return null;
   const items = settings.pickerItems ?? [];
   const edits = settings.pickerEdits ?? {};
-  const groupTitle = (g: string) => t(`onboarding.pick.groups.${g}`);
+  const groupTitle = (g: string) => sections.find((x) => x.key === g)?.title ?? g;
 
   async function saveEdits(next: Record<string, PickerEditRecord>) {
     await repos.settings.update({ pickerEdits: next });
@@ -202,12 +198,12 @@ export function TileSheet({
             <select
               id={groupId}
               value={group}
-              onChange={(e) => setGroup(e.target.value as TemplateGroupKey)}
+              onChange={(e) => setGroup(e.target.value)}
               className="min-h-12 rounded-xl border border-border bg-surface px-3 text-base"
             >
-              {TEMPLATE_GROUPS.map((g) => (
+              {sections.map((g) => (
                 <option key={g.key} value={g.key}>
-                  {groupTitle(g.key)}
+                  {g.title}
                 </option>
               ))}
             </select>
@@ -234,69 +230,7 @@ export function TileSheet({
         </>
       ) : null}
 
-      <fieldset className="min-w-0">
-        <legend className="mb-2 text-sm font-medium text-muted">
-          {t('onboarding.pick.tile.picture')}
-        </legend>
-        <div className="grid grid-cols-6 gap-1.5" data-testid="picture-choices">
-          {ILLUSTRATIONS.map((pic) => {
-            const checked = look.illustration === pic;
-            return (
-              <label
-                key={pic}
-                title={t(`look.picture.${pic}`)}
-                className={[
-                  'flex aspect-square min-h-12 cursor-pointer items-center justify-center rounded-xl',
-                  'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent',
-                  checked ? `${TONE_BG[look.tone]} ring-2 ring-text` : 'bg-surface-2',
-                ].join(' ')}
-              >
-                <input
-                  type="radio"
-                  name={`${nameId}-pic`}
-                  className="sr-only"
-                  checked={checked}
-                  aria-label={t(`look.picture.${pic}`)}
-                  onChange={() => setLook({ ...look, illustration: pic })}
-                />
-                <Illustration name={pic} size={32} className="text-text" />
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
-
-      <fieldset className="min-w-0">
-        <legend className="mb-2 text-sm font-medium text-muted">
-          {t('onboarding.pick.tile.color')}
-        </legend>
-        <div className="flex flex-wrap gap-2">
-          {TONES.map((tone) => {
-            const checked = look.tone === tone;
-            return (
-              <label
-                key={tone}
-                title={t(`look.tone.${tone}`)}
-                className={[
-                  'flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-border',
-                  'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent',
-                  TONE_BG[tone],
-                  checked ? 'ring-2 ring-text ring-offset-2 ring-offset-surface' : '',
-                ].join(' ')}
-              >
-                <input
-                  type="radio"
-                  name={`${nameId}-tone`}
-                  className="sr-only"
-                  checked={checked}
-                  aria-label={t(`look.tone.${tone}`)}
-                  onChange={() => setLook({ ...look, tone })}
-                />
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
+      <LookPicker look={look} setLook={setLook} />
 
       <Button block onClick={() => void save()}>
         {t(mode.kind === 'add' ? 'onboarding.pick.tile.add' : 'onboarding.pick.tile.save')}

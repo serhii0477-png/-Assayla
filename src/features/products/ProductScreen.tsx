@@ -81,6 +81,7 @@ function ProductEditor({
   const settings = useSettings();
   const gate = useProGate();
   const [menu, setMenu] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [scale, setScale] = useState(false);
   const [priceText, setPriceText] = useState(recipe.currentPrice ?? '');
 
@@ -107,9 +108,12 @@ function ProductEditor({
     navigate(`/p/${copy.id}`);
   }
 
-  async function remove() {
-    setMenu(false);
-    const removed = await repos.recipes.remove(recipe.id);
+  /** "Only the product" keeps ingredient prices; "everything" removes its own ingredients too. */
+  async function remove(withIngredients: boolean) {
+    setConfirmDelete(false);
+    const removed = withIngredients
+      ? await repos.recipes.removeWithIngredients(recipe.id)
+      : await repos.recipes.remove(recipe.id);
     navigate('/', { replace: true });
     if (removed) {
       showToast({
@@ -221,7 +225,15 @@ function ProductEditor({
                 setScale(true);
               },
             },
-            { key: 'del', Icon: Trash2, label: t('editor.menu.delete'), run: () => void remove() },
+            {
+              key: 'del',
+              Icon: Trash2,
+              label: t('editor.menu.delete'),
+              run: () => {
+                setMenu(false);
+                setConfirmDelete(true);
+              },
+            },
           ].map(({ key, Icon, label, run }) => (
             <li key={key}>
               <button
@@ -240,6 +252,29 @@ function ProductEditor({
         </ul>
       </Sheet>
       <ScaleSheet recipe={recipe} open={scale} onClose={() => setScale(false)} />
+      <Sheet
+        open={confirmDelete}
+        title={t('editor.delete.title', { name: recipe.name })}
+        onClose={() => setConfirmDelete(false)}
+        closeLabel={t('common.cancel')}
+      >
+        <div className="flex flex-col gap-1">
+          <Button block variant="secondary" onClick={() => void remove(false)}>
+            {t('editor.delete.onlyProduct')}
+          </Button>
+          <p className="px-2 text-sm text-muted">{t('editor.delete.onlyProductHint')}</p>
+        </div>
+        <div className="flex flex-col gap-1">
+          <button
+            type="button"
+            onClick={() => void remove(true)}
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-danger-soft px-6 text-base font-bold text-danger"
+          >
+            {t('editor.delete.everything')}
+          </button>
+          <p className="px-2 text-sm text-muted">{t('editor.delete.everythingHint')}</p>
+        </div>
+      </Sheet>
     </Screen>
   );
 }

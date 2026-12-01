@@ -14,7 +14,7 @@ test('sell by weight and by the slice; paste a whole recipe', async ({ page }) =
   await pickTemplate(page, 'Торти й десерти', 'Шоколадний торт');
   for (let step = 1; step <= 8; step++) {
     await expect(page.getByText(`${step} з 8`)).toBeVisible();
-    await page.getByLabel('Ціна пачки').fill('50');
+    await page.getByLabel('Ціна', { exact: true }).fill('50');
     await page.getByRole('button', { name: 'Далі' }).click();
   }
   await page.getByLabel('Бажана оплата за годину').fill('150');

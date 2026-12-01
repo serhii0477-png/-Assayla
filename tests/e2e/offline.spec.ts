@@ -28,7 +28,7 @@ test('the whole app works with the internet blocked and never calls out', async 
   await page.goto('/');
   await page.getByRole('button', { name: 'Почати' }).click();
   await pickTemplate(page, 'Випічка', 'Печиво');
-  await page.getByLabel('Ціна пачки').fill('48');
+  await page.getByLabel('Ціна', { exact: true }).fill('48');
   await page.getByRole('button', { name: 'Далі' }).click();
   for (let step = 2; step <= 7; step++) {
     await expect(page.getByText(`${step} з 7`)).toBeVisible();
@@ -42,8 +42,8 @@ test('the whole app works with the internet blocked and never calls out', async 
   // Ingredient price change → impact sheet.
   await page.getByRole('link', { name: 'Інгредієнти', exact: true }).click();
   await page.getByRole('button', { name: /Борошно пшеничне/ }).click();
-  await page.getByLabel('Ціна пачки').fill('60');
-  await page.getByLabel('Ціна пачки').press('Enter');
+  await page.getByLabel('Ціна', { exact: true }).fill('60');
+  await page.getByLabel('Ціна', { exact: true }).press('Enter');
   await expect(page.getByRole('dialog', { name: 'Вплив зміни цін' })).toBeVisible();
   await page.keyboard.press('Escape');
 

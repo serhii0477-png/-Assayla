@@ -246,3 +246,9 @@ On a phone (`builds/Assayla-1.0.6-debug.apk`): Home → switch tiles / list / ta
 Automated: `suggest.test.ts` (removed template lines first with template amounts; never what is already there; name in any language; similar ingredients; packaging; candles; fallback basics), `SuggestSheet.test.tsx` (nothing pre-ticked, add two → lines added without prices), seed (292 items, USDA references resolve), a11y on the suggestions sheet.
 
 On a phone (`builds/Assayla-1.0.7-debug.apk`): product → «Склад» → «Підказати складники» → tick 2–3 → «Додати вибране» → they appear, prices asked; «Упаковка» → «Підказати упаковку»; a new empty product named e.g. «Пельмені» → suggestions make sense. Add an ingredient by typing a new library item (e.g. «200 г кураги», «1 ст. л. паприки») → recognised.
+
+## 1.0.8 — wording, delete choice, own sections
+
+Automated: picker (order, move, own/hidden sections), TemplatePicker (new section + own tile in it; ⋮ menu: move, delete, Undo, bring back; 2-second hold), ProductScreen (delete only the product / with its ingredients — shared stay, Undo), all flows use the new labels.
+
+On a phone (`builds/Assayla-1.0.8-debug.apk`): quick prices shows «Готуємо: …» and «Кількість / Ціна / Ціна у чеку»; delete a product «Виріб і його інгредієнти» → pick it again → quick prices asks again; «Над чим працюємо?» → «Новий розділ», hold a section 2 s → move / delete.

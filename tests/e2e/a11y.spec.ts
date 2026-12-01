@@ -63,7 +63,7 @@ async function walk(page: Page, check: (screen: string) => Promise<void>) {
   await expect(page.getByRole('button', { name: 'Почати' })).toBeVisible();
   await check('welcome');
   await page.getByRole('button', { name: 'Почати' }).click();
-  await expect(page.getByRole('heading', { name: 'Що ви робите?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Над чим працюємо?' })).toBeVisible();
   await check('what do you make');
   await page.getByRole('button', { name: /^Святкове й сезонне/ }).click();
   await expect(page.getByRole('button', { name: 'Паска', exact: true })).toBeVisible();
@@ -75,7 +75,7 @@ async function walk(page: Page, check: (screen: string) => Promise<void>) {
   await pickTemplate(page, 'Випічка', 'Печиво');
   await expect(page.getByText('1 з 7')).toBeVisible();
   await check('quick prices');
-  await page.getByLabel('Ціна пачки').fill('48');
+  await page.getByLabel('Ціна', { exact: true }).fill('48');
   await page.getByRole('button', { name: 'Далі' }).click();
   for (let step = 2; step <= 7; step++) {
     await expect(page.getByText(`${step} з 7`)).toBeVisible();

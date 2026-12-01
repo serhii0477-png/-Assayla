@@ -114,7 +114,7 @@
       "nameHint": "Escríbelo como te guste que te saluden."
     },
     "pick": {
-      "title": "¿Qué haces?",
+      "title": "¿En qué trabajamos?",
       "hint": "Abre una sección y toca una imagen: cargaremos los ingredientes y el tiempo típicos. Las cantidades son de ejemplo: cámbialas luego por las tuyas.",
       "groups": {
         "holiday": "Fiestas y temporada",
@@ -130,7 +130,6 @@
         "gifts": "Cajas de regalo",
         "crafts": "Velas, jabón y decoración"
       },
-      "skip": "Omitir: empezar con un producto vacío",
       "sectionCount_one": "{{count}} producto",
       "sectionCount_other": "{{count}} productos",
       "search": {
@@ -179,23 +178,47 @@
         "hiddenDone": "Oculto. Recupéralo en «Editar mosaicos».",
         "nameRequired": "Escribe un nombre"
       },
-      "sectionCount_many": "{{count}} productos"
+      "sectionCount_many": "{{count}} productos",
+      "section": {
+        "new": "Nueva sección",
+        "newTitle": "Nueva sección",
+        "editTitle": "Editar sección",
+        "name": "Nombre de la sección",
+        "nameRequired": "Escribe un nombre",
+        "create": "Crear sección",
+        "created": "Sección «{{name}}» creada",
+        "actions": "Acciones de la sección: {{name}}",
+        "menuHint": "Mantén pulsada una sección 2 segundos para moverla o eliminarla.",
+        "position": "Lugar en la lista: {{current}} de {{total}}",
+        "up": "Subir",
+        "down": "Bajar",
+        "first": "Al principio",
+        "last": "Al final",
+        "edit": "Cambiar nombre e imagen",
+        "delete": "Eliminar sección",
+        "confirm": "¿Eliminar la sección «{{name}}» con todos sus productos? Los productos ya guardados se quedan.",
+        "confirmYes": "Sí, eliminar",
+        "deleted": "Sección «{{name}}» eliminada",
+        "hiddenTitle": "Secciones eliminadas",
+        "restore": "Recuperar «{{name}}»"
+      }
     },
     "prices": {
       "title": "Precios rápidos",
       "progress": "{{current}} de {{total}}",
-      "question": "{{name}}: ¿cuánto cuesta el paquete?",
+      "question": "{{name}}: ¿cuánto cuesta?",
       "skipHint": "¿No lo sabes ahora? Omítelo: marcaremos el resultado como provisional.",
       "addHint": "¿Falta algo de tu receta? Añádelo y también te preguntaremos el precio."
     },
     "time": {
       "title": "Tu tiempo",
-      "minutes": "Minutos de trabajo por tanda",
+      "minutes": "Minutos de trabajo",
       "minutesHint": "Solo tiempo activo: mezclar, decorar, empaquetar. Añadimos un {{pct}} % por compras, limpieza y mensajes.",
       "rate": "Lo que quieres ganar por hora",
       "rateHint": "Lo que debería darte una hora de trabajo: al menos lo de un empleo normal.",
       "submit": "Ver mi resultado"
-    }
+    },
+    "making": "Preparamos"
   },
   "result": {
     "perUnit": "Las cifras son por unidad. Una tanda da {{count}} {{unit}}.",
@@ -298,10 +321,10 @@
   "pantry": {
     "title": "Ingredientes",
     "pack": {
-      "qty": "Tamaño del paquete",
+      "qty": "Cantidad",
       "unit": "Unidad",
-      "price": "Precio del paquete",
-      "priceHint": "El precio del paquete entero, como en el tique."
+      "price": "Precio",
+      "priceHint": "El precio del tique."
     },
     "noPrice": "Sin precio",
     "empty": {
@@ -389,7 +412,7 @@
       "manual": "No pude leerlo: rellénalo aquí:",
       "qty": "Cantidad",
       "name": "Nombre",
-      "newIngredient": "Ingrediente nuevo: pon el precio del paquete ahora o más tarde.",
+      "newIngredient": "Ingrediente nuevo: pon su precio ahora o más tarde.",
       "submit": "Añadir",
       "pasteHint": "Puedes pegar una receta entera: un ingrediente por línea.",
       "skipped": "omitida",
@@ -411,7 +434,7 @@
       "remove": "Quitar del producto",
       "removed": "Línea quitada",
       "ingredientNote": "Este es el ingrediente en sí: los cambios afectan a todos los productos que lo usan.",
-      "packPrice": "Precio del paquete ({{qty}} {{unit}})",
+      "packPrice": "Precio por {{qty}} {{unit}}",
       "waste": "Mermas",
       "wasteHint": "Pieles, restos en el bol, recortes: la parte que pagas pero no usas."
     },
@@ -538,6 +561,13 @@
       "add": "Añadir lo seleccionado: {{count}}",
       "none": "No hay sugerencias: el producto ya tiene todo lo típico.",
       "added": "Añadidos: {{count}}. Indica los precios de los ingredientes nuevos."
+    },
+    "delete": {
+      "title": "¿Eliminar «{{name}}»?",
+      "onlyProduct": "Solo el producto",
+      "onlyProductHint": "Los precios de los ingredientes se quedan: útiles para otros productos.",
+      "everything": "El producto y sus ingredientes",
+      "everythingHint": "Los ingredientes que solo usa este producto se borran con sus precios: la próxima vez empiezas de cero. Los compartidos se quedan."
     }
   },
   "impact": {

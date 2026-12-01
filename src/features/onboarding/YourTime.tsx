@@ -8,6 +8,7 @@ import { parseUserNumber } from '../../domain';
 import { Button } from '../../ui/Button';
 import { currencySymbol } from '../../ui/format';
 import { NumberField } from '../../ui/NumberField';
+import { MakingBadge } from './MakingBadge';
 import { Screen } from '../../ui/Screen';
 
 /** Step 4 (TZ §6): minutes per batch + desired pay per hour. */
@@ -59,6 +60,7 @@ function YourTimeForm({ recipe, settings }: { recipe: RecipeRecord; settings: Se
           void submit();
         }}
       >
+        <MakingBadge recipe={recipe} />
         <NumberField
           label={t('onboarding.time.minutes')}
           value={minutes}

@@ -114,7 +114,7 @@
       "nameHint": "Napisz tak, jak lubisz, by się do Ciebie zwracano."
     },
     "pick": {
-      "title": "Co robisz?",
+      "title": "Nad czym pracujemy?",
       "hint": "Otwórz sekcję i stuknij obrazek: wczytamy typowe składniki i czas. Ilości są przykładowe — później zmień je na swoje.",
       "groups": {
         "holiday": "Święta i sezon",
@@ -130,7 +130,6 @@
         "gifts": "Zestawy prezentowe",
         "crafts": "Świece, mydło, dekoracje"
       },
-      "skip": "Pomiń — zacznij od pustego produktu",
       "sectionCount_one": "{{count}} produkt",
       "sectionCount_few": "{{count}} produkty",
       "sectionCount_many": "{{count}} produktów",
@@ -182,23 +181,47 @@
         "deleted": "Usunięto",
         "hiddenDone": "Ukryto. Przywrócisz go w trybie „Edytuj kafelki”.",
         "nameRequired": "Wpisz nazwę"
+      },
+      "section": {
+        "new": "Nowa sekcja",
+        "newTitle": "Nowa sekcja",
+        "editTitle": "Edytuj sekcję",
+        "name": "Nazwa sekcji",
+        "nameRequired": "Wpisz nazwę",
+        "create": "Utwórz sekcję",
+        "created": "Sekcja „{{name}}” utworzona",
+        "actions": "Działania z sekcją: {{name}}",
+        "menuHint": "Przytrzymaj sekcję 2 sekundy, aby ją przenieść lub usunąć.",
+        "position": "Miejsce na liście: {{current}} z {{total}}",
+        "up": "Wyżej",
+        "down": "Niżej",
+        "first": "Na początek",
+        "last": "Na koniec",
+        "edit": "Zmień nazwę i obrazek",
+        "delete": "Usuń sekcję",
+        "confirm": "Usunąć sekcję „{{name}}” ze wszystkimi produktami? Produkty zapisane już na ekranie głównym zostaną.",
+        "confirmYes": "Tak, usuń",
+        "deleted": "Sekcja „{{name}}” usunięta",
+        "hiddenTitle": "Usunięte sekcje",
+        "restore": "Przywróć „{{name}}”"
       }
     },
     "prices": {
       "title": "Szybkie ceny",
       "progress": "{{current}} z {{total}}",
-      "question": "{{name}} — ile kosztuje opakowanie?",
+      "question": "{{name}} — ile kosztuje?",
       "skipHint": "Nie wiesz teraz? Pomiń — oznaczymy wynik jako nieostateczny.",
       "addHint": "Brakuje czegoś z twojego przepisu? Dodaj — o cenę też zapytamy."
     },
     "time": {
       "title": "Twój czas",
-      "minutes": "Minuty pracy na partię",
+      "minutes": "Minuty pracy",
       "minutesHint": "Tylko aktywny czas: mieszanie, dekorowanie, pakowanie. Dodajemy {{pct}}% na zakupy, sprzątanie i wiadomości.",
       "rate": "Ile chcesz zarabiać na godzinę",
       "rateHint": "Ile powinna przynosić godzina Twojej pracy — co najmniej tyle, co w zwykłej pracy.",
       "submit": "Pokaż wynik"
-    }
+    },
+    "making": "Przygotowujemy"
   },
   "result": {
     "perUnit": "Liczby dotyczą jednej sztuki. Z partii wychodzi {{count}} {{unit}}.",
@@ -302,10 +325,10 @@
   "pantry": {
     "title": "Składniki",
     "pack": {
-      "qty": "Ile w opakowaniu",
+      "qty": "Ilość",
       "unit": "Jednostka",
-      "price": "Cena opakowania",
-      "priceHint": "Cena całego opakowania, jak na paragonie."
+      "price": "Cena",
+      "priceHint": "Cena z paragonu."
     },
     "noPrice": "Brak ceny",
     "empty": {
@@ -394,7 +417,7 @@
       "manual": "Nie udało się odczytać — uzupełnij tutaj:",
       "qty": "Ilość",
       "name": "Nazwa",
-      "newIngredient": "Nowy składnik — wpisz cenę opakowania teraz albo później.",
+      "newIngredient": "Nowy składnik — wpisz cenę teraz albo później.",
       "submit": "Dodaj",
       "pasteHint": "Możesz wkleić cały przepis — każdy składnik w nowej linii.",
       "skipped": "pominięto",
@@ -419,7 +442,7 @@
       "remove": "Usuń z produktu",
       "removed": "Pozycja usunięta",
       "ingredientNote": "To sam składnik — zmiany dotyczą wszystkich produktów, w których występuje.",
-      "packPrice": "Cena opakowania ({{qty}} {{unit}})",
+      "packPrice": "Cena za {{qty}} {{unit}}",
       "waste": "Straty",
       "wasteHint": "Skórka, resztki na ściankach, ścinki — część, za którą płacisz, a której nie używasz."
     },
@@ -547,6 +570,13 @@
       "add": "Dodaj zaznaczone: {{count}}",
       "none": "Brak podpowiedzi: produkt ma już wszystko, co typowe.",
       "added": "Dodano: {{count}}. Wpisz ceny nowych składników."
+    },
+    "delete": {
+      "title": "Usunąć „{{name}}”?",
+      "onlyProduct": "Tylko produkt",
+      "onlyProductHint": "Ceny składników zostaną — przydadzą się w innych produktach.",
+      "everything": "Produkt i jego składniki",
+      "everythingHint": "Składniki używane tylko w tym produkcie zostaną usunięte razem z cenami — następnym razem od zera. Wspólne z innymi produktami zostaną."
     }
   },
   "impact": {

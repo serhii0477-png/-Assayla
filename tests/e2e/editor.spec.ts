@@ -9,7 +9,7 @@ test('edit a product: type an ingredient, add hidden costs, try what-if, make ×
   await page.getByRole('button', { name: 'Почати' }).click();
   await pickTemplate(page, 'Випічка', 'Печиво');
   // Quick prices: flour 40 per 1 kg, rest skipped.
-  await page.getByLabel('Ціна пачки').fill('40');
+  await page.getByLabel('Ціна', { exact: true }).fill('40');
   await page.getByRole('button', { name: 'Далі' }).click();
   for (let i = 0; i < 6; i++)
     await page.getByRole('button', { name: 'Пропустити', exact: true }).click();
@@ -27,7 +27,7 @@ test('edit a product: type an ingredient, add hidden costs, try what-if, make ×
   const dialog = page.getByRole('dialog', { name: 'Додати складник' });
   await dialog.getByLabel('Складник і кількість').fill('2 склянки молока');
   await expect(dialog.getByTestId('recognized-line')).toContainText('2 склянка · Молоко');
-  await dialog.getByLabel('Ціна пачки').fill('45');
+  await dialog.getByLabel('Ціна', { exact: true }).fill('45');
   await expect(dialog.getByTestId('recognized-line')).toContainText('22,50');
   await dialog.getByRole('button', { name: 'Додати' }).click();
   await dialog.getByRole('button', { name: 'Готово' }).click();
@@ -61,6 +61,7 @@ test('edit a product: type an ingredient, add hidden costs, try what-if, make ×
   await expect(page.getByRole('heading', { level: 1, name: 'Печиво (копія)' })).toBeVisible();
   await page.getByRole('button', { name: 'Інші дії' }).click();
   await page.getByRole('button', { name: 'Видалити' }).click();
+  await page.getByRole('button', { name: 'Лише виріб' }).click();
   await expect(page.getByText('«Печиво (копія)» видалено')).toBeVisible();
   await page.getByRole('button', { name: 'Скасувати' }).click();
   await expect(page.getByRole('link', { name: /Печиво \(копія\)/ })).toBeVisible();

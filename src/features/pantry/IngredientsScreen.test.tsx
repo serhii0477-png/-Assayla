@@ -89,7 +89,7 @@ describe('Ingredients & price impact (M5)', () => {
     await seed();
     await openIngredients();
     await user.click(screen.getByRole('button', { name: /Flour/ }));
-    const price = await screen.findByLabelText('Pack price');
+    const price = await screen.findByLabelText('Price');
     await user.clear(price);
     await user.type(price, '4{Enter}');
 
@@ -119,7 +119,7 @@ describe('Ingredients & price impact (M5)', () => {
     const { flour } = await seed();
     await openIngredients();
     await user.click(screen.getByRole('button', { name: /Flour/ }));
-    const price = await screen.findByLabelText('Pack price');
+    const price = await screen.findByLabelText('Price');
     await user.clear(price);
     await user.type(price, '4{Enter}');
     const sheet = await screen.findByRole('dialog', { name: 'Price change impact' });
@@ -139,15 +139,15 @@ describe('Ingredients & price impact (M5)', () => {
     await user.click(screen.getByRole('button', { name: 'Update prices' }));
     // Oldest first: sugar.
     expect(
-      await screen.findByRole('heading', { name: 'Sugar — how much does a pack cost?' }),
+      await screen.findByRole('heading', { name: 'Sugar — how much does it cost?' }),
     ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Same price' }));
     expect(((await getDb().ingredients.get(sugar.id))?.updatedAt ?? '') > '2026-01-01').toBe(true);
 
     expect(
-      await screen.findByRole('heading', { name: 'Flour — how much does a pack cost?' }),
+      await screen.findByRole('heading', { name: 'Flour — how much does it cost?' }),
     ).toBeInTheDocument();
-    const price = screen.getByLabelText('Pack price');
+    const price = screen.getByLabelText('Price');
     await user.clear(price);
     await user.type(price, '3');
     await user.click(screen.getByRole('button', { name: 'Next' }));

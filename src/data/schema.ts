@@ -69,11 +69,19 @@ export const lookSchema = z.object({
 /** The person's own tile in a "What do you make?" section. */
 export const pickerItemSchema = z.object({
   id,
-  group: z.string().min(1).max(30),
+  group: z.string().min(1).max(40),
   name: z.string().trim().min(1).max(80),
   look: lookSchema,
   /** Made from one of the person's products (copied when picked); otherwise an empty product. */
   sourceRecipeId: id.optional(),
+  createdAt: isoDate,
+});
+
+/** A section the person made in "What are we working on?" (key `my:<id>`). */
+export const pickerSectionSchema = z.object({
+  id,
+  name: z.string().trim().min(1).max(60),
+  look: lookSchema,
   createdAt: isoDate,
 });
 
@@ -205,6 +213,10 @@ export const settingsRecordSchema = z.object({
   pickerItems: z.array(pickerItemSchema).max(300).optional(),
   /** Renamed / re-pictured / hidden built-in tiles, by template key. */
   pickerEdits: z.record(z.string(), pickerEditSchema).optional(),
+  /** The person's own sections, their order (section keys) and hidden built-in sections. */
+  pickerSections: z.array(pickerSectionSchema).max(60).optional(),
+  pickerSectionOrder: z.array(z.string().max(40)).max(200).optional(),
+  pickerHiddenSections: z.array(z.string().max(40)).max(60).optional(),
   /** Price-check reminder (local notification): off, every 2 or every 4 weeks. */
   reminderEvery: z.enum(['off', '2w', '4w']).optional(),
   /** The one-time "remind me to check prices?" card was answered. */
@@ -252,3 +264,4 @@ export interface SnapshotRecord {
 export type LookRecord = z.infer<typeof lookSchema>;
 export type PickerItemRecord = z.infer<typeof pickerItemSchema>;
 export type PickerEditRecord = z.infer<typeof pickerEditSchema>;
+export type PickerSectionRecord = z.infer<typeof pickerSectionSchema>;

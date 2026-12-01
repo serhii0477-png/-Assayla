@@ -119,7 +119,7 @@ describe('Product editor (M4)', () => {
     await user.clear(input);
     await user.type(input, '2 cups milk');
     expect(within(dialog).getByTestId('recognized-line')).toHaveTextContent('2 cup · Milk · ?');
-    await user.type(within(dialog).getByLabelText('Pack price'), '1.20');
+    await user.type(within(dialog).getByLabelText('Price'), '1.20');
     // milk: 2 × 240 ml of 1000 ml at 1.20
     expect(within(dialog).getByTestId('recognized-line')).toHaveTextContent('$0.58');
     await user.keyboard('{Enter}');
@@ -192,9 +192,56 @@ describe('Product editor (M4)', () => {
 
     await user.click(screen.getByRole('button', { name: 'More actions' }));
     await user.click(screen.getByRole('button', { name: 'Delete' }));
+    const ask = await screen.findByRole('dialog', { name: 'Delete “Chocolate cake (copy)”?' });
+    await user.click(within(ask).getByRole('button', { name: 'Only the product' }));
     expect(await screen.findByRole('heading', { name: 'Hi!' })).toBeInTheDocument();
     expect(await getDb().recipes.count()).toBe(1);
+    expect(await getDb().ingredients.count()).toBe(5); // prices stay for the other product
     await user.click(await screen.findByRole('button', { name: 'Undo' }));
     await waitFor(async () => expect(await getDb().recipes.count()).toBe(2));
+  });
+
+  it('delete "product and its ingredients": its own ingredients go too, shared ones stay; Undo brings all back', async () => {
+    const db = getDb();
+    const repo = repositories(db);
+    const id = await seedReferenceCake();
+    // A second product shares flour and sugar; the cake alone uses butter, eggs, cocoa.
+    const all = await db.ingredients.toArray();
+    const flour = all.find((i) => i.name === 'Flour');
+    const sugar = all.find((i) => i.name === 'Sugar');
+    if (!flour || !sugar) throw new Error('seed');
+    await repo.recipes.create({
+      name: 'Cookies',
+      kind: 'food',
+      yieldQty: '10',
+      yieldUnit: 'pcs',
+      lines: [
+        { id: 'x1', kind: 'ingredient', refId: flour.id, qty: '200', unit: 'g' },
+        { id: 'x2', kind: 'ingredient', refId: sugar.id, qty: '100', unit: 'g' },
+      ],
+      packaging: [],
+      activeMinutes: '30',
+      hiddenTimePct: 0,
+      utilitiesPerBatch: '0',
+      overheadPct: 0,
+    });
+    const user = userEvent.setup();
+    await openProduct(id);
+    await user.click(await screen.findByRole('button', { name: 'More actions' }));
+    await user.click(screen.getByRole('button', { name: 'Delete' }));
+    const ask = await screen.findByRole('dialog', { name: 'Delete “Chocolate cake”?' });
+    expect(ask).toHaveTextContent('Ingredient prices stay');
+    await user.click(within(ask).getByRole('button', { name: 'Product and its ingredients' }));
+    expect(await screen.findByRole('heading', { name: 'Hi!' })).toBeInTheDocument();
+    await waitFor(async () =>
+      expect((await db.ingredients.toArray()).map((i) => i.name).sort()).toEqual([
+        'Flour',
+        'Sugar',
+      ]),
+    );
+    expect(await db.recipes.count()).toBe(1);
+    await user.click(await screen.findByRole('button', { name: 'Undo' }));
+    await waitFor(async () => expect(await db.ingredients.count()).toBe(5));
+    expect(await db.recipes.count()).toBe(2);
   });
 });

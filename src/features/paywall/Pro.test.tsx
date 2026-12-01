@@ -96,7 +96,9 @@ describe('Free limits and paywall (M7)', () => {
     );
 
     await user.click(screen.getByRole('button', { name: 'New product' }));
-    expect(await screen.findByRole('heading', { name: 'What do you make?' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'What are we working on?' }),
+    ).toBeInTheDocument();
   });
 
   it('the paywall closes and the product limit holds; existing products keep working', async () => {

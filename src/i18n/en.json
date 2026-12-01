@@ -114,7 +114,7 @@
       "nameHint": "Write it the way you like to be greeted."
     },
     "pick": {
-      "title": "What do you make?",
+      "title": "What are we working on?",
       "hint": "Open a section and tap a picture: we’ll load typical ingredients and time. Quantities are examples — change them to yours later.",
       "groups": {
         "holiday": "Holidays & seasonal",
@@ -130,7 +130,6 @@
         "gifts": "Gift sets",
         "crafts": "Candles, soap & decor"
       },
-      "skip": "Skip — start with an empty product",
       "sectionCount_one": "{{count}} item",
       "sectionCount_other": "{{count}} items",
       "search": {
@@ -176,23 +175,47 @@
         "deleted": "Deleted",
         "hiddenDone": "Hidden. Bring it back with “Edit tiles”.",
         "nameRequired": "Write a name"
+      },
+      "section": {
+        "new": "New section",
+        "newTitle": "New section",
+        "editTitle": "Edit section",
+        "name": "Section name",
+        "nameRequired": "Write a name",
+        "create": "Create section",
+        "created": "Section “{{name}}” created",
+        "actions": "Section actions: {{name}}",
+        "menuHint": "Hold a section for 2 seconds to move or delete it.",
+        "position": "Place in the list: {{current}} of {{total}}",
+        "up": "Up",
+        "down": "Down",
+        "first": "To the top",
+        "last": "To the bottom",
+        "edit": "Change name and picture",
+        "delete": "Delete section",
+        "confirm": "Delete the section “{{name}}” with all its items? Products already saved on the Products screen stay.",
+        "confirmYes": "Yes, delete",
+        "deleted": "Section “{{name}}” deleted",
+        "hiddenTitle": "Deleted sections",
+        "restore": "Bring back “{{name}}”"
       }
     },
     "prices": {
       "title": "Quick prices",
       "progress": "{{current}} of {{total}}",
-      "question": "{{name}} — how much does a pack cost?",
+      "question": "{{name}} — how much does it cost?",
       "skipHint": "Don’t know right now? Skip — we’ll mark the result as not final.",
       "addHint": "Something from your recipe missing? Add it — we’ll ask its price too."
     },
     "time": {
       "title": "Your time",
-      "minutes": "Minutes of work per batch",
+      "minutes": "Minutes of work",
       "minutesHint": "Only hands-on time: mixing, decorating, packing. We add {{pct}}% for shopping, cleaning and messages.",
       "rate": "Pay you want per hour",
       "rateHint": "What an hour of your work should earn — at least what you’d get at a regular job.",
       "submit": "Show my result"
-    }
+    },
+    "making": "We’re making"
   },
   "result": {
     "perUnit": "Numbers are for one item. A batch makes {{count}} {{unit}}.",
@@ -294,10 +317,10 @@
   "pantry": {
     "title": "Ingredients",
     "pack": {
-      "qty": "Pack size",
+      "qty": "Amount",
       "unit": "Unit",
-      "price": "Pack price",
-      "priceHint": "The price of the whole pack, as on the receipt."
+      "price": "Price",
+      "priceHint": "The price on the receipt."
     },
     "noPrice": "No price",
     "empty": {
@@ -384,7 +407,7 @@
       "manual": "I couldn’t read that — fill it in here:",
       "qty": "Amount",
       "name": "Name",
-      "newIngredient": "New ingredient — enter the pack price now or later.",
+      "newIngredient": "New ingredient — enter its price now or later.",
       "submit": "Add",
       "pasteHint": "You can paste a whole recipe — one ingredient per line.",
       "skipped": "skipped",
@@ -403,7 +426,7 @@
       "remove": "Remove from product",
       "removed": "Line removed",
       "ingredientNote": "This is the ingredient itself — changes apply to all products that use it.",
-      "packPrice": "Pack price ({{qty}} {{unit}})",
+      "packPrice": "Price for {{qty}} {{unit}}",
       "waste": "Losses",
       "wasteHint": "Peel, leftovers on the bowl, trimming — the share you pay for but don’t use."
     },
@@ -529,6 +552,13 @@
       "add": "Add selected: {{count}}",
       "none": "No suggestions: the product already has everything typical.",
       "added": "Added: {{count}}. Enter the prices of the new ingredients."
+    },
+    "delete": {
+      "title": "Delete “{{name}}”?",
+      "onlyProduct": "Only the product",
+      "onlyProductHint": "Ingredient prices stay — handy for other products.",
+      "everything": "Product and its ingredients",
+      "everythingHint": "Ingredients only this product uses are deleted with their prices; next time you start from scratch. Shared ones stay."
     }
   },
   "impact": {

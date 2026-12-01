@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { TEMPLATE_GROUPS, TEMPLATES, type PickerItemRecord } from '../../data';
 import { templateLook } from '../../ui/look';
-import { itemGroup, normalizeSearch, pickerSections, searchTiles } from './picker';
+import {
+  hiddenSections,
+  itemGroup,
+  moveSection,
+  normalizeSearch,
+  pickerSections,
+  searchTiles,
+  sectionOrder,
+} from './picker';
 
 const item = (over: Partial<PickerItemRecord> = {}): PickerItemRecord => ({
   id: 'own1',
@@ -101,5 +109,45 @@ describe('quick search — natural phrases', () => {
     expect(searchTiles(sections, 'зробити пельмені').map((t) => t.templateKey)).toEqual([
       'pelmeni',
     ]);
+  });
+});
+
+describe('section order, own sections, hidden sections', () => {
+  const own = {
+    id: 's1',
+    name: 'Торти на замовлення',
+    look: { illustration: 'gift' as const, tone: 'mint' as const },
+    createdAt: '2026-12-01T10:00:00.000Z',
+  };
+
+  it('own sections come after the built-in ones; a saved order wins; unknown keys are dropped', () => {
+    expect(sectionOrder({ sections: [own] }).at(-1)).toBe('my:s1');
+    const order = sectionOrder({ sections: [own], order: ['my:s1', 'gone', 'salads'] });
+    expect(order.slice(0, 3)).toEqual(['my:s1', 'salads', 'holiday']);
+    expect(order).toHaveLength(13);
+  });
+
+  it('moves one step, to the top and to the bottom', () => {
+    const o = ['a', 'b', 'c', 'd'];
+    expect(moveSection(o, 'c', 'up')).toEqual(['a', 'c', 'b', 'd']);
+    expect(moveSection(o, 'b', 'down')).toEqual(['a', 'c', 'b', 'd']);
+    expect(moveSection(o, 'c', 'first')).toEqual(['c', 'a', 'b', 'd']);
+    expect(moveSection(o, 'a', 'last')).toEqual(['b', 'c', 'd', 'a']);
+    expect(moveSection(o, 'a', 'up')).toEqual(o);
+    expect(moveSection(o, 'x', 'up')).toEqual(o);
+  });
+
+  it('own items live in own sections; hidden built-in sections are left out', () => {
+    const sections = pickerSections('uk', {}, [item({ group: 'my:s1', name: 'Торт «Мрія»' })], {
+      sections: [own],
+      hidden: ['salads'],
+    });
+    expect(sections.map((s) => s.key)).not.toContain('salads');
+    const mine = sections.find((s) => s.key === 'my:s1');
+    expect(mine).toMatchObject({ own, icon: 'gift', tone: 'mint' });
+    expect(mine?.tiles.map((t) => t.name)).toEqual(['Торт «Мрія»']);
+    expect(hiddenSections({ hidden: ['salads', 'my:zzz'] })).toEqual(['salads']);
+    // A deleted own section: its items fall back to hot dishes.
+    expect(itemGroup({ group: 'my:gone' }, [own])).toBe('kitchen');
   });
 });

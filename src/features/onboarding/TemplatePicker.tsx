@@ -1,19 +1,38 @@
-import { Check, ChevronDown, Mic, Pencil, Plus, Search, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import {
+  Check,
+  ChevronDown,
+  FolderPlus,
+  Mic,
+  MoreVertical,
+  Pencil,
+  Plus,
+  Search,
+  X,
+} from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { useDb, useLanguage, useRepos, useSettings } from '../../app/hooks';
 import { useProGate } from '../../app/pro';
 import { FREE_LIMITS } from '../../config';
-import type { RecipeRecord, TemplateGroupKey } from '../../data';
+import type { PickerSectionRecord, RecipeRecord } from '../../data';
 import { analytics } from '../../services/analytics';
+import { haptic } from '../../services/native';
 import { listenOnce, speechAvailable } from '../../services/speech';
 import { Button } from '../../ui/Button';
 import { Illustration } from '../../ui/illustrations';
 import { TONE_BG } from '../../ui/look';
 import { Screen } from '../../ui/Screen';
 import { showToast } from '../../ui/toast';
-import { pickerSections, searchTiles, type PickerSection, type PickerTile } from './picker';
+import {
+  hiddenSections,
+  layoutOf,
+  pickerSections,
+  searchTiles,
+  type PickerSection,
+  type PickerTile,
+} from './picker';
+import { SectionEditSheet, SectionMenuSheet } from './SectionSheets';
 import { TileSheet, type TileSheetMode } from './TileSheet';
 
 function Tile({
@@ -72,58 +91,107 @@ function AddOwnTile({ onAdd }: { onAdd: () => void }) {
   );
 }
 
+const LONG_PRESS_MS = 2000;
+
 function SectionBlock({
   section,
+  title,
   open,
   editing,
   onToggle,
+  onMenu,
   onPick,
   onAdd,
 }: {
   section: PickerSection;
+  title: string;
   open: boolean;
   editing: boolean;
   onToggle: () => void;
+  /** Long press (2 s) or "⋮": move / delete the section. */
+  onMenu: () => void;
   onPick: (tile: PickerTile) => void;
   onAdd: () => void;
 }) {
   const { t } = useTranslation();
   const panelId = `section-${section.key}`;
-  const tone = section.tiles[0]?.look.tone ?? section.hidden[0]?.look.tone ?? 'butter';
+  const tone = section.tone ?? 'butter';
+  const timer = useRef<number | undefined>(undefined);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const longPressed = useRef(false);
+  const cancel = () => {
+    window.clearTimeout(timer.current);
+    timer.current = undefined;
+    start.current = null;
+  };
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="m-0">
+    <section className="flex flex-col gap-3" data-testid={`section-${section.key}`}>
+      <div className="flex items-stretch gap-1 rounded-card bg-surface shadow-card">
+        <h2 className="m-0 min-w-0 flex-1">
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => {
+              if (longPressed.current) {
+                longPressed.current = false;
+                return;
+              }
+              onToggle();
+            }}
+            onPointerDown={(e) => {
+              longPressed.current = false;
+              start.current = { x: e.clientX, y: e.clientY };
+              timer.current = window.setTimeout(() => {
+                longPressed.current = true;
+                timer.current = undefined;
+                haptic();
+                onMenu();
+              }, LONG_PRESS_MS);
+            }}
+            onPointerMove={(e) => {
+              const s0 = start.current;
+              if (s0 && Math.hypot(e.clientX - s0.x, e.clientY - s0.y) > 10) cancel();
+            }}
+            onPointerUp={cancel}
+            onPointerCancel={cancel}
+            onPointerLeave={cancel}
+            onContextMenu={(e) => e.preventDefault()}
+            style={{ WebkitTouchCallout: 'none' }}
+            className="flex min-h-16 w-full items-center gap-3 rounded-card p-3 text-left select-none"
+          >
+            <span
+              aria-hidden="true"
+              className={[
+                'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl',
+                TONE_BG[tone],
+              ].join(' ')}
+            >
+              <Illustration name={section.icon} size={34} className="text-text" />
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="text-lg leading-tight font-extrabold break-words">{title}</span>
+              <span className="text-sm font-semibold text-muted">
+                {t('onboarding.pick.sectionCount', { count: section.tiles.length })}
+              </span>
+            </span>
+            <ChevronDown
+              aria-hidden="true"
+              size={22}
+              className={['shrink-0 transition-transform', open ? 'rotate-180' : ''].join(' ')}
+            />
+          </button>
+        </h2>
         <button
           type="button"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={onToggle}
-          className="flex min-h-16 w-full items-center gap-3 rounded-card bg-surface p-3 text-left shadow-card"
+          onClick={onMenu}
+          aria-label={t('onboarding.pick.section.actions', { name: title })}
+          title={t('onboarding.pick.section.actions', { name: title })}
+          className="flex w-12 shrink-0 items-center justify-center rounded-card text-muted hover:bg-surface-2"
         >
-          <span
-            aria-hidden="true"
-            className={[
-              'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl',
-              TONE_BG[tone],
-            ].join(' ')}
-          >
-            <Illustration name={section.icon} size={34} className="text-text" />
-          </span>
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="text-lg leading-tight font-extrabold break-words">
-              {t(`onboarding.pick.groups.${section.key}`)}
-            </span>
-            <span className="text-sm font-semibold text-muted">
-              {t('onboarding.pick.sectionCount', { count: section.tiles.length })}
-            </span>
-          </span>
-          <ChevronDown
-            aria-hidden="true"
-            size={22}
-            className={['shrink-0 transition-transform', open ? 'rotate-180' : ''].join(' ')}
-          />
+          <MoreVertical aria-hidden="true" size={20} />
         </button>
-      </h2>
+      </div>
       {open ? (
         <div id={panelId} className="flex flex-col gap-3">
           <div className="grid grid-cols-2 gap-3">
@@ -151,7 +219,8 @@ function SectionBlock({
 }
 
 /**
- * "What do you make?" (TZ §6 step 2): folded sections that open into picture tiles; one tap
+ * "What are we working on?" (TZ §6 step 2): folded sections (built-in and the person's own,
+ * in their order; long press or "⋮" to move or delete) that open into picture tiles; one tap
  * creates a product. Quick search (typing or voice), the person's own tiles in any section, and
  * editing tiles (name, picture, colour, hide).
  */
@@ -168,6 +237,10 @@ export function TemplatePicker() {
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState(false);
   const [sheet, setSheet] = useState<TileSheetMode | null>(null);
+  const [sectionMenu, setSectionMenu] = useState<PickerSection | null>(null);
+  const [sectionEdit, setSectionEdit] = useState<{
+    section?: PickerSectionRecord | undefined;
+  } | null>(null);
   const [canSpeak, setCanSpeak] = useState(false);
   const [listening, setListening] = useState(false);
 
@@ -181,10 +254,14 @@ export function TemplatePicker() {
     };
   }, []);
 
+  const layout = useMemo(() => layoutOf(settings), [settings]);
   const sections = useMemo(
-    () => pickerSections(lang, settings?.pickerEdits, settings?.pickerItems),
-    [lang, settings?.pickerEdits, settings?.pickerItems],
+    () => pickerSections(lang, settings?.pickerEdits, settings?.pickerItems, layout),
+    [lang, settings?.pickerEdits, settings?.pickerItems, layout],
   );
+  const titleOf = (s: Pick<PickerSection, 'key' | 'own'>) =>
+    s.own?.name ?? t(`onboarding.pick.groups.${s.key}`);
+  const hiddenKeys = hiddenSections(layout);
   const searching = query.trim().length > 0;
   const results = useMemo(() => searchTiles(sections, query), [sections, query]);
 
@@ -212,12 +289,10 @@ export function TemplatePicker() {
     }
   }
 
-  function blank(name?: string) {
+  /** "Create «…»" when the search finds nothing: an empty product with that name. */
+  function blank(name: string) {
     if (!settings) return;
-    void start(
-      () => repos.recipes.createFromTemplate('blank', lang, settings, name ? { name } : {}),
-      'blank',
-    );
+    void start(() => repos.recipes.createFromTemplate('blank', lang, settings, { name }), 'blank');
   }
 
   function pick(tile: PickerTile) {
@@ -282,8 +357,9 @@ export function TemplatePicker() {
       onBack={() => history.back()}
       backLabel={t('common.back')}
       footer={
-        <Button variant="ghost" block onClick={() => blank()} disabled={busy}>
-          {t('onboarding.pick.skip')}
+        <Button variant="secondary" block onClick={() => setSectionEdit({})}>
+          <FolderPlus aria-hidden="true" size={20} />
+          {t('onboarding.pick.section.new')}
         </Button>
       }
     >
@@ -328,6 +404,7 @@ export function TemplatePicker() {
         <p className="text-muted">
           {editing ? t('onboarding.pick.edit.hint') : t('onboarding.pick.hint')}
         </p>
+        <p className="text-sm text-muted">{t('onboarding.pick.section.menuHint')}</p>
         <Button
           variant="ghost"
           className="max-w-full self-end px-3"
@@ -367,21 +444,69 @@ export function TemplatePicker() {
           <SectionBlock
             key={section.key}
             section={section}
+            title={titleOf(section)}
             open={openKeys.has(section.key)}
             editing={editing}
             onToggle={() => toggle(section.key)}
+            onMenu={() => setSectionMenu(section)}
             onPick={pick}
             onAdd={() => setSheet({ kind: 'add', group: section.key })}
           />
         ))
       )}
 
+      {editing && hiddenKeys.length && !searching ? (
+        <section className="flex flex-col gap-2" aria-labelledby="hidden-sections">
+          <h2 id="hidden-sections" className="text-sm font-bold text-muted">
+            {t('onboarding.pick.section.hiddenTitle')}
+          </h2>
+          {hiddenKeys.map((key) => (
+            <Button
+              key={key}
+              variant="ghost"
+              className="self-start"
+              onClick={() =>
+                void repos.settings.update({
+                  pickerHiddenSections: (settings?.pickerHiddenSections ?? []).filter(
+                    (k) => k !== key,
+                  ),
+                })
+              }
+            >
+              {t('onboarding.pick.section.restore', { name: titleOf({ key }) })}
+            </Button>
+          ))}
+        </section>
+      ) : null}
+
+      {sectionMenu ? (
+        <SectionMenuSheet
+          key={sectionMenu.key}
+          sectionKey={sectionMenu.key}
+          title={titleOf(sectionMenu)}
+          own={sectionMenu.own}
+          onClose={() => setSectionMenu(null)}
+          onEdit={() => {
+            setSectionEdit({ section: sectionMenu.own });
+            setSectionMenu(null);
+          }}
+        />
+      ) : null}
+      {sectionEdit ? (
+        <SectionEditSheet
+          section={sectionEdit.section}
+          onClose={() => setSectionEdit(null)}
+          onSaved={(key) => setOpenKeys((prev) => new Set(prev).add(key))}
+        />
+      ) : null}
+
       {sheet ? (
         <TileSheet
           key={sheet.kind === 'add' ? `add-${sheet.group}` : sheet.tile.id}
           mode={sheet}
+          sections={sections.map((s) => ({ key: s.key, title: titleOf(s) }))}
           onClose={() => setSheet(null)}
-          onAdded={(group: TemplateGroupKey) => setOpenKeys((prev) => new Set(prev).add(group))}
+          onAdded={(group) => setOpenKeys((prev) => new Set(prev).add(group))}
         />
       ) : null}
     </Screen>

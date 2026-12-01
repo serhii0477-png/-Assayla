@@ -12,6 +12,7 @@ import { currencySymbol } from '../../ui/format';
 import { Screen } from '../../ui/Screen';
 import { PackPriceFields, type PackPriceValue } from '../pantry/PackPriceFields';
 import { AddLineSheet } from '../products/AddLineSheet';
+import { MakingBadge } from './MakingBadge';
 
 /** Ingredient ids used by the product (lines + packaging), in order, without duplicates. */
 function usedIngredientIds(recipe: Pick<RecipeRecord, 'lines' | 'packaging'>): string[] {
@@ -80,6 +81,7 @@ export function QuickPrices({ recipeId }: { recipeId: string }) {
       <PriceStep
         key={ingredient.id}
         ingredient={ingredient}
+        recipe={recipe}
         currency={settings.currency}
         step={index + 1}
         total={steps.length}
@@ -105,6 +107,7 @@ export function QuickPrices({ recipeId }: { recipeId: string }) {
 
 function PriceStep({
   ingredient,
+  recipe,
   currency,
   step,
   total,
@@ -114,6 +117,7 @@ function PriceStep({
   onAdd,
 }: {
   ingredient: IngredientRecord;
+  recipe: RecipeRecord | undefined;
   currency: string;
   step: number;
   total: number;
@@ -188,6 +192,7 @@ function PriceStep({
           void next();
         }}
       >
+        {recipe ? <MakingBadge recipe={recipe} /> : null}
         <h2 className="text-xl font-bold">{t('onboarding.prices.question', { name })}</h2>
         <PackPriceFields
           value={value}

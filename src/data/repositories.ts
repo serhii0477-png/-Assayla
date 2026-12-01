@@ -279,8 +279,40 @@ export function recipesRepo(db: AssaylaDB) {
         return photo ? { recipe, photo } : { recipe };
       });
     },
-    async restore(removed: { recipe: RecipeRecord; photo?: PhotoRecord }): Promise<void> {
-      await db.transaction('rw', db.recipes, db.photos, async () => {
+    /**
+     * Deletes the product AND the ingredients only it uses (with their prices), so making it again
+     * starts from scratch. Ingredients other products use are kept. Returns everything for "Undo".
+     */
+    async removeWithIngredients(
+      id: string,
+    ): Promise<
+      { recipe: RecipeRecord; photo?: PhotoRecord; ingredients: IngredientRecord[] } | undefined
+    > {
+      return db.transaction('rw', db.recipes, db.photos, db.ingredients, async () => {
+        const recipe = await db.recipes.get(id);
+        if (!recipe) return undefined;
+        const refs = (r: RecipeRecord) =>
+          [...r.lines, ...r.packaging].flatMap((l) => (l.kind === 'ingredient' ? [l.refId] : []));
+        const others = (await db.recipes.toArray()).filter((r) => r.id !== id);
+        const usedElsewhere = new Set(others.flatMap(refs));
+        const own = [...new Set(refs(recipe))].filter((i) => !usedElsewhere.has(i));
+        const ingredients = (await db.ingredients.bulkGet(own)).filter(
+          (i): i is IngredientRecord => !!i,
+        );
+        const photo = await db.photos.get(id);
+        await db.recipes.delete(id);
+        await db.photos.delete(id);
+        await db.ingredients.bulkDelete(own);
+        return photo ? { recipe, photo, ingredients } : { recipe, ingredients };
+      });
+    },
+    async restore(removed: {
+      recipe: RecipeRecord;
+      photo?: PhotoRecord;
+      ingredients?: IngredientRecord[];
+    }): Promise<void> {
+      await db.transaction('rw', db.recipes, db.photos, db.ingredients, async () => {
+        if (removed.ingredients?.length) await db.ingredients.bulkPut(removed.ingredients);
         await db.recipes.put(removed.recipe);
         if (removed.photo) await db.photos.put(removed.photo);
       });
